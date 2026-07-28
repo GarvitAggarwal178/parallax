@@ -1,0 +1,38 @@
+# Phase 0 (kill-switch week) repro config.
+# Every stage script takes this file + optionally --sampling-config / --run-tag.
+# Changing any value here changes the config hash embedded in output filenames/metadata.
+
+model: "Qwen/Qwen2.5-0.5B-Instruct"
+seed: 12345
+
+# Deterministic prompt slice (no random sampling of prompts themselves --
+# just the first N rows of a fixed dataset/split/revision, so prompt
+# selection needs no seed to reproduce).
+prompt_dataset: "tatsu-lab/alpaca"
+prompt_dataset_split: "train"
+num_prompts: 200
+
+max_new_tokens: 64
+max_model_len: 512
+gpu_memory_utilization: 0.7
+dtype: "bfloat16"
+
+# The 3 sampling settings required by Phase 0 step 3. temp1.0_topp1.0 is
+# also the calibration-check config's *control* (raw==processed expected);
+# the other two are where the raw/processed gap must appear (TRL #4159).
+sampling_configs:
+  - name: "temp1.0_topp1.0"
+    temperature: 1.0
+    top_p: 1.0
+  - name: "temp0.7_topp0.9"
+    temperature: 0.7
+    top_p: 0.9
+  - name: "temp0.3_topp0.95"
+    temperature: 0.3
+    top_p: 0.95
+
+# Which sampling config to repeat (as fresh, independent process runs) to
+# measure run-to-run noise floor at fixed config. Resolves the "above the
+# noise floor" leg of the Phase 0 gate.
+noise_floor_config: "temp0.7_topp0.9"
+noise_floor_repeats: 3

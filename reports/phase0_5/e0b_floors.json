@@ -1,0 +1,27 @@
+{
+  "off_floor": {
+    "mean": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.0,
+    "n_tokens": 9658,
+    "n_prompts": 200,
+    "n_boot": 2000,
+    "p99": 0.0,
+    "max": 0.0,
+    "n_merged_tokens": 9658
+  },
+  "on_floor": {
+    "mean": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.0,
+    "n_tokens": 9658,
+    "n_prompts": 200,
+    "n_boot": 2000,
+    "p99": 0.0,
+    "max": 0.0,
+    "n_merged_tokens": 9658
+  },
+  "cross_engine_p99_temp1_topp1": 0.14695266723632766,
+  "ratio_vs_off": null,
+  "ratio_vs_on": null
+}
