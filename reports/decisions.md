@@ -25,3 +25,17 @@ Evidence (`phase0_run.log`, both engine-init blocks): `enable_chunked_prefill=Tr
 **Guardrails §6.1 trigger check:** Terminal kill — no ((a) CI excludes zero). Compound kill — no ((c) does not fail, so the AND-condition is false regardless of item 7's not-pinned finding). Repivot — no ((c) does not fail). Fix — no ((d) passes, no asymmetry found). Not-a-kill — moot, (b) passed. **No trigger fires. Phase 1 is unblocked.**
 
 Full report: `reports/phase0_5_gate_report.md`.
+
+---
+
+**2026-07-28 — Phase 1 gate: EMPTY ATTRIBUTION TABLE trigger fires (Guardrails §6.2).**
+
+E2 factorial (16 cells, 2^4 design on attention_backend x max_num_seqs x enforce_eager x batch_invariant, all bf16) + dtype anchor (bf16 vs fp16 sail-sg sanity check): **0 of 16 tested effects have a bootstrap CI excluding zero.** Largest point estimate (attn:mns interaction) is 0.00118 against a CI of (-0.00446,+0.00660). dtype diff (bf16-fp16) is 0.0056 against CI (-0.0107,+0.0212).
+
+Per configs/gates.yaml phase1_triggers.empty_attribution_table: condition met, action KILL.
+
+Also: pre-registered flat-position-curve expectation did NOT hold (real, robustness-checked growth 0.0221->0.0270 across position, survivorship bias explicitly ruled out via a 1955-sequence full-length-only subset showing the identical pattern). Reported per pre-registration commitment, not treated as automatic belief until scrutinized.
+
+Also: a real bug was found and fixed mid-phase -- VLLM_ATTENTION_BACKEND env var does not exist in vLLM 0.26.0 (silently ignored, no error); correct mechanism is LLM(attention_backend=...). 8 of 16 E2 cells were regenerated after the fix before any conclusion was drawn.
+
+Full report: reports/phase1_gate_report.md

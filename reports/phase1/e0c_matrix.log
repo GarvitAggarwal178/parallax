@@ -1,0 +1,56 @@
+=== top_p=1.0 tag=run1 ===
+(EngineCore pid=4362) INFO 07-28 09:20:02 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=4362) INFO 07-28 09:20:02 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E0c e0c_topp1.0_run1] wrote 9658 token rows -> reports/phase1/e0c
+=== top_p=1.0 tag=run2 ===
+    ...<3 lines>...
+    )
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+=== top_p=0.99 tag=run1 ===
+(EngineCore pid=4758) INFO 07-28 09:22:13 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=4758) INFO 07-28 09:22:13 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E0c e0c_topp0.99_run1] wrote 9707 token rows -> reports/phase1/e0c
+=== top_p=0.99 tag=run2 ===
+(EngineCore pid=5022) INFO 07-28 09:23:30 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=5022) INFO 07-28 09:23:30 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E0c e0c_topp0.99_run2] wrote 9707 token rows -> reports/phase1/e0c
+=== top_p=0.98 tag=run1 ===
+(EngineCore pid=5248) INFO 07-28 09:24:47 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=5248) INFO 07-28 09:24:47 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E0c e0c_topp0.98_run1] wrote 9739 token rows -> reports/phase1/e0c
+=== top_p=0.98 tag=run2 ===
+(EngineCore pid=5474) INFO 07-28 09:25:54 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=5474) INFO 07-28 09:25:54 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E0c e0c_topp0.98_run2] wrote 9739 token rows -> reports/phase1/e0c
+=== top_p=0.95 tag=run1 ===
+(EngineCore pid=5701) INFO 07-28 09:27:05 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=5701) INFO 07-28 09:27:05 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E0c e0c_topp0.95_run1] wrote 9607 token rows -> reports/phase1/e0c
+=== top_p=0.95 tag=run2 ===
+(EngineCore pid=5934) INFO 07-28 09:27:58 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=5934) INFO 07-28 09:27:58 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E0c e0c_topp0.95_run2] wrote 9607 token rows -> reports/phase1/e0c
+=== top_p=0.9 tag=run1 ===
+(EngineCore pid=6161) INFO 07-28 09:28:42 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=6161) INFO 07-28 09:28:42 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E0c e0c_topp0.9_run1] wrote 9486 token rows -> reports/phase1/e0c
+=== top_p=0.9 tag=run2 ===
+(EngineCore pid=6387) INFO 07-28 09:29:26 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=6387) INFO 07-28 09:29:26 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E0c e0c_topp0.9_run2] wrote 9486 token rows -> reports/phase1/e0c
+=== top_p=0.85 tag=run1 ===
+(EngineCore pid=6613) INFO 07-28 09:30:12 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=6613) INFO 07-28 09:30:12 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E0c e0c_topp0.85_run1] wrote 9599 token rows -> reports/phase1/e0c
+=== top_p=0.85 tag=run2 ===
+(EngineCore pid=6839) INFO 07-28 09:30:54 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=6839) INFO 07-28 09:30:54 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E0c e0c_topp0.85_run2] wrote 9599 token rows -> reports/phase1/e0c
+=== top_p=0.8 tag=run1 ===
+(EngineCore pid=7065) INFO 07-28 09:31:35 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=7065) INFO 07-28 09:31:35 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E0c e0c_topp0.8_run1] wrote 9443 token rows -> reports/phase1/e0c
+=== top_p=0.8 tag=run2 ===
+(EngineCore pid=7291) INFO 07-28 09:32:18 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=7291) INFO 07-28 09:32:18 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E0c e0c_topp0.8_run2] wrote 9443 token rows -> reports/phase1/e0c

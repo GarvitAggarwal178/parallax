@@ -1,0 +1,218 @@
+=== attnFLASH_mns1_eagerT_bioff ===
+(EngineCore pid=917) INFO 07-28 09:44:30 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=917) INFO 07-28 09:44:30 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2 attnFLASH_mns1_eagerT_bioff] wrote 9417 token rows -> reports/phase1/e2
+=== attnFLASH_mns1_eagerT_bion ===
+(EngineCore pid=1245) INFO 07-28 09:47:58 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=1245) INFO 07-28 09:47:58 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2 attnFLASH_mns1_eagerT_bion] wrote 9409 token rows -> reports/phase1/e2
+=== attnFLASH_mns1_eagerF_bioff ===
+(EngineCore pid=1498) INFO 07-28 09:49:49 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=1498) INFO 07-28 09:49:49 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2 attnFLASH_mns1_eagerF_bioff] wrote 9466 token rows -> reports/phase1/e2
+=== attnFLASH_mns1_eagerF_bion ===
+=== attnFLASH_mns1_eagerT_bioff ===
+  (skip, already done)
+=== attnFLASH_mns1_eagerT_bion ===
+  (skip, already done)
+=== attnFLASH_mns1_eagerF_bioff ===
+  (skip, already done)
+=== attnFLASH_mns1_eagerF_bion ===
+=== attnFLASH_mns1_eagerT_bioff ===
+  (skip, already done)
+=== attnFLASH_mns1_eagerT_bion ===
+  (skip, already done)
+=== attnFLASH_mns1_eagerF_bioff ===
+  (skip, already done)
+=== attnFLASH_mns1_eagerF_bion ===
+  (skip, already done)
+=== attnFLASH_mns16_eagerT_bioff ===
+=== attnFLASH_mns1_eagerT_bioff ===
+  (skip, already done)
+=== attnFLASH_mns1_eagerT_bion ===
+  (skip, already done)
+=== attnFLASH_mns1_eagerF_bioff ===
+  (skip, already done)
+=== attnFLASH_mns1_eagerF_bion ===
+  (skip, already done)
+=== attnFLASH_mns16_eagerT_bioff ===
+(EngineCore pid=460) INFO 07-28 10:00:45 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=460) INFO 07-28 10:00:45 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2 attnFLASH_mns16_eagerT_bioff] wrote 9417 token rows -> reports/phase1/e2
+=== attnFLASH_mns16_eagerT_bion ===
+(EngineCore pid=694) INFO 07-28 10:01:33 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=694) INFO 07-28 10:01:33 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2 attnFLASH_mns16_eagerT_bion] wrote 9406 token rows -> reports/phase1/e2
+=== attnFLASH_mns16_eagerF_bioff ===
+(EngineCore pid=924) INFO 07-28 10:02:43 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=924) INFO 07-28 10:02:43 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2 attnFLASH_mns16_eagerF_bioff] wrote 9425 token rows -> reports/phase1/e2
+=== attnFLASH_mns16_eagerF_bion ===
+(EngineCore pid=1297) INFO 07-28 10:04:15 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=1297) INFO 07-28 10:04:15 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2 attnFLASH_mns16_eagerF_bion] wrote 9469 token rows -> reports/phase1/e2
+=== attnTRITON_mns1_eagerT_bioff ===
+(EngineCore pid=1689) INFO 07-28 10:07:08 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=1689) INFO 07-28 10:07:08 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2 attnTRITON_mns1_eagerT_bioff] wrote 9417 token rows -> reports/phase1/e2
+=== attnTRITON_mns1_eagerT_bion ===
+=== attnFLASH_mns1_eagerT_bioff ===
+  (skip, already done)
+=== attnFLASH_mns1_eagerT_bion ===
+  (skip, already done)
+=== attnFLASH_mns1_eagerF_bioff ===
+  (skip, already done)
+=== attnFLASH_mns1_eagerF_bion ===
+  (skip, already done)
+=== attnFLASH_mns16_eagerT_bioff ===
+  (skip, already done)
+=== attnFLASH_mns16_eagerT_bion ===
+  (skip, already done)
+=== attnFLASH_mns16_eagerF_bioff ===
+  (skip, already done)
+=== attnFLASH_mns16_eagerF_bion ===
+  (skip, already done)
+=== attnTRITON_mns1_eagerT_bioff ===
+  (skip, already done)
+=== attnTRITON_mns1_eagerT_bion ===
+(EngineCore pid=498) INFO 07-28 10:14:00 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=498) INFO 07-28 10:14:00 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2 attnTRITON_mns1_eagerT_bion] wrote 9409 token rows -> reports/phase1/e2
+=== attnTRITON_mns1_eagerF_bioff ===
+(EngineCore pid=724) INFO 07-28 10:16:04 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=724) INFO 07-28 10:16:04 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2 attnTRITON_mns1_eagerF_bioff] wrote 9466 token rows -> reports/phase1/e2
+=== attnTRITON_mns1_eagerF_bion ===
+(EngineCore pid=1039) INFO 07-28 10:19:26 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=1039) INFO 07-28 10:19:26 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2 attnTRITON_mns1_eagerF_bion] wrote 9435 token rows -> reports/phase1/e2
+=== attnTRITON_mns16_eagerT_bioff ===
+(EngineCore pid=1428) INFO 07-28 10:20:13 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=1428) INFO 07-28 10:20:13 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2 attnTRITON_mns16_eagerT_bioff] wrote 9417 token rows -> reports/phase1/e2
+=== attnTRITON_mns16_eagerT_bion ===
+(EngineCore pid=1663) INFO 07-28 10:21:00 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=1663) INFO 07-28 10:21:00 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2 attnTRITON_mns16_eagerT_bion] wrote 9406 token rows -> reports/phase1/e2
+=== attnTRITON_mns16_eagerF_bioff ===
+=== attnFLASH_mns1_eagerT_bioff ===
+  (skip, already done)
+=== attnFLASH_mns1_eagerT_bion ===
+  (skip, already done)
+=== attnFLASH_mns1_eagerF_bioff ===
+  (skip, already done)
+=== attnFLASH_mns1_eagerF_bion ===
+  (skip, already done)
+=== attnFLASH_mns16_eagerT_bioff ===
+  (skip, already done)
+=== attnFLASH_mns16_eagerT_bion ===
+  (skip, already done)
+=== attnFLASH_mns16_eagerF_bioff ===
+  (skip, already done)
+=== attnFLASH_mns16_eagerF_bion ===
+  (skip, already done)
+=== attnTRITON_mns1_eagerT_bioff ===
+  (skip, already done)
+=== attnTRITON_mns1_eagerT_bion ===
+  (skip, already done)
+=== attnTRITON_mns1_eagerF_bioff ===
+  (skip, already done)
+=== attnTRITON_mns1_eagerF_bion ===
+  (skip, already done)
+=== attnTRITON_mns16_eagerT_bioff ===
+  (skip, already done)
+=== attnTRITON_mns16_eagerT_bion ===
+  (skip, already done)
+=== attnTRITON_mns16_eagerF_bioff ===
+(EngineCore pid=2107) INFO 07-28 10:22:17 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=2107) INFO 07-28 10:22:17 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2 attnTRITON_mns16_eagerF_bioff] wrote 9425 token rows -> reports/phase1/e2
+=== attnTRITON_mns16_eagerF_bion ===
+(EngineCore pid=2334) INFO 07-28 10:23:20 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=2334) INFO 07-28 10:23:20 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2 attnTRITON_mns16_eagerF_bion] wrote 9469 token rows -> reports/phase1/e2
+=== anchor_fp16 ===
+(EngineCore pid=2605) INFO 07-28 10:25:31 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=2605) INFO 07-28 10:25:31 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2 anchor_fp16] wrote 9394 token rows -> reports/phase1/e2
+=== anchor_fp32 ===
+(EngineCore pid=2970) INFO 07-28 10:28:38 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=2970) INFO 07-28 10:28:38 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2 anchor_fp32] wrote 9393 token rows -> reports/phase1/e2
+ALL_DONE
+=== attnFLASH_mns1_eagerT_bioff ===
+  (skip, already done)
+=== attnFLASH_mns1_eagerT_bion ===
+  (skip, already done)
+=== attnFLASH_mns1_eagerF_bioff ===
+  (skip, already done)
+=== attnFLASH_mns1_eagerF_bion ===
+  (skip, already done)
+=== attnFLASH_mns16_eagerT_bioff ===
+  (skip, already done)
+=== attnFLASH_mns16_eagerT_bion ===
+  (skip, already done)
+=== attnFLASH_mns16_eagerF_bioff ===
+  (skip, already done)
+=== attnFLASH_mns16_eagerF_bion ===
+  (skip, already done)
+=== attnTRITON_mns1_eagerT_bioff ===
+(EngineCore pid=1611) INFO 07-28 10:44:42 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=1611) INFO 07-28 10:44:42 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2 attnTRITON_mns1_eagerT_bioff] wrote 9382 token rows -> reports/phase1/e2
+=== attnTRITON_mns1_eagerT_bion ===
+(EngineCore pid=1926) INFO 07-28 10:48:23 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=1926) INFO 07-28 10:48:23 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2 attnTRITON_mns1_eagerT_bion] wrote 9434 token rows -> reports/phase1/e2
+=== attnTRITON_mns1_eagerF_bioff ===
+(EngineCore pid=2162) INFO 07-28 10:50:34 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=2162) INFO 07-28 10:50:34 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2 attnTRITON_mns1_eagerF_bioff] wrote 9401 token rows -> reports/phase1/e2
+=== attnTRITON_mns1_eagerF_bion ===
+=== attnFLASH_mns1_eagerT_bioff ===
+  (skip, already done)
+=== attnFLASH_mns1_eagerT_bion ===
+  (skip, already done)
+=== attnFLASH_mns1_eagerF_bioff ===
+  (skip, already done)
+=== attnFLASH_mns1_eagerF_bion ===
+  (skip, already done)
+=== attnFLASH_mns16_eagerT_bioff ===
+  (skip, already done)
+=== attnFLASH_mns16_eagerT_bion ===
+  (skip, already done)
+=== attnFLASH_mns16_eagerF_bioff ===
+  (skip, already done)
+=== attnFLASH_mns16_eagerF_bion ===
+  (skip, already done)
+=== attnTRITON_mns1_eagerT_bioff ===
+  (skip, already done)
+=== attnTRITON_mns1_eagerT_bion ===
+  (skip, already done)
+=== attnTRITON_mns1_eagerF_bioff ===
+  (skip, already done)
+=== attnTRITON_mns1_eagerF_bion ===
+(EngineCore pid=2985) INFO 07-28 10:54:53 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=2985) INFO 07-28 10:54:53 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2 attnTRITON_mns1_eagerF_bion] wrote 9473 token rows -> reports/phase1/e2
+=== attnTRITON_mns16_eagerT_bioff ===
+(EngineCore pid=3243) INFO 07-28 10:55:40 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=3243) INFO 07-28 10:55:40 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2 attnTRITON_mns16_eagerT_bioff] wrote 9416 token rows -> reports/phase1/e2
+=== attnTRITON_mns16_eagerT_bion ===
+(EngineCore pid=3469) INFO 07-28 10:56:26 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=3469) INFO 07-28 10:56:26 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2 attnTRITON_mns16_eagerT_bion] wrote 9474 token rows -> reports/phase1/e2
+=== attnTRITON_mns16_eagerF_bioff ===
+(EngineCore pid=3697) INFO 07-28 10:57:40 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=3697) INFO 07-28 10:57:40 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2 attnTRITON_mns16_eagerF_bioff] wrote 9396 token rows -> reports/phase1/e2
+=== attnTRITON_mns16_eagerF_bion ===
+(EngineCore pid=4099) INFO 07-28 10:58:58 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=4099) INFO 07-28 10:58:58 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2 attnTRITON_mns16_eagerF_bion] wrote 9461 token rows -> reports/phase1/e2
+=== anchor_fp16 ===
+  (skip, already done)
+=== anchor_fp32 ===
+  (skip, already done)
+ALL_DONE

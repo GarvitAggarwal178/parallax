@@ -1,0 +1,48 @@
+=== bs=1 attn=eager tag=run1 ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3173.32it/s]
+[E0a e0a_bs1_eager_run1] wrote 9394 token rows -> reports/phase1/e0a
+=== bs=1 attn=eager tag=run2 ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3290.64it/s]
+[E0a e0a_bs1_eager_run2] wrote 9394 token rows -> reports/phase1/e0a
+=== bs=1 attn=sdpa tag=run1 ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3264.08it/s]
+[E0a e0a_bs1_sdpa_run1] wrote 9394 token rows -> reports/phase1/e0a
+=== bs=1 attn=sdpa tag=run2 ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2976.88it/s]
+[E0a e0a_bs1_sdpa_run2] wrote 9394 token rows -> reports/phase1/e0a
+=== bs=4 attn=eager tag=run1 ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3112.74it/s]
+[E0a e0a_bs4_eager_run1] wrote 9394 token rows -> reports/phase1/e0a
+=== bs=4 attn=eager tag=run2 ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  63%|██████▎   | 182/290 [00:00<00:00, 1816.92it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2479.93it/s]
+[E0a e0a_bs4_eager_run2] wrote 9394 token rows -> reports/phase1/e0a
+=== bs=4 attn=sdpa tag=run1 ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3235.36it/s]
+[E0a e0a_bs4_sdpa_run1] wrote 9394 token rows -> reports/phase1/e0a
+=== bs=4 attn=sdpa tag=run2 ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2921.82it/s]
+[E0a e0a_bs4_sdpa_run2] wrote 9394 token rows -> reports/phase1/e0a
+=== bs=16 attn=eager tag=run1 ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3102.62it/s]
+[E0a e0a_bs16_eager_run1] wrote 9394 token rows -> reports/phase1/e0a
+=== bs=16 attn=eager tag=run2 ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3094.29it/s]
+[E0a e0a_bs16_eager_run2] wrote 9394 token rows -> reports/phase1/e0a
+=== bs=16 attn=sdpa tag=run1 ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3180.93it/s]
+[E0a e0a_bs16_sdpa_run1] wrote 9394 token rows -> reports/phase1/e0a
+=== bs=16 attn=sdpa tag=run2 ===
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3054.98it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[E0a e0a_bs16_sdpa_run2] wrote 9394 token rows -> reports/phase1/e0a

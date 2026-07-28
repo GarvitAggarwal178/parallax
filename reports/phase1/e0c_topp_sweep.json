@@ -1,0 +1,2305 @@
+{
+  "1.0": {
+    "aggregate_mismatch_rate": 0.23468317247167436,
+    "n_sequences": 200,
+    "n_sequences_diverged_at_least_once": 83,
+    "sequence_first_divergence_rate": 0.415,
+    "hazard_by_position": [
+      {
+        "pos": 0,
+        "at_risk": 200,
+        "hazard": 0.01
+      },
+      {
+        "pos": 1,
+        "at_risk": 198,
+        "hazard": 0.005050505050505051
+      },
+      {
+        "pos": 2,
+        "at_risk": 196,
+        "hazard": 0.015306122448979591
+      },
+      {
+        "pos": 3,
+        "at_risk": 193,
+        "hazard": 0.010362694300518135
+      },
+      {
+        "pos": 4,
+        "at_risk": 191,
+        "hazard": 0.015706806282722512
+      },
+      {
+        "pos": 5,
+        "at_risk": 187,
+        "hazard": 0.0213903743315508
+      },
+      {
+        "pos": 6,
+        "at_risk": 177,
+        "hazard": 0.011299435028248588
+      },
+      {
+        "pos": 7,
+        "at_risk": 171,
+        "hazard": 0.023391812865497075
+      },
+      {
+        "pos": 8,
+        "at_risk": 160,
+        "hazard": 0.0125
+      },
+      {
+        "pos": 9,
+        "at_risk": 157,
+        "hazard": 0.006369426751592357
+      },
+      {
+        "pos": 10,
+        "at_risk": 150,
+        "hazard": 0.013333333333333334
+      },
+      {
+        "pos": 11,
+        "at_risk": 143,
+        "hazard": 0.0
+      },
+      {
+        "pos": 12,
+        "at_risk": 141,
+        "hazard": 0.0070921985815602835
+      },
+      {
+        "pos": 13,
+        "at_risk": 139,
+        "hazard": 0.0
+      },
+      {
+        "pos": 14,
+        "at_risk": 136,
+        "hazard": 0.014705882352941176
+      },
+      {
+        "pos": 15,
+        "at_risk": 133,
+        "hazard": 0.0
+      },
+      {
+        "pos": 16,
+        "at_risk": 131,
+        "hazard": 0.022900763358778626
+      },
+      {
+        "pos": 17,
+        "at_risk": 128,
+        "hazard": 0.015625
+      },
+      {
+        "pos": 18,
+        "at_risk": 126,
+        "hazard": 0.007936507936507936
+      },
+      {
+        "pos": 19,
+        "at_risk": 124,
+        "hazard": 0.016129032258064516
+      },
+      {
+        "pos": 20,
+        "at_risk": 121,
+        "hazard": 0.04132231404958678
+      },
+      {
+        "pos": 21,
+        "at_risk": 114,
+        "hazard": 0.017543859649122806
+      },
+      {
+        "pos": 22,
+        "at_risk": 112,
+        "hazard": 0.0
+      },
+      {
+        "pos": 23,
+        "at_risk": 112,
+        "hazard": 0.0
+      },
+      {
+        "pos": 24,
+        "at_risk": 112,
+        "hazard": 0.0
+      },
+      {
+        "pos": 25,
+        "at_risk": 111,
+        "hazard": 0.02702702702702703
+      },
+      {
+        "pos": 26,
+        "at_risk": 108,
+        "hazard": 0.0
+      },
+      {
+        "pos": 27,
+        "at_risk": 108,
+        "hazard": 0.009259259259259259
+      },
+      {
+        "pos": 28,
+        "at_risk": 107,
+        "hazard": 0.037383177570093455
+      },
+      {
+        "pos": 29,
+        "at_risk": 103,
+        "hazard": 0.038834951456310676
+      },
+      {
+        "pos": 30,
+        "at_risk": 98,
+        "hazard": 0.01020408163265306
+      },
+      {
+        "pos": 31,
+        "at_risk": 96,
+        "hazard": 0.0
+      },
+      {
+        "pos": 32,
+        "at_risk": 96,
+        "hazard": 0.010416666666666666
+      },
+      {
+        "pos": 33,
+        "at_risk": 94,
+        "hazard": 0.0
+      },
+      {
+        "pos": 34,
+        "at_risk": 93,
+        "hazard": 0.021505376344086023
+      },
+      {
+        "pos": 35,
+        "at_risk": 90,
+        "hazard": 0.0
+      },
+      {
+        "pos": 36,
+        "at_risk": 90,
+        "hazard": 0.022222222222222223
+      },
+      {
+        "pos": 37,
+        "at_risk": 88,
+        "hazard": 0.011363636363636364
+      },
+      {
+        "pos": 38,
+        "at_risk": 87,
+        "hazard": 0.0
+      },
+      {
+        "pos": 39,
+        "at_risk": 86,
+        "hazard": 0.03488372093023256
+      },
+      {
+        "pos": 40,
+        "at_risk": 83,
+        "hazard": 0.0
+      },
+      {
+        "pos": 41,
+        "at_risk": 82,
+        "hazard": 0.0
+      },
+      {
+        "pos": 42,
+        "at_risk": 82,
+        "hazard": 0.0
+      },
+      {
+        "pos": 43,
+        "at_risk": 82,
+        "hazard": 0.012195121951219513
+      },
+      {
+        "pos": 44,
+        "at_risk": 81,
+        "hazard": 0.0
+      },
+      {
+        "pos": 45,
+        "at_risk": 80,
+        "hazard": 0.0
+      },
+      {
+        "pos": 46,
+        "at_risk": 80,
+        "hazard": 0.025
+      },
+      {
+        "pos": 47,
+        "at_risk": 78,
+        "hazard": 0.0
+      },
+      {
+        "pos": 48,
+        "at_risk": 78,
+        "hazard": 0.0
+      },
+      {
+        "pos": 49,
+        "at_risk": 78,
+        "hazard": 0.01282051282051282
+      },
+      {
+        "pos": 50,
+        "at_risk": 77,
+        "hazard": 0.025974025974025976
+      },
+      {
+        "pos": 51,
+        "at_risk": 75,
+        "hazard": 0.0
+      },
+      {
+        "pos": 52,
+        "at_risk": 75,
+        "hazard": 0.0
+      },
+      {
+        "pos": 53,
+        "at_risk": 75,
+        "hazard": 0.0
+      },
+      {
+        "pos": 54,
+        "at_risk": 75,
+        "hazard": 0.0
+      },
+      {
+        "pos": 55,
+        "at_risk": 75,
+        "hazard": 0.02666666666666667
+      },
+      {
+        "pos": 56,
+        "at_risk": 72,
+        "hazard": 0.027777777777777776
+      },
+      {
+        "pos": 57,
+        "at_risk": 70,
+        "hazard": 0.0
+      },
+      {
+        "pos": 58,
+        "at_risk": 70,
+        "hazard": 0.014285714285714285
+      },
+      {
+        "pos": 59,
+        "at_risk": 69,
+        "hazard": 0.028985507246376812
+      },
+      {
+        "pos": 60,
+        "at_risk": 67,
+        "hazard": 0.014925373134328358
+      },
+      {
+        "pos": 61,
+        "at_risk": 66,
+        "hazard": 0.030303030303030304
+      },
+      {
+        "pos": 62,
+        "at_risk": 64,
+        "hazard": 0.015625
+      },
+      {
+        "pos": 63,
+        "at_risk": 63,
+        "hazard": 0.0
+      }
+    ],
+    "mean_hazard_excl_zero_at_risk": 0.011650389347052335
+  },
+  "0.99": {
+    "aggregate_mismatch_rate": 0.0,
+    "n_sequences": 200,
+    "n_sequences_diverged_at_least_once": 0,
+    "sequence_first_divergence_rate": 0.0,
+    "hazard_by_position": [
+      {
+        "pos": 0,
+        "at_risk": 200,
+        "hazard": 0.0
+      },
+      {
+        "pos": 1,
+        "at_risk": 200,
+        "hazard": 0.0
+      },
+      {
+        "pos": 2,
+        "at_risk": 199,
+        "hazard": 0.0
+      },
+      {
+        "pos": 3,
+        "at_risk": 199,
+        "hazard": 0.0
+      },
+      {
+        "pos": 4,
+        "at_risk": 198,
+        "hazard": 0.0
+      },
+      {
+        "pos": 5,
+        "at_risk": 197,
+        "hazard": 0.0
+      },
+      {
+        "pos": 6,
+        "at_risk": 190,
+        "hazard": 0.0
+      },
+      {
+        "pos": 7,
+        "at_risk": 186,
+        "hazard": 0.0
+      },
+      {
+        "pos": 8,
+        "at_risk": 179,
+        "hazard": 0.0
+      },
+      {
+        "pos": 9,
+        "at_risk": 178,
+        "hazard": 0.0
+      },
+      {
+        "pos": 10,
+        "at_risk": 172,
+        "hazard": 0.0
+      },
+      {
+        "pos": 11,
+        "at_risk": 167,
+        "hazard": 0.0
+      },
+      {
+        "pos": 12,
+        "at_risk": 165,
+        "hazard": 0.0
+      },
+      {
+        "pos": 13,
+        "at_risk": 162,
+        "hazard": 0.0
+      },
+      {
+        "pos": 14,
+        "at_risk": 159,
+        "hazard": 0.0
+      },
+      {
+        "pos": 15,
+        "at_risk": 157,
+        "hazard": 0.0
+      },
+      {
+        "pos": 16,
+        "at_risk": 156,
+        "hazard": 0.0
+      },
+      {
+        "pos": 17,
+        "at_risk": 156,
+        "hazard": 0.0
+      },
+      {
+        "pos": 18,
+        "at_risk": 156,
+        "hazard": 0.0
+      },
+      {
+        "pos": 19,
+        "at_risk": 155,
+        "hazard": 0.0
+      },
+      {
+        "pos": 20,
+        "at_risk": 154,
+        "hazard": 0.0
+      },
+      {
+        "pos": 21,
+        "at_risk": 152,
+        "hazard": 0.0
+      },
+      {
+        "pos": 22,
+        "at_risk": 151,
+        "hazard": 0.0
+      },
+      {
+        "pos": 23,
+        "at_risk": 151,
+        "hazard": 0.0
+      },
+      {
+        "pos": 24,
+        "at_risk": 151,
+        "hazard": 0.0
+      },
+      {
+        "pos": 25,
+        "at_risk": 150,
+        "hazard": 0.0
+      },
+      {
+        "pos": 26,
+        "at_risk": 150,
+        "hazard": 0.0
+      },
+      {
+        "pos": 27,
+        "at_risk": 149,
+        "hazard": 0.0
+      },
+      {
+        "pos": 28,
+        "at_risk": 149,
+        "hazard": 0.0
+      },
+      {
+        "pos": 29,
+        "at_risk": 148,
+        "hazard": 0.0
+      },
+      {
+        "pos": 30,
+        "at_risk": 146,
+        "hazard": 0.0
+      },
+      {
+        "pos": 31,
+        "at_risk": 144,
+        "hazard": 0.0
+      },
+      {
+        "pos": 32,
+        "at_risk": 144,
+        "hazard": 0.0
+      },
+      {
+        "pos": 33,
+        "at_risk": 143,
+        "hazard": 0.0
+      },
+      {
+        "pos": 34,
+        "at_risk": 143,
+        "hazard": 0.0
+      },
+      {
+        "pos": 35,
+        "at_risk": 142,
+        "hazard": 0.0
+      },
+      {
+        "pos": 36,
+        "at_risk": 141,
+        "hazard": 0.0
+      },
+      {
+        "pos": 37,
+        "at_risk": 141,
+        "hazard": 0.0
+      },
+      {
+        "pos": 38,
+        "at_risk": 141,
+        "hazard": 0.0
+      },
+      {
+        "pos": 39,
+        "at_risk": 140,
+        "hazard": 0.0
+      },
+      {
+        "pos": 40,
+        "at_risk": 140,
+        "hazard": 0.0
+      },
+      {
+        "pos": 41,
+        "at_risk": 139,
+        "hazard": 0.0
+      },
+      {
+        "pos": 42,
+        "at_risk": 139,
+        "hazard": 0.0
+      },
+      {
+        "pos": 43,
+        "at_risk": 138,
+        "hazard": 0.0
+      },
+      {
+        "pos": 44,
+        "at_risk": 138,
+        "hazard": 0.0
+      },
+      {
+        "pos": 45,
+        "at_risk": 136,
+        "hazard": 0.0
+      },
+      {
+        "pos": 46,
+        "at_risk": 136,
+        "hazard": 0.0
+      },
+      {
+        "pos": 47,
+        "at_risk": 136,
+        "hazard": 0.0
+      },
+      {
+        "pos": 48,
+        "at_risk": 136,
+        "hazard": 0.0
+      },
+      {
+        "pos": 49,
+        "at_risk": 136,
+        "hazard": 0.0
+      },
+      {
+        "pos": 50,
+        "at_risk": 136,
+        "hazard": 0.0
+      },
+      {
+        "pos": 51,
+        "at_risk": 136,
+        "hazard": 0.0
+      },
+      {
+        "pos": 52,
+        "at_risk": 136,
+        "hazard": 0.0
+      },
+      {
+        "pos": 53,
+        "at_risk": 136,
+        "hazard": 0.0
+      },
+      {
+        "pos": 54,
+        "at_risk": 136,
+        "hazard": 0.0
+      },
+      {
+        "pos": 55,
+        "at_risk": 135,
+        "hazard": 0.0
+      },
+      {
+        "pos": 56,
+        "at_risk": 134,
+        "hazard": 0.0
+      },
+      {
+        "pos": 57,
+        "at_risk": 133,
+        "hazard": 0.0
+      },
+      {
+        "pos": 58,
+        "at_risk": 133,
+        "hazard": 0.0
+      },
+      {
+        "pos": 59,
+        "at_risk": 133,
+        "hazard": 0.0
+      },
+      {
+        "pos": 60,
+        "at_risk": 132,
+        "hazard": 0.0
+      },
+      {
+        "pos": 61,
+        "at_risk": 132,
+        "hazard": 0.0
+      },
+      {
+        "pos": 62,
+        "at_risk": 131,
+        "hazard": 0.0
+      },
+      {
+        "pos": 63,
+        "at_risk": 129,
+        "hazard": 0.0
+      }
+    ],
+    "mean_hazard_excl_zero_at_risk": 0.0
+  },
+  "0.98": {
+    "aggregate_mismatch_rate": 0.0,
+    "n_sequences": 200,
+    "n_sequences_diverged_at_least_once": 0,
+    "sequence_first_divergence_rate": 0.0,
+    "hazard_by_position": [
+      {
+        "pos": 0,
+        "at_risk": 200,
+        "hazard": 0.0
+      },
+      {
+        "pos": 1,
+        "at_risk": 200,
+        "hazard": 0.0
+      },
+      {
+        "pos": 2,
+        "at_risk": 199,
+        "hazard": 0.0
+      },
+      {
+        "pos": 3,
+        "at_risk": 199,
+        "hazard": 0.0
+      },
+      {
+        "pos": 4,
+        "at_risk": 198,
+        "hazard": 0.0
+      },
+      {
+        "pos": 5,
+        "at_risk": 197,
+        "hazard": 0.0
+      },
+      {
+        "pos": 6,
+        "at_risk": 190,
+        "hazard": 0.0
+      },
+      {
+        "pos": 7,
+        "at_risk": 186,
+        "hazard": 0.0
+      },
+      {
+        "pos": 8,
+        "at_risk": 179,
+        "hazard": 0.0
+      },
+      {
+        "pos": 9,
+        "at_risk": 178,
+        "hazard": 0.0
+      },
+      {
+        "pos": 10,
+        "at_risk": 172,
+        "hazard": 0.0
+      },
+      {
+        "pos": 11,
+        "at_risk": 168,
+        "hazard": 0.0
+      },
+      {
+        "pos": 12,
+        "at_risk": 165,
+        "hazard": 0.0
+      },
+      {
+        "pos": 13,
+        "at_risk": 162,
+        "hazard": 0.0
+      },
+      {
+        "pos": 14,
+        "at_risk": 159,
+        "hazard": 0.0
+      },
+      {
+        "pos": 15,
+        "at_risk": 157,
+        "hazard": 0.0
+      },
+      {
+        "pos": 16,
+        "at_risk": 156,
+        "hazard": 0.0
+      },
+      {
+        "pos": 17,
+        "at_risk": 156,
+        "hazard": 0.0
+      },
+      {
+        "pos": 18,
+        "at_risk": 156,
+        "hazard": 0.0
+      },
+      {
+        "pos": 19,
+        "at_risk": 155,
+        "hazard": 0.0
+      },
+      {
+        "pos": 20,
+        "at_risk": 154,
+        "hazard": 0.0
+      },
+      {
+        "pos": 21,
+        "at_risk": 152,
+        "hazard": 0.0
+      },
+      {
+        "pos": 22,
+        "at_risk": 151,
+        "hazard": 0.0
+      },
+      {
+        "pos": 23,
+        "at_risk": 151,
+        "hazard": 0.0
+      },
+      {
+        "pos": 24,
+        "at_risk": 151,
+        "hazard": 0.0
+      },
+      {
+        "pos": 25,
+        "at_risk": 150,
+        "hazard": 0.0
+      },
+      {
+        "pos": 26,
+        "at_risk": 150,
+        "hazard": 0.0
+      },
+      {
+        "pos": 27,
+        "at_risk": 149,
+        "hazard": 0.0
+      },
+      {
+        "pos": 28,
+        "at_risk": 149,
+        "hazard": 0.0
+      },
+      {
+        "pos": 29,
+        "at_risk": 148,
+        "hazard": 0.0
+      },
+      {
+        "pos": 30,
+        "at_risk": 146,
+        "hazard": 0.0
+      },
+      {
+        "pos": 31,
+        "at_risk": 145,
+        "hazard": 0.0
+      },
+      {
+        "pos": 32,
+        "at_risk": 145,
+        "hazard": 0.0
+      },
+      {
+        "pos": 33,
+        "at_risk": 144,
+        "hazard": 0.0
+      },
+      {
+        "pos": 34,
+        "at_risk": 144,
+        "hazard": 0.0
+      },
+      {
+        "pos": 35,
+        "at_risk": 143,
+        "hazard": 0.0
+      },
+      {
+        "pos": 36,
+        "at_risk": 142,
+        "hazard": 0.0
+      },
+      {
+        "pos": 37,
+        "at_risk": 142,
+        "hazard": 0.0
+      },
+      {
+        "pos": 38,
+        "at_risk": 142,
+        "hazard": 0.0
+      },
+      {
+        "pos": 39,
+        "at_risk": 141,
+        "hazard": 0.0
+      },
+      {
+        "pos": 40,
+        "at_risk": 141,
+        "hazard": 0.0
+      },
+      {
+        "pos": 41,
+        "at_risk": 140,
+        "hazard": 0.0
+      },
+      {
+        "pos": 42,
+        "at_risk": 140,
+        "hazard": 0.0
+      },
+      {
+        "pos": 43,
+        "at_risk": 139,
+        "hazard": 0.0
+      },
+      {
+        "pos": 44,
+        "at_risk": 138,
+        "hazard": 0.0
+      },
+      {
+        "pos": 45,
+        "at_risk": 137,
+        "hazard": 0.0
+      },
+      {
+        "pos": 46,
+        "at_risk": 137,
+        "hazard": 0.0
+      },
+      {
+        "pos": 47,
+        "at_risk": 137,
+        "hazard": 0.0
+      },
+      {
+        "pos": 48,
+        "at_risk": 137,
+        "hazard": 0.0
+      },
+      {
+        "pos": 49,
+        "at_risk": 137,
+        "hazard": 0.0
+      },
+      {
+        "pos": 50,
+        "at_risk": 137,
+        "hazard": 0.0
+      },
+      {
+        "pos": 51,
+        "at_risk": 137,
+        "hazard": 0.0
+      },
+      {
+        "pos": 52,
+        "at_risk": 137,
+        "hazard": 0.0
+      },
+      {
+        "pos": 53,
+        "at_risk": 137,
+        "hazard": 0.0
+      },
+      {
+        "pos": 54,
+        "at_risk": 137,
+        "hazard": 0.0
+      },
+      {
+        "pos": 55,
+        "at_risk": 136,
+        "hazard": 0.0
+      },
+      {
+        "pos": 56,
+        "at_risk": 135,
+        "hazard": 0.0
+      },
+      {
+        "pos": 57,
+        "at_risk": 135,
+        "hazard": 0.0
+      },
+      {
+        "pos": 58,
+        "at_risk": 134,
+        "hazard": 0.0
+      },
+      {
+        "pos": 59,
+        "at_risk": 134,
+        "hazard": 0.0
+      },
+      {
+        "pos": 60,
+        "at_risk": 133,
+        "hazard": 0.0
+      },
+      {
+        "pos": 61,
+        "at_risk": 133,
+        "hazard": 0.0
+      },
+      {
+        "pos": 62,
+        "at_risk": 132,
+        "hazard": 0.0
+      },
+      {
+        "pos": 63,
+        "at_risk": 128,
+        "hazard": 0.0
+      }
+    ],
+    "mean_hazard_excl_zero_at_risk": 0.0
+  },
+  "0.95": {
+    "aggregate_mismatch_rate": 0.0,
+    "n_sequences": 200,
+    "n_sequences_diverged_at_least_once": 0,
+    "sequence_first_divergence_rate": 0.0,
+    "hazard_by_position": [
+      {
+        "pos": 0,
+        "at_risk": 200,
+        "hazard": 0.0
+      },
+      {
+        "pos": 1,
+        "at_risk": 200,
+        "hazard": 0.0
+      },
+      {
+        "pos": 2,
+        "at_risk": 199,
+        "hazard": 0.0
+      },
+      {
+        "pos": 3,
+        "at_risk": 199,
+        "hazard": 0.0
+      },
+      {
+        "pos": 4,
+        "at_risk": 198,
+        "hazard": 0.0
+      },
+      {
+        "pos": 5,
+        "at_risk": 197,
+        "hazard": 0.0
+      },
+      {
+        "pos": 6,
+        "at_risk": 190,
+        "hazard": 0.0
+      },
+      {
+        "pos": 7,
+        "at_risk": 186,
+        "hazard": 0.0
+      },
+      {
+        "pos": 8,
+        "at_risk": 178,
+        "hazard": 0.0
+      },
+      {
+        "pos": 9,
+        "at_risk": 177,
+        "hazard": 0.0
+      },
+      {
+        "pos": 10,
+        "at_risk": 171,
+        "hazard": 0.0
+      },
+      {
+        "pos": 11,
+        "at_risk": 167,
+        "hazard": 0.0
+      },
+      {
+        "pos": 12,
+        "at_risk": 164,
+        "hazard": 0.0
+      },
+      {
+        "pos": 13,
+        "at_risk": 161,
+        "hazard": 0.0
+      },
+      {
+        "pos": 14,
+        "at_risk": 158,
+        "hazard": 0.0
+      },
+      {
+        "pos": 15,
+        "at_risk": 156,
+        "hazard": 0.0
+      },
+      {
+        "pos": 16,
+        "at_risk": 155,
+        "hazard": 0.0
+      },
+      {
+        "pos": 17,
+        "at_risk": 154,
+        "hazard": 0.0
+      },
+      {
+        "pos": 18,
+        "at_risk": 153,
+        "hazard": 0.0
+      },
+      {
+        "pos": 19,
+        "at_risk": 153,
+        "hazard": 0.0
+      },
+      {
+        "pos": 20,
+        "at_risk": 151,
+        "hazard": 0.0
+      },
+      {
+        "pos": 21,
+        "at_risk": 149,
+        "hazard": 0.0
+      },
+      {
+        "pos": 22,
+        "at_risk": 149,
+        "hazard": 0.0
+      },
+      {
+        "pos": 23,
+        "at_risk": 149,
+        "hazard": 0.0
+      },
+      {
+        "pos": 24,
+        "at_risk": 148,
+        "hazard": 0.0
+      },
+      {
+        "pos": 25,
+        "at_risk": 147,
+        "hazard": 0.0
+      },
+      {
+        "pos": 26,
+        "at_risk": 147,
+        "hazard": 0.0
+      },
+      {
+        "pos": 27,
+        "at_risk": 147,
+        "hazard": 0.0
+      },
+      {
+        "pos": 28,
+        "at_risk": 146,
+        "hazard": 0.0
+      },
+      {
+        "pos": 29,
+        "at_risk": 146,
+        "hazard": 0.0
+      },
+      {
+        "pos": 30,
+        "at_risk": 145,
+        "hazard": 0.0
+      },
+      {
+        "pos": 31,
+        "at_risk": 144,
+        "hazard": 0.0
+      },
+      {
+        "pos": 32,
+        "at_risk": 144,
+        "hazard": 0.0
+      },
+      {
+        "pos": 33,
+        "at_risk": 144,
+        "hazard": 0.0
+      },
+      {
+        "pos": 34,
+        "at_risk": 143,
+        "hazard": 0.0
+      },
+      {
+        "pos": 35,
+        "at_risk": 141,
+        "hazard": 0.0
+      },
+      {
+        "pos": 36,
+        "at_risk": 139,
+        "hazard": 0.0
+      },
+      {
+        "pos": 37,
+        "at_risk": 139,
+        "hazard": 0.0
+      },
+      {
+        "pos": 38,
+        "at_risk": 139,
+        "hazard": 0.0
+      },
+      {
+        "pos": 39,
+        "at_risk": 139,
+        "hazard": 0.0
+      },
+      {
+        "pos": 40,
+        "at_risk": 139,
+        "hazard": 0.0
+      },
+      {
+        "pos": 41,
+        "at_risk": 139,
+        "hazard": 0.0
+      },
+      {
+        "pos": 42,
+        "at_risk": 139,
+        "hazard": 0.0
+      },
+      {
+        "pos": 43,
+        "at_risk": 138,
+        "hazard": 0.0
+      },
+      {
+        "pos": 44,
+        "at_risk": 137,
+        "hazard": 0.0
+      },
+      {
+        "pos": 45,
+        "at_risk": 136,
+        "hazard": 0.0
+      },
+      {
+        "pos": 46,
+        "at_risk": 136,
+        "hazard": 0.0
+      },
+      {
+        "pos": 47,
+        "at_risk": 136,
+        "hazard": 0.0
+      },
+      {
+        "pos": 48,
+        "at_risk": 136,
+        "hazard": 0.0
+      },
+      {
+        "pos": 49,
+        "at_risk": 135,
+        "hazard": 0.0
+      },
+      {
+        "pos": 50,
+        "at_risk": 135,
+        "hazard": 0.0
+      },
+      {
+        "pos": 51,
+        "at_risk": 134,
+        "hazard": 0.0
+      },
+      {
+        "pos": 52,
+        "at_risk": 134,
+        "hazard": 0.0
+      },
+      {
+        "pos": 53,
+        "at_risk": 134,
+        "hazard": 0.0
+      },
+      {
+        "pos": 54,
+        "at_risk": 133,
+        "hazard": 0.0
+      },
+      {
+        "pos": 55,
+        "at_risk": 132,
+        "hazard": 0.0
+      },
+      {
+        "pos": 56,
+        "at_risk": 130,
+        "hazard": 0.0
+      },
+      {
+        "pos": 57,
+        "at_risk": 129,
+        "hazard": 0.0
+      },
+      {
+        "pos": 58,
+        "at_risk": 129,
+        "hazard": 0.0
+      },
+      {
+        "pos": 59,
+        "at_risk": 128,
+        "hazard": 0.0
+      },
+      {
+        "pos": 60,
+        "at_risk": 128,
+        "hazard": 0.0
+      },
+      {
+        "pos": 61,
+        "at_risk": 127,
+        "hazard": 0.0
+      },
+      {
+        "pos": 62,
+        "at_risk": 126,
+        "hazard": 0.0
+      },
+      {
+        "pos": 63,
+        "at_risk": 125,
+        "hazard": 0.0
+      }
+    ],
+    "mean_hazard_excl_zero_at_risk": 0.0
+  },
+  "0.9": {
+    "aggregate_mismatch_rate": 0.0,
+    "n_sequences": 200,
+    "n_sequences_diverged_at_least_once": 0,
+    "sequence_first_divergence_rate": 0.0,
+    "hazard_by_position": [
+      {
+        "pos": 0,
+        "at_risk": 200,
+        "hazard": 0.0
+      },
+      {
+        "pos": 1,
+        "at_risk": 200,
+        "hazard": 0.0
+      },
+      {
+        "pos": 2,
+        "at_risk": 199,
+        "hazard": 0.0
+      },
+      {
+        "pos": 3,
+        "at_risk": 199,
+        "hazard": 0.0
+      },
+      {
+        "pos": 4,
+        "at_risk": 198,
+        "hazard": 0.0
+      },
+      {
+        "pos": 5,
+        "at_risk": 197,
+        "hazard": 0.0
+      },
+      {
+        "pos": 6,
+        "at_risk": 191,
+        "hazard": 0.0
+      },
+      {
+        "pos": 7,
+        "at_risk": 187,
+        "hazard": 0.0
+      },
+      {
+        "pos": 8,
+        "at_risk": 179,
+        "hazard": 0.0
+      },
+      {
+        "pos": 9,
+        "at_risk": 177,
+        "hazard": 0.0
+      },
+      {
+        "pos": 10,
+        "at_risk": 172,
+        "hazard": 0.0
+      },
+      {
+        "pos": 11,
+        "at_risk": 167,
+        "hazard": 0.0
+      },
+      {
+        "pos": 12,
+        "at_risk": 164,
+        "hazard": 0.0
+      },
+      {
+        "pos": 13,
+        "at_risk": 162,
+        "hazard": 0.0
+      },
+      {
+        "pos": 14,
+        "at_risk": 159,
+        "hazard": 0.0
+      },
+      {
+        "pos": 15,
+        "at_risk": 159,
+        "hazard": 0.0
+      },
+      {
+        "pos": 16,
+        "at_risk": 158,
+        "hazard": 0.0
+      },
+      {
+        "pos": 17,
+        "at_risk": 158,
+        "hazard": 0.0
+      },
+      {
+        "pos": 18,
+        "at_risk": 156,
+        "hazard": 0.0
+      },
+      {
+        "pos": 19,
+        "at_risk": 156,
+        "hazard": 0.0
+      },
+      {
+        "pos": 20,
+        "at_risk": 153,
+        "hazard": 0.0
+      },
+      {
+        "pos": 21,
+        "at_risk": 151,
+        "hazard": 0.0
+      },
+      {
+        "pos": 22,
+        "at_risk": 150,
+        "hazard": 0.0
+      },
+      {
+        "pos": 23,
+        "at_risk": 150,
+        "hazard": 0.0
+      },
+      {
+        "pos": 24,
+        "at_risk": 150,
+        "hazard": 0.0
+      },
+      {
+        "pos": 25,
+        "at_risk": 149,
+        "hazard": 0.0
+      },
+      {
+        "pos": 26,
+        "at_risk": 149,
+        "hazard": 0.0
+      },
+      {
+        "pos": 27,
+        "at_risk": 149,
+        "hazard": 0.0
+      },
+      {
+        "pos": 28,
+        "at_risk": 145,
+        "hazard": 0.0
+      },
+      {
+        "pos": 29,
+        "at_risk": 144,
+        "hazard": 0.0
+      },
+      {
+        "pos": 30,
+        "at_risk": 143,
+        "hazard": 0.0
+      },
+      {
+        "pos": 31,
+        "at_risk": 141,
+        "hazard": 0.0
+      },
+      {
+        "pos": 32,
+        "at_risk": 141,
+        "hazard": 0.0
+      },
+      {
+        "pos": 33,
+        "at_risk": 140,
+        "hazard": 0.0
+      },
+      {
+        "pos": 34,
+        "at_risk": 140,
+        "hazard": 0.0
+      },
+      {
+        "pos": 35,
+        "at_risk": 138,
+        "hazard": 0.0
+      },
+      {
+        "pos": 36,
+        "at_risk": 137,
+        "hazard": 0.0
+      },
+      {
+        "pos": 37,
+        "at_risk": 137,
+        "hazard": 0.0
+      },
+      {
+        "pos": 38,
+        "at_risk": 137,
+        "hazard": 0.0
+      },
+      {
+        "pos": 39,
+        "at_risk": 136,
+        "hazard": 0.0
+      },
+      {
+        "pos": 40,
+        "at_risk": 136,
+        "hazard": 0.0
+      },
+      {
+        "pos": 41,
+        "at_risk": 136,
+        "hazard": 0.0
+      },
+      {
+        "pos": 42,
+        "at_risk": 135,
+        "hazard": 0.0
+      },
+      {
+        "pos": 43,
+        "at_risk": 133,
+        "hazard": 0.0
+      },
+      {
+        "pos": 44,
+        "at_risk": 131,
+        "hazard": 0.0
+      },
+      {
+        "pos": 45,
+        "at_risk": 130,
+        "hazard": 0.0
+      },
+      {
+        "pos": 46,
+        "at_risk": 130,
+        "hazard": 0.0
+      },
+      {
+        "pos": 47,
+        "at_risk": 130,
+        "hazard": 0.0
+      },
+      {
+        "pos": 48,
+        "at_risk": 130,
+        "hazard": 0.0
+      },
+      {
+        "pos": 49,
+        "at_risk": 130,
+        "hazard": 0.0
+      },
+      {
+        "pos": 50,
+        "at_risk": 130,
+        "hazard": 0.0
+      },
+      {
+        "pos": 51,
+        "at_risk": 129,
+        "hazard": 0.0
+      },
+      {
+        "pos": 52,
+        "at_risk": 129,
+        "hazard": 0.0
+      },
+      {
+        "pos": 53,
+        "at_risk": 128,
+        "hazard": 0.0
+      },
+      {
+        "pos": 54,
+        "at_risk": 126,
+        "hazard": 0.0
+      },
+      {
+        "pos": 55,
+        "at_risk": 125,
+        "hazard": 0.0
+      },
+      {
+        "pos": 56,
+        "at_risk": 124,
+        "hazard": 0.0
+      },
+      {
+        "pos": 57,
+        "at_risk": 123,
+        "hazard": 0.0
+      },
+      {
+        "pos": 58,
+        "at_risk": 123,
+        "hazard": 0.0
+      },
+      {
+        "pos": 59,
+        "at_risk": 123,
+        "hazard": 0.0
+      },
+      {
+        "pos": 60,
+        "at_risk": 123,
+        "hazard": 0.0
+      },
+      {
+        "pos": 61,
+        "at_risk": 123,
+        "hazard": 0.0
+      },
+      {
+        "pos": 62,
+        "at_risk": 121,
+        "hazard": 0.0
+      },
+      {
+        "pos": 63,
+        "at_risk": 120,
+        "hazard": 0.0
+      }
+    ],
+    "mean_hazard_excl_zero_at_risk": 0.0
+  },
+  "0.85": {
+    "aggregate_mismatch_rate": 0.0,
+    "n_sequences": 200,
+    "n_sequences_diverged_at_least_once": 0,
+    "sequence_first_divergence_rate": 0.0,
+    "hazard_by_position": [
+      {
+        "pos": 0,
+        "at_risk": 200,
+        "hazard": 0.0
+      },
+      {
+        "pos": 1,
+        "at_risk": 200,
+        "hazard": 0.0
+      },
+      {
+        "pos": 2,
+        "at_risk": 199,
+        "hazard": 0.0
+      },
+      {
+        "pos": 3,
+        "at_risk": 199,
+        "hazard": 0.0
+      },
+      {
+        "pos": 4,
+        "at_risk": 199,
+        "hazard": 0.0
+      },
+      {
+        "pos": 5,
+        "at_risk": 197,
+        "hazard": 0.0
+      },
+      {
+        "pos": 6,
+        "at_risk": 191,
+        "hazard": 0.0
+      },
+      {
+        "pos": 7,
+        "at_risk": 187,
+        "hazard": 0.0
+      },
+      {
+        "pos": 8,
+        "at_risk": 179,
+        "hazard": 0.0
+      },
+      {
+        "pos": 9,
+        "at_risk": 176,
+        "hazard": 0.0
+      },
+      {
+        "pos": 10,
+        "at_risk": 171,
+        "hazard": 0.0
+      },
+      {
+        "pos": 11,
+        "at_risk": 168,
+        "hazard": 0.0
+      },
+      {
+        "pos": 12,
+        "at_risk": 165,
+        "hazard": 0.0
+      },
+      {
+        "pos": 13,
+        "at_risk": 163,
+        "hazard": 0.0
+      },
+      {
+        "pos": 14,
+        "at_risk": 159,
+        "hazard": 0.0
+      },
+      {
+        "pos": 15,
+        "at_risk": 158,
+        "hazard": 0.0
+      },
+      {
+        "pos": 16,
+        "at_risk": 158,
+        "hazard": 0.0
+      },
+      {
+        "pos": 17,
+        "at_risk": 158,
+        "hazard": 0.0
+      },
+      {
+        "pos": 18,
+        "at_risk": 155,
+        "hazard": 0.0
+      },
+      {
+        "pos": 19,
+        "at_risk": 155,
+        "hazard": 0.0
+      },
+      {
+        "pos": 20,
+        "at_risk": 152,
+        "hazard": 0.0
+      },
+      {
+        "pos": 21,
+        "at_risk": 151,
+        "hazard": 0.0
+      },
+      {
+        "pos": 22,
+        "at_risk": 151,
+        "hazard": 0.0
+      },
+      {
+        "pos": 23,
+        "at_risk": 151,
+        "hazard": 0.0
+      },
+      {
+        "pos": 24,
+        "at_risk": 151,
+        "hazard": 0.0
+      },
+      {
+        "pos": 25,
+        "at_risk": 150,
+        "hazard": 0.0
+      },
+      {
+        "pos": 26,
+        "at_risk": 149,
+        "hazard": 0.0
+      },
+      {
+        "pos": 27,
+        "at_risk": 149,
+        "hazard": 0.0
+      },
+      {
+        "pos": 28,
+        "at_risk": 146,
+        "hazard": 0.0
+      },
+      {
+        "pos": 29,
+        "at_risk": 145,
+        "hazard": 0.0
+      },
+      {
+        "pos": 30,
+        "at_risk": 144,
+        "hazard": 0.0
+      },
+      {
+        "pos": 31,
+        "at_risk": 144,
+        "hazard": 0.0
+      },
+      {
+        "pos": 32,
+        "at_risk": 142,
+        "hazard": 0.0
+      },
+      {
+        "pos": 33,
+        "at_risk": 142,
+        "hazard": 0.0
+      },
+      {
+        "pos": 34,
+        "at_risk": 142,
+        "hazard": 0.0
+      },
+      {
+        "pos": 35,
+        "at_risk": 142,
+        "hazard": 0.0
+      },
+      {
+        "pos": 36,
+        "at_risk": 141,
+        "hazard": 0.0
+      },
+      {
+        "pos": 37,
+        "at_risk": 141,
+        "hazard": 0.0
+      },
+      {
+        "pos": 38,
+        "at_risk": 140,
+        "hazard": 0.0
+      },
+      {
+        "pos": 39,
+        "at_risk": 140,
+        "hazard": 0.0
+      },
+      {
+        "pos": 40,
+        "at_risk": 139,
+        "hazard": 0.0
+      },
+      {
+        "pos": 41,
+        "at_risk": 138,
+        "hazard": 0.0
+      },
+      {
+        "pos": 42,
+        "at_risk": 137,
+        "hazard": 0.0
+      },
+      {
+        "pos": 43,
+        "at_risk": 135,
+        "hazard": 0.0
+      },
+      {
+        "pos": 44,
+        "at_risk": 133,
+        "hazard": 0.0
+      },
+      {
+        "pos": 45,
+        "at_risk": 132,
+        "hazard": 0.0
+      },
+      {
+        "pos": 46,
+        "at_risk": 132,
+        "hazard": 0.0
+      },
+      {
+        "pos": 47,
+        "at_risk": 132,
+        "hazard": 0.0
+      },
+      {
+        "pos": 48,
+        "at_risk": 132,
+        "hazard": 0.0
+      },
+      {
+        "pos": 49,
+        "at_risk": 131,
+        "hazard": 0.0
+      },
+      {
+        "pos": 50,
+        "at_risk": 131,
+        "hazard": 0.0
+      },
+      {
+        "pos": 51,
+        "at_risk": 131,
+        "hazard": 0.0
+      },
+      {
+        "pos": 52,
+        "at_risk": 131,
+        "hazard": 0.0
+      },
+      {
+        "pos": 53,
+        "at_risk": 131,
+        "hazard": 0.0
+      },
+      {
+        "pos": 54,
+        "at_risk": 131,
+        "hazard": 0.0
+      },
+      {
+        "pos": 55,
+        "at_risk": 131,
+        "hazard": 0.0
+      },
+      {
+        "pos": 56,
+        "at_risk": 130,
+        "hazard": 0.0
+      },
+      {
+        "pos": 57,
+        "at_risk": 130,
+        "hazard": 0.0
+      },
+      {
+        "pos": 58,
+        "at_risk": 130,
+        "hazard": 0.0
+      },
+      {
+        "pos": 59,
+        "at_risk": 129,
+        "hazard": 0.0
+      },
+      {
+        "pos": 60,
+        "at_risk": 128,
+        "hazard": 0.0
+      },
+      {
+        "pos": 61,
+        "at_risk": 127,
+        "hazard": 0.0
+      },
+      {
+        "pos": 62,
+        "at_risk": 124,
+        "hazard": 0.0
+      },
+      {
+        "pos": 63,
+        "at_risk": 124,
+        "hazard": 0.0
+      }
+    ],
+    "mean_hazard_excl_zero_at_risk": 0.0
+  },
+  "0.8": {
+    "aggregate_mismatch_rate": 0.0,
+    "n_sequences": 200,
+    "n_sequences_diverged_at_least_once": 0,
+    "sequence_first_divergence_rate": 0.0,
+    "hazard_by_position": [
+      {
+        "pos": 0,
+        "at_risk": 200,
+        "hazard": 0.0
+      },
+      {
+        "pos": 1,
+        "at_risk": 200,
+        "hazard": 0.0
+      },
+      {
+        "pos": 2,
+        "at_risk": 199,
+        "hazard": 0.0
+      },
+      {
+        "pos": 3,
+        "at_risk": 199,
+        "hazard": 0.0
+      },
+      {
+        "pos": 4,
+        "at_risk": 199,
+        "hazard": 0.0
+      },
+      {
+        "pos": 5,
+        "at_risk": 197,
+        "hazard": 0.0
+      },
+      {
+        "pos": 6,
+        "at_risk": 192,
+        "hazard": 0.0
+      },
+      {
+        "pos": 7,
+        "at_risk": 187,
+        "hazard": 0.0
+      },
+      {
+        "pos": 8,
+        "at_risk": 178,
+        "hazard": 0.0
+      },
+      {
+        "pos": 9,
+        "at_risk": 173,
+        "hazard": 0.0
+      },
+      {
+        "pos": 10,
+        "at_risk": 170,
+        "hazard": 0.0
+      },
+      {
+        "pos": 11,
+        "at_risk": 167,
+        "hazard": 0.0
+      },
+      {
+        "pos": 12,
+        "at_risk": 163,
+        "hazard": 0.0
+      },
+      {
+        "pos": 13,
+        "at_risk": 162,
+        "hazard": 0.0
+      },
+      {
+        "pos": 14,
+        "at_risk": 158,
+        "hazard": 0.0
+      },
+      {
+        "pos": 15,
+        "at_risk": 158,
+        "hazard": 0.0
+      },
+      {
+        "pos": 16,
+        "at_risk": 156,
+        "hazard": 0.0
+      },
+      {
+        "pos": 17,
+        "at_risk": 156,
+        "hazard": 0.0
+      },
+      {
+        "pos": 18,
+        "at_risk": 154,
+        "hazard": 0.0
+      },
+      {
+        "pos": 19,
+        "at_risk": 153,
+        "hazard": 0.0
+      },
+      {
+        "pos": 20,
+        "at_risk": 150,
+        "hazard": 0.0
+      },
+      {
+        "pos": 21,
+        "at_risk": 150,
+        "hazard": 0.0
+      },
+      {
+        "pos": 22,
+        "at_risk": 149,
+        "hazard": 0.0
+      },
+      {
+        "pos": 23,
+        "at_risk": 148,
+        "hazard": 0.0
+      },
+      {
+        "pos": 24,
+        "at_risk": 148,
+        "hazard": 0.0
+      },
+      {
+        "pos": 25,
+        "at_risk": 146,
+        "hazard": 0.0
+      },
+      {
+        "pos": 26,
+        "at_risk": 145,
+        "hazard": 0.0
+      },
+      {
+        "pos": 27,
+        "at_risk": 145,
+        "hazard": 0.0
+      },
+      {
+        "pos": 28,
+        "at_risk": 143,
+        "hazard": 0.0
+      },
+      {
+        "pos": 29,
+        "at_risk": 141,
+        "hazard": 0.0
+      },
+      {
+        "pos": 30,
+        "at_risk": 140,
+        "hazard": 0.0
+      },
+      {
+        "pos": 31,
+        "at_risk": 140,
+        "hazard": 0.0
+      },
+      {
+        "pos": 32,
+        "at_risk": 139,
+        "hazard": 0.0
+      },
+      {
+        "pos": 33,
+        "at_risk": 139,
+        "hazard": 0.0
+      },
+      {
+        "pos": 34,
+        "at_risk": 138,
+        "hazard": 0.0
+      },
+      {
+        "pos": 35,
+        "at_risk": 138,
+        "hazard": 0.0
+      },
+      {
+        "pos": 36,
+        "at_risk": 136,
+        "hazard": 0.0
+      },
+      {
+        "pos": 37,
+        "at_risk": 136,
+        "hazard": 0.0
+      },
+      {
+        "pos": 38,
+        "at_risk": 135,
+        "hazard": 0.0
+      },
+      {
+        "pos": 39,
+        "at_risk": 135,
+        "hazard": 0.0
+      },
+      {
+        "pos": 40,
+        "at_risk": 134,
+        "hazard": 0.0
+      },
+      {
+        "pos": 41,
+        "at_risk": 133,
+        "hazard": 0.0
+      },
+      {
+        "pos": 42,
+        "at_risk": 133,
+        "hazard": 0.0
+      },
+      {
+        "pos": 43,
+        "at_risk": 132,
+        "hazard": 0.0
+      },
+      {
+        "pos": 44,
+        "at_risk": 130,
+        "hazard": 0.0
+      },
+      {
+        "pos": 45,
+        "at_risk": 130,
+        "hazard": 0.0
+      },
+      {
+        "pos": 46,
+        "at_risk": 130,
+        "hazard": 0.0
+      },
+      {
+        "pos": 47,
+        "at_risk": 130,
+        "hazard": 0.0
+      },
+      {
+        "pos": 48,
+        "at_risk": 130,
+        "hazard": 0.0
+      },
+      {
+        "pos": 49,
+        "at_risk": 130,
+        "hazard": 0.0
+      },
+      {
+        "pos": 50,
+        "at_risk": 130,
+        "hazard": 0.0
+      },
+      {
+        "pos": 51,
+        "at_risk": 130,
+        "hazard": 0.0
+      },
+      {
+        "pos": 52,
+        "at_risk": 130,
+        "hazard": 0.0
+      },
+      {
+        "pos": 53,
+        "at_risk": 130,
+        "hazard": 0.0
+      },
+      {
+        "pos": 54,
+        "at_risk": 128,
+        "hazard": 0.0
+      },
+      {
+        "pos": 55,
+        "at_risk": 128,
+        "hazard": 0.0
+      },
+      {
+        "pos": 56,
+        "at_risk": 128,
+        "hazard": 0.0
+      },
+      {
+        "pos": 57,
+        "at_risk": 128,
+        "hazard": 0.0
+      },
+      {
+        "pos": 58,
+        "at_risk": 128,
+        "hazard": 0.0
+      },
+      {
+        "pos": 59,
+        "at_risk": 125,
+        "hazard": 0.0
+      },
+      {
+        "pos": 60,
+        "at_risk": 123,
+        "hazard": 0.0
+      },
+      {
+        "pos": 61,
+        "at_risk": 122,
+        "hazard": 0.0
+      },
+      {
+        "pos": 62,
+        "at_risk": 120,
+        "hazard": 0.0
+      },
+      {
+        "pos": 63,
+        "at_risk": 119,
+        "hazard": 0.0
+      }
+    ],
+    "mean_hazard_excl_zero_at_risk": 0.0
+  }
+}

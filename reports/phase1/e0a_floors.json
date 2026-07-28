@@ -1,0 +1,71 @@
+{
+  "bs1_eager": {
+    "mean": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.0,
+    "n_tokens": 9394,
+    "n_prompts": 200,
+    "n_boot": 1000,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "bs1_sdpa": {
+    "mean": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.0,
+    "n_tokens": 9394,
+    "n_prompts": 200,
+    "n_boot": 1000,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "bs4_eager": {
+    "mean": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.0,
+    "n_tokens": 9394,
+    "n_prompts": 200,
+    "n_boot": 1000,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "bs4_sdpa": {
+    "mean": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.0,
+    "n_tokens": 9394,
+    "n_prompts": 200,
+    "n_boot": 1000,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "bs16_eager": {
+    "mean": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.0,
+    "n_tokens": 9394,
+    "n_prompts": 200,
+    "n_boot": 1000,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "bs16_sdpa": {
+    "mean": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.0,
+    "n_tokens": 9394,
+    "n_prompts": 200,
+    "n_boot": 1000,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "batch_size_effect_bs1_vs_bs16_eager": {
+    "mean": 0.020685495285703882,
+    "ci_lo": 0.01939512709179323,
+    "ci_hi": 0.021956115686376374,
+    "n_tokens": 9394,
+    "n_prompts": 200,
+    "n_boot": 1000,
+    "p99": 0.14095622062683102
+  }
+}

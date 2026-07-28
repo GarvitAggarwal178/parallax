@@ -1,0 +1,32 @@
+=== temp0.7_topp0.9 inv=off tag=1 ===
+(EngineCore pid=1555) INFO 07-28 08:25:47 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=1555) INFO 07-28 08:25:47 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E0b off1_0.7_0.9] batch_invariant=False wrote 9394 token rows -> reports/phase0_5/e0b
+=== temp0.7_topp0.9 inv=off tag=2 ===
+(EngineCore pid=1788) INFO 07-28 08:26:59 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=1788) INFO 07-28 08:26:59 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E0b off2_0.7_0.9] batch_invariant=False wrote 9394 token rows -> reports/phase0_5/e0b
+=== temp0.7_topp0.9 inv=on tag=1 ===
+(EngineCore pid=2195) INFO 07-28 08:28:38 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=2195) INFO 07-28 08:28:38 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E0b on1_0.7_0.9] batch_invariant=True wrote 9394 token rows -> reports/phase0_5/e0b
+=== temp0.7_topp0.9 inv=on tag=2 ===
+(EngineCore pid=2580) INFO 07-28 08:29:58 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=2580) INFO 07-28 08:29:58 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E0b on2_0.7_0.9] batch_invariant=True wrote 9394 token rows -> reports/phase0_5/e0b
+=== temp0.3_topp0.95 inv=off tag=1 ===
+(EngineCore pid=2824) INFO 07-28 08:31:04 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=2824) INFO 07-28 08:31:04 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E0b off1_0.3_0.95] batch_invariant=False wrote 9379 token rows -> reports/phase0_5/e0b
+=== temp0.3_topp0.95 inv=off tag=2 ===
+(EngineCore pid=3050) INFO 07-28 08:31:53 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=3050) INFO 07-28 08:31:53 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E0b off2_0.3_0.95] batch_invariant=False wrote 9379 token rows -> reports/phase0_5/e0b
+=== temp0.3_topp0.95 inv=on tag=1 ===
+(EngineCore pid=3283) INFO 07-28 08:32:53 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=3283) INFO 07-28 08:32:53 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E0b on1_0.3_0.95] batch_invariant=True wrote 9379 token rows -> reports/phase0_5/e0b
+=== temp0.3_topp0.95 inv=on tag=2 ===
+(EngineCore pid=3509) INFO 07-28 08:33:51 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=3509) INFO 07-28 08:33:51 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E0b on2_0.3_0.95] batch_invariant=True wrote 9379 token rows -> reports/phase0_5/e0b

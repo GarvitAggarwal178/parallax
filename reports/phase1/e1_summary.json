@@ -1,0 +1,56 @@
+{
+  "headline": {
+    "cross_engine_p99": 0.7350082433223721,
+    "cross_engine_mean_ci": {
+      "mean": 0.170243009904758,
+      "ci_lo": 0.15850215836642365,
+      "ci_hi": 0.18130207663583175,
+      "n_tokens": 9394,
+      "n_prompts": 200,
+      "n_boot": 2000
+    },
+    "within_engine_floor_p99": 0.0,
+    "within_engine_floor_full": {
+      "mean": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0,
+      "n_tokens": 9394,
+      "n_prompts": 200,
+      "n_boot": 1000,
+      "p99": 0.0,
+      "max": 0.0
+    },
+    "excess_ratio": 735008243.3223721
+  },
+  "oracle_distance": {
+    "logprob_hf_bf16": {
+      "mean": 0.015007112683126352,
+      "ci_lo": 0.01262553473888745,
+      "ci_hi": 0.01754956173868366,
+      "n_tokens": 1089,
+      "n_prompts": 20,
+      "n_boot": 1000,
+      "p99": 0.10217232501100085
+    },
+    "logprob_vllm_bf16": {
+      "mean": 0.17712027538226885,
+      "ci_lo": 0.15125713286064746,
+      "ci_hi": 0.20066275062968392,
+      "n_tokens": 1089,
+      "n_prompts": 20,
+      "n_boot": 1000,
+      "p99": 0.7154113645479002
+    },
+    "logprob_hf_fp32": {
+      "mean": 2.744083598266402e-06,
+      "ci_lo": 2.321528687969255e-06,
+      "ci_hi": 3.1020438712281243e-06,
+      "n_tokens": 1089,
+      "n_prompts": 20,
+      "n_boot": 1000,
+      "p99": 1.6369955123263143e-05
+    }
+  },
+  "oracle_n_prompts": 20,
+  "oracle_matched_rows": 1089
+}

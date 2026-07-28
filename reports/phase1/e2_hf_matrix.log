@@ -1,0 +1,110 @@
+=== attnFLASH_mns1_eagerT_bioff ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3258.28it/s]
+[E2-HF attnFLASH_mns1_eagerT_bioff] wrote 9417 token rows -> reports/phase1/e2
+=== attnFLASH_mns1_eagerT_bion ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  70%|███████   | 203/290 [00:00<00:00, 2025.04it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2301.77it/s]
+[E2-HF attnFLASH_mns1_eagerT_bion] wrote 9409 token rows -> reports/phase1/e2
+=== attnFLASH_mns1_eagerF_bioff ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3170.95it/s]
+[E2-HF attnFLASH_mns1_eagerF_bioff] wrote 9466 token rows -> reports/phase1/e2
+=== attnFLASH_mns1_eagerF_bion ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3168.15it/s]
+[E2-HF attnFLASH_mns1_eagerF_bion] wrote 9409 token rows -> reports/phase1/e2
+=== attnFLASH_mns16_eagerT_bioff ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3396.52it/s]
+[E2-HF attnFLASH_mns16_eagerT_bioff] wrote 9417 token rows -> reports/phase1/e2
+=== attnFLASH_mns16_eagerT_bion ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3820.32it/s]
+[E2-HF attnFLASH_mns16_eagerT_bion] wrote 9406 token rows -> reports/phase1/e2
+=== attnFLASH_mns16_eagerF_bioff ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3121.07it/s]
+[E2-HF attnFLASH_mns16_eagerF_bioff] wrote 9425 token rows -> reports/phase1/e2
+=== attnFLASH_mns16_eagerF_bion ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3344.67it/s]
+[E2-HF attnFLASH_mns16_eagerF_bion] wrote 9469 token rows -> reports/phase1/e2
+=== attnTRITON_mns1_eagerT_bioff ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3268.51it/s]
+[E2-HF attnTRITON_mns1_eagerT_bioff] wrote 9417 token rows -> reports/phase1/e2
+=== attnTRITON_mns1_eagerT_bion ===
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3300.53it/s]
+[E2-HF attnTRITON_mns1_eagerT_bion] wrote 9409 token rows -> reports/phase1/e2
+=== attnTRITON_mns1_eagerF_bioff ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3153.14it/s]
+[E2-HF attnTRITON_mns1_eagerF_bioff] wrote 9466 token rows -> reports/phase1/e2
+=== attnTRITON_mns1_eagerF_bion ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3232.54it/s]
+[E2-HF attnTRITON_mns1_eagerF_bion] wrote 9435 token rows -> reports/phase1/e2
+=== attnTRITON_mns16_eagerT_bioff ===
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3492.11it/s]
+[E2-HF attnTRITON_mns16_eagerT_bioff] wrote 9417 token rows -> reports/phase1/e2
+=== attnTRITON_mns16_eagerT_bion ===
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3333.83it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[E2-HF attnTRITON_mns16_eagerT_bion] wrote 9406 token rows -> reports/phase1/e2
+=== attnTRITON_mns16_eagerF_bioff ===
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3234.13it/s]
+[E2-HF attnTRITON_mns16_eagerF_bioff] wrote 9425 token rows -> reports/phase1/e2
+=== attnTRITON_mns16_eagerF_bion ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3060.08it/s]
+[E2-HF attnTRITON_mns16_eagerF_bion] wrote 9469 token rows -> reports/phase1/e2
+=== anchor_fp16 ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  76%|███████▌  | 220/290 [00:00<00:00, 2187.47it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 2110.86it/s]
+[E2-HF anchor_fp16] wrote 9394 token rows -> reports/phase1/e2
+=== anchor_fp32 ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights:  51%|█████▏    | 149/290 [00:00<00:00, 1488.54it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 1008.18it/s]
+[E2-HF anchor_fp32] wrote 9393 token rows -> reports/phase1/e2
+ALL_HF_DONE
+=== attnFLASH_mns1_eagerT_bioff (skip) ===
+=== attnFLASH_mns1_eagerT_bion (skip) ===
+=== attnFLASH_mns1_eagerF_bioff (skip) ===
+=== attnFLASH_mns1_eagerF_bion (skip) ===
+=== attnFLASH_mns16_eagerT_bioff (skip) ===
+=== attnFLASH_mns16_eagerT_bion (skip) ===
+=== attnFLASH_mns16_eagerF_bioff (skip) ===
+=== attnFLASH_mns16_eagerF_bion (skip) ===
+=== attnTRITON_mns1_eagerT_bioff ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3133.53it/s]
+[E2-HF attnTRITON_mns1_eagerT_bioff] wrote 9382 token rows -> reports/phase1/e2
+=== attnTRITON_mns1_eagerT_bion ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3168.77it/s]
+[E2-HF attnTRITON_mns1_eagerT_bion] wrote 9434 token rows -> reports/phase1/e2
+=== attnTRITON_mns1_eagerF_bioff ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3321.88it/s]
+[E2-HF attnTRITON_mns1_eagerF_bioff] wrote 9401 token rows -> reports/phase1/e2
+=== attnTRITON_mns1_eagerF_bion ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3279.02it/s]
+[E2-HF attnTRITON_mns1_eagerF_bion] wrote 9473 token rows -> reports/phase1/e2
+=== attnTRITON_mns16_eagerT_bioff ===
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3256.29it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[E2-HF attnTRITON_mns16_eagerT_bioff] wrote 9416 token rows -> reports/phase1/e2
+=== attnTRITON_mns16_eagerT_bion ===
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3208.61it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[E2-HF attnTRITON_mns16_eagerT_bion] wrote 9474 token rows -> reports/phase1/e2
+=== attnTRITON_mns16_eagerF_bioff ===
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3235.45it/s]
+[E2-HF attnTRITON_mns16_eagerF_bioff] wrote 9396 token rows -> reports/phase1/e2
+=== attnTRITON_mns16_eagerF_bion ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 3229.29it/s]
+[E2-HF attnTRITON_mns16_eagerF_bion] wrote 9461 token rows -> reports/phase1/e2
+ALL_HF_DONE
