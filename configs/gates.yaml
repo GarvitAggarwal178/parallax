@@ -76,3 +76,170 @@ cost_cap:
   source: "Guardrails §6.3"
   condition: "Phase 0.5 unresolved after 5 days of work-equivalent effort"
   action: "Shelve Parallax, revisit in a month. Do not push through the cap."
+
+# =============================================================================
+# PHASE 1 — the baseline matrix. blueprint §7. Committed BEFORE any Phase 1
+# run. Phase 0.5 passed 4-of-4 (commit c3c58a0); this section is appended,
+# not a replacement -- the Phase 0.5 criteria above stay as the historical
+# record of that gate.
+# =============================================================================
+
+phase: "1"
+gate_name: "baseline matrix"
+source: "blueprint.md (architecture.md) §7 'Phase 1 — The baseline matrix', converted from prose to checkable criteria below"
+committed_before_runs: true
+prior_gate: "Phase 0.5 PASSED 4-of-4, commit c3c58a0, reports/phase0_5_gate_report.md"
+
+# The blueprint states 4 gate conditions in prose. Each is turned into a
+# checkable number/condition below. None were vague enough to require
+# deletion (Guardrails: "a criterion that cannot be given a number must be
+# deleted before running"), but two needed an explicit scoping decision to
+# become checkable at single-session compute budget -- stated inline, not
+# hidden.
+
+criteria_phase1:
+  matrix_complete:
+    statement: "matrix complete (blueprint's own wording)"
+    made_checkable_as: >
+      All of E0a, E0b (full config set), E0c (top-p sweep), E1
+      (cross-engine baseline + HF fp32 + CPU fp64 oracle), E2 (factorial
+      attribution) executed per the explicit designs below, with results
+      committed to reports/phase1/.
+    E0a_design: "HF floor: {batch_size in [1,4,16]} x {2 independent process repeats} x {attn_impl in [eager, sdpa]} = 12 runs"
+    E0b_design: >
+      vLLM floor: {sampling_config in [temp1.0/top_p1.0, temp0.7/top_p0.9,
+      temp0.3/top_p0.95]} x {VLLM_BATCH_INVARIANT in [off, on]} x {2
+      independent process repeats} = 12 cells. 4 already satisfied by
+      Phase 0.5 (temp1.0 x off/on x 2 repeats, reports/phase0_5/e0b/) --
+      reused, not rerun. 8 new runs needed (temp0.7 and temp0.3, x off/on,
+      x 2 repeats).
+    E0c_design: >
+      Free-running self-consistency at temperature=1.0 (fixed, matches the
+      original Phase 0 finding), top_p swept over
+      [1.0, 0.99, 0.98, 0.95, 0.9, 0.85, 0.8] x 2 independent process
+      repeats = 14 runs. Reports per-step hazard rate (first-divergence
+      rate per token position among not-yet-diverged sequences) SEPARATELY
+      from cascade-inflated aggregate mismatch rate -- Guardrails Pattern 3
+      names conflating these as Phase 0's original error.
+    E1_design: >
+      Reuses Phase 0's vLLM-bf16-vs-HF-bf16 at all 3 sampling configs (no
+      rerun). New: HF fp32 reference (full 200-prompt corpus, reused
+      sequences). CPU fp64 oracle: SCOPED to 20 prompts (not the full 200)
+      -- explicit scoping decision, not a silent cut -- because fp64 on
+      CPU for a 0.5B model's full-vocab log-softmax is one to two orders of
+      magnitude slower than GPU bf16/fp32 and running it on the full corpus
+      would dominate this phase's time budget for a reference quantity that
+      does not need 200-prompt statistical power to serve its
+      blame-assignment role (each side's distance from the oracle, not a
+      new headline divergence number). SGLang: attempted as a quick
+      install+load feasibility check; if it does not fit in 6GB or install
+      cleanly within roughly 30 minutes, DROPPED and stated explicitly per
+      blueprint instruction, not silently forced.
+    E2_design: >
+      Explicit fractional design, stated because a full mixed
+      3x2x2x2x2 factorial (48 cells) exceeds single-session compute
+      budget. Full 2^4 factorial (all interactions estimable, no
+      confounding) on {attention_backend in [FLASH_ATTN, TRITON_ATTN]} x
+      {max_num_seqs in [1, 16]} x {enforce_eager in [True, False]} x
+      {VLLM_BATCH_INVARIANT in [off, on]}, all at dtype=bf16 = 16 cells.
+      Plus 2 dtype-anchor cells (fp16, fp32) at the reference level of the
+      other 4 factors (FLASH_ATTN, max_num_seqs=1, enforce_eager=False,
+      batch_invariant=off), each compared against a DTYPE-MATCHED HF
+      reference (HF-fp16 vs vLLM-fp16; HF-fp32 vs vLLM-fp32) specifically
+      to test the sail-sg FP16-reduces-cross-engine-divergence claim
+      (blueprint §2 evidence ledger, carried-forward-unverified) as the
+      built-in sanity check the blueprint asks for. Total 18 new vLLM
+      conditions. SCOPING DECISION: dtype is not crossed into the full
+      2^4 design; interactions between dtype and the other 4 factors are
+      NOT estimated in this phase and this is stated as a Phase 1
+      limitation, not a silent gap. All 18 cells scored at ONE sampling
+      config (temp=0.7/top_p=0.9, chosen as a representative RL-relevant
+      middle setting; E1 already covers the sampling-config axis broadly
+      so E2 does not repeat it) -- one run per cell (not replicated),
+      because Phase 0.5's E0b already established the teacher-forced
+      within-engine floor is exactly 0.0 at fixed config/shape, so a
+      single point estimate per cell is not confounded by unmeasured
+      run-to-run floor noise the way it would be without that prior
+      result.
+    variance_decomposition_method: >
+      OLS / ANOVA of the response (cross-engine |log r|, HF-bf16-matched
+      reference) on the 4 two-level factors and their interactions up to
+      4-way (fully estimable, full 2^4), reported as % variance explained
+      per factor/interaction with prompt-clustered bootstrap CIs on each
+      effect estimate. NOT one-at-a-time toggling (Guardrails explicit
+      prohibition).
+
+  figures_regenerate:
+    statement: "every figure regenerates from seed+config by a stranger"
+    made_checkable_as: >
+      Every Phase 1 result table/statistic has a single documented command
+      in reports/phase1/README.md that regenerates it from
+      configs/phase1.yaml + committed data, with no manual/interactive
+      steps. Verified by literally re-running one such command fresh at
+      the end of Phase 1 (not just asserting the property).
+
+  floors_published:
+    statement: "E0 floors published alongside every cross-engine number"
+    made_checkable_as: >
+      100% of E1/E2 result rows state the cross-engine statistic AND the
+      matching within-engine floor statistic in the same row, in the
+      blueprint §1 form: "cross-engine p99 |log r| = X, against a
+      within-engine floor of Y — a Zx excess." A cross-engine number
+      without its floor in the same row is a defect in the report, full
+      stop (blueprint §1, Guardrails Part 2).
+
+  anomaly_logged:
+    statement: ">= 1 upstream-issue-worthy anomaly logged with a minimal repro"
+    made_checkable_as: >
+      >= 1 entry in reports/phase1/anomalies.md, each with a runnable
+      minimal repro (<5 min for a maintainer per Guardrails pre-flight
+      checklist) and an explicit answer to "is this a quantification of
+      documented behavior, or genuinely new" -- if the honest answer is
+      documented behavior, it does NOT count toward this criterion.
+      NOTE: Phase 0's 24% finding, after Phase 0.5's resolution
+      (reports/phase0_5_gate_report.md), is documented batch-composition
+      dependence, NOT novel -- it does NOT satisfy this criterion on its
+      own per Guardrails' own pre-flight rule ("if the likely reply is
+      'working as intended, use the flag,' don't file it"). This
+      criterion is open going into Phase 1, not pre-satisfied by carry-over.
+
+# Guardrails §6.2 Phase 1 triggers, transcribed verbatim.
+phase1_triggers:
+  empty_attribution_table:
+    condition: "E2's factorial shows no factor accounting for divergence variance beyond floor with a CI excluding zero"
+    action: "KILL. The attribution table is the headline artifact; nothing attributes -> the differentiator is gone."
+  no_anomaly_at_close:
+    condition: "Zero upstream-issue-worthy findings with a minimal repro after the full matrix"
+    action: "KILL, or downgrade to 'publish the dataset and stop.'"
+  preemption:
+    condition: "Someone ships a rigorous general harness with noise floors and clustered statistics mid-build"
+    action: "PIVOT to verification-of-their-tool plus upstream issues -- a two-week job, not nine."
+
+# Guardrails §6.3 cost trigger for this phase, transcribed verbatim.
+phase1_cost_cap:
+  source: "Guardrails §6.3"
+  condition: "Week 6 (4 weeks of work-equivalent effort) with the matrix incomplete"
+  action: >
+    STOP. Ship whatever E0/E1 exists as a standalone engineering note plus
+    dataset. Partial Parallax is publishable; endless Parallax is not. Do
+    not push to finish E2/LoRA past this cap.
+
+# Pre-registered expectation (blueprint §7 Phase 1, explicit instruction):
+# write the expected null down BEFORE running E2 so a later "it's flat"
+# cannot be mistaken for a discovery, and a later "it's not flat" gets
+# extra scrutiny instead of automatic belief.
+pre_registered_expectations:
+  position_curve_flat:
+    statement: >
+      On Phase 0 evidence (position axis was weak/marginal, see
+      reports/phase0_5_gate_report.md criterion (b)), per-position curves
+      on the ISOLATED NUMERICAL metric (apples-to-apples, same sampling
+      transform both sides -- taxonomy class 2, not class 3) are expected
+      to come back FLAT at 0.5B over ~48-64 tokens. "BF16 accumulation
+      does not manifest measurably at 0.5B over short sequences" is the
+      expected, legitimate, publishable null. If E2's position-resolved
+      results instead show curvature, that is the surprising outcome and
+      gets EXTRA scrutiny (rule out a pipeline artifact, e.g. reprise the
+      cast-point-audit-style check) before being reported as a finding --
+      not automatic belief.
+    written: "before any E2 run, per instruction"
