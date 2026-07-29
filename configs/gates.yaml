@@ -243,3 +243,109 @@ pre_registered_expectations:
       cast-point-audit-style check) before being reported as a finding --
       not automatic belief.
     written: "before any E2 run, per instruction"
+
+# =============================================================================
+# PHASE 1.5 — LM-head precision falsification test. External review of the
+# Phase 1 gate report (2026-07-29), independently corroborated by this
+# session against vLLM's own source (vllm/config/model.py head_dtype
+# docstring: "required for RL training-inference consistency, the trainer
+# computes logits in fp32" -- vLLM's own maintainers already document this
+# as relevant, which is why the review's premise was trusted enough to act
+# on rather than merely noted). Committed BEFORE any Phase 1.5 run.
+#
+# Review's core claim: Phase 1's factorial tested 4 scheduling/kernel
+# knobs, none of which touch output-projection arithmetic precision, which
+# multiple primary sources (MiniMax-M1, ZAYA1, ServiceNow V0->V1 --
+# already in blueprint's evidence ledger --, open-instruct #1387) name as
+# the dominant source of trainer-inference logprob divergence. Literature
+# is contradictory on whether it actually helps (Tmax: model-dependent;
+# one collapse postmortem: fp32 head did not fix it) -- this project has
+# the only fp64-oracle + zero-self-noise instrument positioned to resolve
+# that contradiction rather than add another anecdote to it.
+# =============================================================================
+
+phase: "1.5"
+gate_name: "LM-head precision falsification test"
+source: "External review of reports/phase1_gate_report.md (2026-07-29), executed per the review's own revised path"
+committed_before_runs: true
+prior_gate: "Phase 1: 'Empty attribution table' trigger fired (Guardrails Sec 6.2), commit 6b77ed0. This phase tests whether that null was correct or an artifact of untested axes."
+session_cap: "ONE session. If the run does not resolve into outcome A or B below within that session, it IS outcome C by default -- no extension, no second attempt, per the review's own kill condition."
+
+design:
+  method: >
+    Teacher-forced (NOT free-running) E2, extending Phase 0.5's E0b
+    prompt_logprobs pattern to a full 2^5 factorial: the original 4
+    factors (attention_backend, max_num_seqs, enforce_eager,
+    batch_invariant) PLUS lm_head_precision (bf16 vs fp32 head) as a
+    fifth axis, all scored on Phase 0's frozen temp0.7_topp0.9 realized
+    corpus (200 prompts, already on disk) -- not new generation. This
+    removes the token-rarity confound identified when reconciling Phase
+    1's empty attribution table against the real position-curve growth
+    (different free-running cells sample different tokens with different
+    intrinsic rarity; teacher-forcing on one frozen corpus eliminates
+    that source of between-cell noise entirely).
+  cells: "32 (full 2^5, unreplicated, same justification as Phase 1's E0b-floor-is-0 argument for not replicating within-cell)"
+  lm_head_mechanism_vllm: >
+    LLM(..., hf_overrides={"head_dtype": "float32"}). Verified against
+    vllm/model_executor/layers/logits_processor.py: hidden_states and
+    lm_head.weight remain bf16-STORED; the final projection matmul
+    accumulates in fp32 via torch.mm(..., out_dtype=torch.float32) on
+    CUDA (mathematically equivalent to upcasting both operands to fp32
+    before a standard matmul, since bf16->fp32 is lossless). Verified
+    this is not silently falling back: torch.float32 confirmed present
+    in current_platform.supported_dtypes on this GPU.
+  lm_head_mechanism_hf: >
+    Qwen2.5-0.5B ties lm_head.weight to embed_tokens.weight (confirmed:
+    same tensor, tie_word_embeddings=True) -- casting the stored
+    parameter would also corrupt input embedding lookups. Instead:
+    hidden_states = model.model(input_ids=...).last_hidden_state (bf16,
+    unaffected); logits computed explicitly via
+    torch.mm(hidden_states.float(), lm_head.weight.float().t()) for the
+    fp32-head condition, vs model.lm_head(hidden_states) (bf16 matmul)
+    for the bf16-head condition -- replicating vLLM's exact semantics
+    (final-projection-only precision change), not a full-model fp32 pass.
+  hf_references_needed: 2 (bf16-head, fp32-head), each scored once on the frozen corpus; matched to the 16 vLLM cells sharing that lm_head setting.
+
+pre_registered_outcomes:
+  # All three stated BEFORE the run, on the lm_head_precision MAIN EFFECT
+  # (bf16-head minus fp32-head, mean |log r| vs matched HF reference,
+  # prompt-clustered bootstrap CI, marginalized over the other 4 factors).
+  # The +/-0.005 bound is the review's own number, used symmetrically for
+  # both non-null outcomes for internal consistency.
+  A_informative_pass:
+    statement: "fp32 LM head produces a CI that excludes zero AND materially collapses divergence toward the oracle floor"
+    made_checkable_as: "CI on (bf16-head - fp32-head) diff is entirely BELOW -0.005 (i.e. ci_hi < -0.005): a real, non-negligible reduction, not just statistically nonzero"
+    meaning_if_true: "the output projection is where the error lives, quantified against fp64 ground truth. Phase 1's fundamental-bf16-accumulation claim does NOT survive as stated -- it was actually the untested LM-head axis. Rewrite the headline around the quantified mechanism."
+  B_narrow_null_pass:
+    statement: "CI excludes a meaningful effect -- a real, tight null, not just an inconclusive one"
+    made_checkable_as: "CI on (bf16-head - fp32-head) diff is entirely WITHIN [-0.005, +0.005]"
+    meaning_if_true: "LM-head precision does not explain the divergence either, at this scale (0.5B). Phase 1's fundamental-accumulation claim survives a real, targeted attack from its strongest literature competitor. This resolves the live Tmax vs collapse-postmortem contradiction in the negative direction for a scale nobody in that literature tested."
+  C_fail_and_stop:
+    statement: "CI stays wide -- inconclusive, like the original (pre-Phase-1.5) dtype check"
+    made_checkable_as: "CI on (bf16-head - fp32-head) diff straddles the -0.005/+0.005 boundary (neither entirely inside nor entirely below it) OR the session cap is reached before resolution"
+    meaning_if_true: "Don't draw a conclusion from it. Stop here. No third attempt this session or next -- ship whatever exists as the writeup, per Guardrails' cost-cap ethos applied to a single gate rather than a calendar span."
+
+# Guardrails-style kill conditions for THIS phase, transcribed from the
+# review's "Revised path" and "Updated kill conditions" verbatim, since
+# they function exactly like a Sec 6.1/6.2 trigger table for this gate.
+phase1_5_kill_conditions:
+  wide_ci:
+    condition: "Teacher-forced E2 with the LM-head axis returns wide CIs (outcome C)"
+    action: "STOP. Writeup only. No third attempt."
+  collapse:
+    condition: "fp32 LM head collapses divergence to near-oracle (outcome A)"
+    action: "NOT a kill. Project is smaller but sharper -- drop the fundamental-accumulation mechanism claim honestly, rewrite around the quantification."
+  no_upstream_response:
+    condition: "No response on either upstream issue (VLLM_ATTENTION_BACKEND #50292, and any filed from this phase) in three weeks"
+    action: "The harness has no external verifier. Ship the report and stop."
+
+next_after_this_gate: >
+  Per the review's sequencing, explicitly out of scope until this phase
+  resolves: dose-response, version-regression, LoRA characterization.
+  If outcome A or B: extract the determinism-not-equal-alignment writeup
+  (VLLM_BATCH_INVARIANT eliminates E0c self-inconsistency 24%->0% but
+  shows no effect on trainer-engine divergence) using this phase's tight
+  teacher-forced CIs, then ship writeup + HF dataset as the milestone --
+  not Phase 2 completion. Only then: version-regression (teacher-forced,
+  now a precise instrument) and LoRA class-5, both cheap. Dose-response
+  stays unauthorized until the writeup gets external traction.
