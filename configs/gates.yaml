@@ -1,3 +1,19 @@
+# =============================================================================
+# FORWARD-LOOKING RULE — added 2026-07-29, applies to gates written from this
+# date onward. NOT retroactive: does not reopen or reinterpret Phase 0.5,
+# Phase 1, or Phase 1.5, all of which stand as recorded (see
+# reports/decisions.md, 2026-07-29 entries, for the Phase 1.5 criterion-
+# ambiguity discussion this rule was written in response to).
+#
+# Criteria must be executable predicates, not prose. Any gate over a
+# multi-effect design (more than ~5 simultaneously-tested effects) must state
+# either a multiple-comparison correction or a pre-specified effect-size
+# threshold; "CI excludes zero" alone is not a valid criterion when many
+# effects are tested (at 31 effects and 95% CIs, ~1.5 spurious exclusions are
+# expected under pure noise — a bare CI-excludes-zero bar certifies noise as
+# attribution).
+# =============================================================================
+
 # Phase 0.5 sub-gate criteria — blueprint §7, "Sub-gate criteria, pre-registered".
 # Committed BEFORE running item 2 (rig sanity check) or item 5 (E0b), the only
 # two Phase 0.5 items that produce a new result. Items 1, 3, 4, 6, 7 use data

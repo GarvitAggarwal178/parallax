@@ -53,3 +53,7 @@ Also: found and fixed a sign-inversion bug in the outcome-classification code (c
 Also: determinism-not-alignment writeup extracted with the tight CI, per the review's revised path. Landed differently than predicted -- VLLM_BATCH_INVARIANT shows a real (CI excludes zero) but tiny effect on trainer-engine divergence (+0.00063, CI +0.00031 to +0.00096), not the clean zero the review's framing anticipated, and in the wrong direction (batch-invariant mode very slightly increases divergence from the trainer even as it fully eliminates self-inconsistency, 24%->0%). Reported as computed.
 
 Full reports: reports/phase1_5_gate_report.md, reports/phase1_5_determinism_not_alignment.md
+
+---
+
+2026-07-29 — Phase 1.5 recorded as Outcome C per gates.yaml (ci_lo > 0.005), committed pre-run at 3e19283. A post-hoc proposal to relabel this PASS-informative under a looser "CI excludes zero" reading was raised and **rejected**: that reading is unsound across 31 effects (~1.5 expected spurious exclusions at 95%), and the pre-run encoding takes precedence over post-hoc reinterpretation per Guardrails Pattern 1. Result unaffected: lm_head_precision +0.00508, CI (+0.00475, +0.00540). Consequence unchanged: stop, no extension, no retry, proceed to writeup.
