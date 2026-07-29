@@ -1,0 +1,237 @@
+{
+  "result": {
+    "bf16": {
+      "rarity_buckets": [
+        {
+          "bucket": "(-8.357999999999999, -1.454]",
+          "bucket_mid": -4.906,
+          "mean": 0.04770932393505218,
+          "ci_lo": 0.04704949950707852,
+          "ci_hi": 0.048296720532162156,
+          "n_tokens": 18800,
+          "n_prompts": 2544,
+          "n_boot": 500
+        },
+        {
+          "bucket": "(-1.454, -0.866]",
+          "bucket_mid": -1.16,
+          "mean": 0.03971604836606492,
+          "ci_lo": 0.03915373425774341,
+          "ci_hi": 0.04021058787151054,
+          "n_tokens": 18784,
+          "n_prompts": 2688,
+          "n_boot": 500
+        },
+        {
+          "bucket": "(-0.866, -0.474]",
+          "bucket_mid": -0.6699999999999999,
+          "mean": 0.02883740054567232,
+          "ci_lo": 0.028447998727311182,
+          "ci_hi": 0.029250026228472142,
+          "n_tokens": 18784,
+          "n_prompts": 2912,
+          "n_boot": 500
+        },
+        {
+          "bucket": "(-0.474, -0.222]",
+          "bucket_mid": -0.348,
+          "mean": 0.018366462271819223,
+          "ci_lo": 0.018098536435203795,
+          "ci_hi": 0.018634341249784334,
+          "n_tokens": 18784,
+          "n_prompts": 2880,
+          "n_boot": 500
+        },
+        {
+          "bucket": "(-0.222, -0.0708]",
+          "bucket_mid": -0.1464,
+          "mean": 0.008614178177246705,
+          "ci_lo": 0.008487253534391469,
+          "ci_hi": 0.00873000352593558,
+          "n_tokens": 18800,
+          "n_prompts": 3008,
+          "n_boot": 500
+        },
+        {
+          "bucket": "(-0.0708, -0.0101]",
+          "bucket_mid": -0.04045,
+          "mean": 0.002368985939093864,
+          "ci_lo": 0.00233108347962193,
+          "ci_hi": 0.002406365828437133,
+          "n_tokens": 18784,
+          "n_prompts": 3008,
+          "n_boot": 500
+        },
+        {
+          "bucket": "(-0.0101, -0.000374]",
+          "bucket_mid": -0.0052369999999999995,
+          "mean": 0.0002682686336738636,
+          "ci_lo": 0.0002621163637150768,
+          "ci_hi": 0.0002737872499043387,
+          "n_tokens": 18784,
+          "n_prompts": 2944,
+          "n_boot": 500
+        },
+        {
+          "bucket": "(-0.000374, 0.0]",
+          "bucket_mid": -0.000187,
+          "mean": 6.656372136452375e-06,
+          "ci_lo": 6.411202117750794e-06,
+          "ci_hi": 6.893904481560871e-06,
+          "n_tokens": 18784,
+          "n_prompts": 2640,
+          "n_boot": 500
+        }
+      ],
+      "trend_vs_trainer_logprob": {
+        "slope": -0.019262923824335476,
+        "ci_lo": -0.019843660206498203,
+        "ci_hi": -0.018635249455573415,
+        "n_boot": 1000
+      },
+      "structured": true
+    },
+    "fp32": {
+      "rarity_buckets": [
+        {
+          "bucket": "(-8.359, -1.458]",
+          "bucket_mid": -4.9085,
+          "mean": 0.03514307982744055,
+          "ci_lo": 0.034688016318425316,
+          "ci_hi": 0.03556241296478717,
+          "n_tokens": 18800,
+          "n_prompts": 2560,
+          "n_boot": 500
+        },
+        {
+          "bucket": "(-1.458, -0.869]",
+          "bucket_mid": -1.1635,
+          "mean": 0.028202180143007835,
+          "ci_lo": 0.02778242485705059,
+          "ci_hi": 0.028545963366593638,
+          "n_tokens": 18784,
+          "n_prompts": 2688,
+          "n_boot": 500
+        },
+        {
+          "bucket": "(-0.869, -0.476]",
+          "bucket_mid": -0.6725,
+          "mean": 0.02061164835103021,
+          "ci_lo": 0.020352759297551034,
+          "ci_hi": 0.020895791883905588,
+          "n_tokens": 18784,
+          "n_prompts": 2912,
+          "n_boot": 500
+        },
+        {
+          "bucket": "(-0.476, -0.22]",
+          "bucket_mid": -0.348,
+          "mean": 0.012876912592902297,
+          "ci_lo": 0.012686543562180543,
+          "ci_hi": 0.013070064460106107,
+          "n_tokens": 18784,
+          "n_prompts": 2880,
+          "n_boot": 500
+        },
+        {
+          "bucket": "(-0.22, -0.0709]",
+          "bucket_mid": -0.14545,
+          "mean": 0.0063410244152901024,
+          "ci_lo": 0.006255551549816477,
+          "ci_hi": 0.006435994382925506,
+          "n_tokens": 18800,
+          "n_prompts": 3008,
+          "n_boot": 500
+        },
+        {
+          "bucket": "(-0.0709, -0.0102]",
+          "bucket_mid": -0.04055,
+          "mean": 0.0018310665966684294,
+          "ci_lo": 0.0018045379360772545,
+          "ci_hi": 0.0018594663534254813,
+          "n_tokens": 18784,
+          "n_prompts": 3008,
+          "n_boot": 500
+        },
+        {
+          "bucket": "(-0.0102, -0.000378]",
+          "bucket_mid": -0.005289,
+          "mean": 0.00021808837795837542,
+          "ci_lo": 0.00021336897870788055,
+          "ci_hi": 0.00022278166018008315,
+          "n_tokens": 18784,
+          "n_prompts": 2960,
+          "n_boot": 500
+        },
+        {
+          "bucket": "(-0.000378, 0.0]",
+          "bucket_mid": -0.000189,
+          "mean": 5.354445038682136e-06,
+          "ci_lo": 5.1569333546232886e-06,
+          "ci_hi": 5.545013591340782e-06,
+          "n_tokens": 18784,
+          "n_prompts": 2624,
+          "n_boot": 500
+        }
+      ],
+      "trend_vs_trainer_logprob": {
+        "slope": -0.01411147348469211,
+        "ci_lo": -0.014510297013620083,
+        "ci_hi": -0.013692132541410518,
+        "n_boot": 1000
+      },
+      "structured": true
+    },
+    "verdict": "PERSISTS in both bf16-head and fp32-head cells -> rarity-concentration is not an LM-head-precision artifact.",
+    "comparability_note": "Phase 0.5's slope (-0.520, CI -0.542 to -0.502) was measured at temp=0.3/top_p=0.95, free-running. This is temp=0.7/top_p=0.9, teacher-forced. Different config AND different scoring method -- qualitative comparison only (does a real effect exist at all), not a claim the slopes should numerically match."
+  },
+  "meta": {
+    "stage": "phase1_5_rarity_by_head",
+    "config": {
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "seed": 12345,
+      "prompt_dataset": "tatsu-lab/alpaca",
+      "prompt_dataset_split": "train",
+      "num_prompts": 200,
+      "max_new_tokens": 64,
+      "max_model_len": 512,
+      "gpu_memory_utilization": 0.7,
+      "dtype": "bfloat16",
+      "sampling_configs": [
+        {
+          "name": "temp1.0_topp1.0",
+          "temperature": 1.0,
+          "top_p": 1.0
+        },
+        {
+          "name": "temp0.7_topp0.9",
+          "temperature": 0.7,
+          "top_p": 0.9
+        },
+        {
+          "name": "temp0.3_topp0.95",
+          "temperature": 0.3,
+          "top_p": 0.95
+        }
+      ],
+      "noise_floor_config": "temp0.7_topp0.9",
+      "noise_floor_repeats": 3
+    },
+    "config_hash": "fda8e004765e",
+    "git_commit": "81976a090c9e67833151b2490185ac9430cdd8e0-dirty",
+    "python_version": "3.14.4 (main, Jun 18 2026, 14:25:02) [GCC 15.2.0]",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "gpu": {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "capability": "8.6",
+      "total_memory_mb": 6143.5
+    },
+    "package_versions": {
+      "torch": "2.11.0+cu130",
+      "vllm": "0.26.0",
+      "transformers": "5.14.1",
+      "numpy": "2.4.6"
+    }
+  }
+}
