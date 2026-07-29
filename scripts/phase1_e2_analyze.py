@@ -149,26 +149,58 @@ def main() -> None:
 
     # Dtype anchor sanity check (sail-sg FP16-reduces-divergence)
     anchors = {}
+    anchor_dfs = {}
     for name, dtype in [("anchor_fp16", "fp16"), ("anchor_fp32", "fp32")]:
         vllm = pd.read_parquet(f"reports/phase1/e2/e2_{name}.parquet")[["prompt_idx", "token_pos", "token_id", "logprob"]]
         hf = pd.read_parquet(f"reports/phase1/e2/e2_hf_{name}.parquet")[["prompt_idx", "token_pos", "token_id", "logprob_hf"]]
         m = vllm.merge(hf, on=["prompt_idx", "token_pos", "token_id"], how="inner")
         m["abs_log_r"] = (m["logprob"] - m["logprob_hf"]).abs()
         anchors[dtype] = float(m["abs_log_r"].mean())
+        anchor_dfs[dtype] = m
     # bf16 baseline cell matching the anchors' other-factor settings: FLASH, mns1, eagerF, bioff
-    bf16_baseline = cell_means["attnFLASH_mns1_eagerF_bioff"]
-    anchors["bf16"] = bf16_baseline
+    bf16_baseline_name = "attnFLASH_mns1_eagerF_bioff"
+    anchors["bf16"] = cell_means[bf16_baseline_name]
+    anchor_dfs["bf16"] = cell_data[bf16_baseline_name]
     print("\n=== DTYPE ANCHOR SANITY CHECK (sail-sg: fp16 should show LESS cross-engine divergence than bf16) ===")
     for dt in ["fp16", "bf16", "fp32"]:
         print(f"  {dt}: mean|log r| vs dtype-matched HF = {anchors[dt]:.4f}")
-    fp16_reduces = anchors["fp16"] < anchors["bf16"]
-    print(f"  fp16 < bf16 (sail-sg claim holds)? {fp16_reduces}")
+
+    # Prompt-clustered bootstrap CI on the bf16-vs-fp16 DIFFERENCE itself -- direction alone
+    # is not a pass/fail criterion anywhere else in this project and must not be here either
+    # (a point estimate going the right way with a CI that includes zero is a fail, not a pass).
+    bf16_df, fp16_df = anchor_dfs["bf16"], anchor_dfs["fp16"]
+    bf16_prompts, fp16_prompts = bf16_df["prompt_idx"].unique(), fp16_df["prompt_idx"].unique()
+    bf16_grp = bf16_df.groupby("prompt_idx")["abs_log_r"].agg(["sum", "count"])
+    fp16_grp = fp16_df.groupby("prompt_idx")["abs_log_r"].agg(["sum", "count"])
+    rng_dt = np.random.default_rng(0)
+    diffs = np.empty(2000)
+    for b in range(2000):
+        rs_bf16 = rng_dt.choice(bf16_prompts, size=len(bf16_prompts), replace=True)
+        rs_fp16 = rng_dt.choice(fp16_prompts, size=len(fp16_prompts), replace=True)
+        m_bf16 = bf16_grp.loc[rs_bf16, "sum"].sum() / bf16_grp.loc[rs_bf16, "count"].sum()
+        m_fp16 = fp16_grp.loc[rs_fp16, "sum"].sum() / fp16_grp.loc[rs_fp16, "count"].sum()
+        diffs[b] = m_bf16 - m_fp16
+    diff_point = anchors["bf16"] - anchors["fp16"]
+    diff_lo, diff_hi = float(np.percentile(diffs, 2.5)), float(np.percentile(diffs, 97.5))
+    diff_ci_excludes_zero = diff_lo > 0 or diff_hi < 0
+    fp16_direction_matches = anchors["fp16"] < anchors["bf16"]
+    print(f"  bf16 - fp16 diff = {diff_point:+.4f}  CI=({diff_lo:+.4f},{diff_hi:+.4f})  ci_excludes_zero={diff_ci_excludes_zero}")
+    print(f"  VERDICT: direction matches sail-sg claim ({fp16_direction_matches}) but this is NOT a pass -- "
+          f"the CI on the difference {'excludes' if diff_ci_excludes_zero else 'includes'} zero, so the sanity check "
+          f"{'PASSES' if diff_ci_excludes_zero else 'FAILS'} at this sample size.")
 
     out = {
         "cell_means": cell_means,
         "effects": effect_results,
         "dtype_anchors": anchors,
-        "sail_sg_fp16_reduces_divergence_confirmed": bool(fp16_reduces),
+        # NOTE: field intentionally verbose so it cannot be misread standalone. Direction
+        # matching the sail-sg claim is NOT sufficient for a pass; the CI must exclude zero,
+        # and at this sample size it does not (see bf16_minus_fp16_ci below).
+        "sail_sg_fp16_direction_matches_but_ci_includes_zero": bool(fp16_direction_matches and not diff_ci_excludes_zero),
+        "bf16_minus_fp16_diff": diff_point,
+        "bf16_minus_fp16_ci": [diff_lo, diff_hi],
+        "bf16_minus_fp16_ci_excludes_zero": bool(diff_ci_excludes_zero),
+        "sail_sg_sanity_check_passes": bool(diff_ci_excludes_zero and fp16_direction_matches),
     }
     out_dir = Path("reports/phase1")
     with open(out_dir / "e2_variance_decomposition.json", "w") as f:

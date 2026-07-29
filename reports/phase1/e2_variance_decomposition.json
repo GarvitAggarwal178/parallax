@@ -129,5 +129,12 @@
     "fp32": 0.16569925290881068,
     "bf16": 0.1717603682788473
   },
-  "sail_sg_fp16_reduces_divergence_confirmed": true
+  "sail_sg_fp16_direction_matches_but_ci_includes_zero": true,
+  "bf16_minus_fp16_diff": 0.005587928928946079,
+  "bf16_minus_fp16_ci": [
+    -0.010710595812419,
+    0.02115566550650699
+  ],
+  "bf16_minus_fp16_ci_excludes_zero": false,
+  "sail_sg_sanity_check_passes": false
 }
