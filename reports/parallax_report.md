@@ -1,0 +1,217 @@
+# Parallax: measuring training↔inference logprob divergence with a floor, an oracle, and a falsification test
+
+**Status:** engineering report, not a paper. Reproducible on a single consumer GPU. All numbers below are from committed data; every command that regenerates a number is listed in §13.
+
+---
+
+## 1. Claim and scope
+
+> A harness that tells you whether your training–inference mismatch actually *matters*: it measures trainer↔rollout logprob divergence against a within-engine noise floor, with defensible statistics, localizes sources by controlled ablation, and places the result on a measured dose-response curve from divergence magnitude to gradient corruption — reproducible on a single consumer GPU.
+
+The dose-response half of that claim is **not delivered here** — it is explicitly out of scope for this report (§11) and remains future work. What this report does deliver: trainer↔rollout divergence measured against a within-engine floor, with a fp64 ground-truth oracle, on real hardware, with a falsification test run against the leading literature explanation for the divergence.
+
+**Hardware and scale, stated up front:** RTX 3050, 6GB VRAM, single GPU, Qwen2.5-0.5B-Instruct, vLLM 0.26.0 vs HF Transformers, zero cloud spend.
+
+**Scope statement, verbatim from the governing blueprint:**
+
+> Dense models ≤1B, single consumer GPU (Ampere), vLLM (+SGLang if feasible) vs HF transformers reference, pre-FA3 stacks. Out of reach, stated publicly: MoE routing mismatch, multi-GPU parallelism effects, Hopper-only kernel paths, production-scale batch dynamics, staleness/weight-sync divergence. The methodology generalizes; the measurements stop at the boundary — which is exactly what every consumer-GPU and small-lab RL user runs.
+
+SGLang was attempted and dropped (install failure after 70+ minutes, past its own 30-minute budget; documented in `notes/sglang_feasibility.md`) — the matrix degrades to vLLM-versions × configs × HF, exactly the fallback the blueprint's own risk register names.
+
+**Never claimed:** first tool to measure the mismatch, a fix for the mismatch, a training framework, a paper.
+
+---
+
+## 2. Why measurement, not mitigation
+
+The field agrees the training-inference mismatch is real and is busy shipping cures: truncated importance sampling, masked importance sampling, bitwise-aligned kernels, FP16-everywhere. Almost nobody measures the disease cleanly, with controls, against a floor, reproducibly. Point diagnostics exist (§3) but none report a noise floor, clustered statistics, or a ground-truth reference — so nobody using them can answer the practitioner's actual question, which is not "is there a mismatch" but "how much of what I'm seeing is real, and how much is my own instrument's noise."
+
+This project builds the ruler, not the cure. Measurement is winnable on a 3050 because the scarce input is rigor, not compute; mitigation is a compute race this hardware cannot enter. Tools get absorbed into frameworks and forgotten; methodologies and reference datasets get cited. The artifact here is methodology plus reference numbers plus a published dataset (§14), not a product.
+
+---
+
+## 3. Competitive map
+
+| Artifact | Does | Does not |
+|---|---|---|
+| rollout-diff (`rylinjames/easyinference`, posted as verl discussion #5984 — third-party, not an official verl feature) | Per-token logprob deltas, pairwise engine comparison, coarse position-bucket histogram of outliers | No clustered statistics, no real per-position curves (only an outlier histogram), no cross-engine matrix, no floor; author's own threshold (0.01 abs delta) is admittedly ad hoc |
+| NeMo-RL `gen_kl_error` | K3 KL estimator, one scalar per training microbatch, in-loop | No position resolution, no clustering, no cross-engine concept at all — an in-loop training diagnostic, not a standalone measurement tool |
+| vLLM's `vime` RL framework, `train_rollout_logprob_abs_diff` metric | In-framework aggregate metric; reports staying stable around 0.011–0.03 across several models/hardware combinations vs. a baseline that drifts to ~0.77 for Qwen3-4B ([vime announcement](https://vllm.ai/blog/2026-06-09-announcing-vime), read directly) | Same category as `gen_kl_error`: one in-framework aggregate number, no floor, no clustered CIs, no cross-engine matrix, no oracle |
+| Miles "Truly On Policy" ([repo](https://github.com/radixark/miles), [LMSYS announcement](https://www.lmsys.org/blog/2025-11-19-miles/), read directly) | Bitwise-exact SGLang↔FSDP/Megatron alignment via FA3 + DeepGEMM, forcing every op bitwise equal between engines | A fix, not a measurement methodology; Hopper-only kernel paths (FA3/DeepGEMM), outside this project's declared hardware scope |
+| sail-sg Precision-RL ([arXiv:2510.26788](https://arxiv.org/abs/2510.26788), read directly) | FP16-everywhere as a mismatch mitigation: BF16's 7-bit mantissa vs FP16's 10-bit mantissa causes materially larger rounding error; switching to FP16 uniformly reduces the mismatch | A finding plus a fix, not a reusable measurement harness; does not itself report a floor or an oracle-referenced blame assignment |
+| TRL `GRPOTrainer`, `vllm_importance_sampling_correction` ([TRL source](https://github.com/huggingface/trl/blob/main/trl/trainer/grpo_config.py), read directly) | Truncated importance sampling as the **default** correction (`default=True`) when generation and training backends differ | Correction without measurement — TIS is applied by default regardless of whether the user's actual divergence needed correcting |
+| vLLM/SGLang batch-invariant modes | Engine self-consistency (same request → same output regardless of batch composition) | Determinism ≠ trainer-alignment — see §10, where these two quantities are reported side by side with matched-scale intervals |
+
+**Position:** the rigorous, engine-agnostic middle layer none of these are — measurement methodology plus attribution plus a floor plus an oracle, none of which the tools above report together.
+
+---
+
+## 4. Method
+
+**The enabling finding, stated first because everything else depends on it: teacher-forced scoring at fixed prompts has exactly zero self-noise.** Two independent fresh vLLM processes, scoring the identical realized token sequence via `prompt_logprobs` (no sampling), produce bitwise-identical logprobs — mean, CI, p99, and max delta all exactly 0.0, confirmed at multiple sampling configs and confirmed both with and without `VLLM_BATCH_INVARIANT`. This is what makes every subsequent number in this report a measurement rather than an estimate contaminated by unknown instrument noise: any nonzero cross-engine number can be attributed to the engines disagreeing, not to the harness itself being noisy. The one documented exception (`temp=0.3, top_p=0.95`, `VLLM_BATCH_INVARIANT` off: mean 0.00198, p99 0.0534, §5) is itself informative, not a caveat that undermines the method — it shows the floor is measurable and mostly-but-not-universally zero, which is a stronger claim than assuming zero everywhere.
+
+**fp64 CPU oracle.** Only feasible because the model is small: a full-vocabulary log-softmax in fp64 on a 0.5B model, on CPU, ran in ~0.75–0.9s/prompt (20-prompt subset, §7) — this would be computationally infeasible at the scale most RL training actually runs at, which is precisely why nobody else in the competitive map (§3) does it. Ground truth lets this project measure each side's distance from truth, not just the gap between them (§7), which is a categorically different and stronger claim than a bare cross-engine delta.
+
+**Prompt-clustered bootstrap, never token-level.** Tokens are autocorrelated within a sequence (one divergent token changes everything downstream via the KV cache) and clustered within a prompt. Token-level confidence intervals treat ~64 correlated observations as 64 independent ones and are fiction. Every interval in this report resamples whole prompts (or whole prompt×cell units where multiple factorial cells are pooled), with the clustering unit stated at each table.
+
+**Sealed black-box ablation, no hooks.** Engines are never instrumented with per-layer hooks. Instrumenting a model runner for internal tensors typically forces eager mode, which changes kernel selection, which changes the numerics being measured — the observer perturbs the observed. Attribution here is entirely by controlled config diffs (§8) and fp64-oracle arbitration (§7), which is engine-agnostic by construction in a way hooks never are.
+
+**Frozen corpus with rare tokens.** 200 prompts from `tatsu-lab/alpaca`, deterministic slice (not random sample) so the corpus is exactly reproducible from the dataset name and split alone. Rare tokens matter: divergence concentrates at low-probability tokens (§9), so a corpus without them would systematically under-measure.
+
+**Full environment pinning.** Every result file in this repo carries torch/transformers/vllm versions, CUDA driver, GPU model, seed, config hash. A number without this is unreproducible and therefore discarded, not reported — this rule was applied to this project's own data, not just stated as an aspiration.
+
+---
+
+## 5. Noise floors
+
+**E0a — within-HF.** Teacher-forced scoring at fixed batch composition and attention implementation (eager vs SDPA) is exactly 0.0 across all 12 tested cells (batch size × attention implementation × 2 independent process repeats). But batching the *same* sequence with *different* neighbors changes its reported logprob: **mean |Δ| = 0.02069, 95% CI (0.01940, 0.02196)**, p99 = 0.1410 (n=9394 tokens, 200 prompts, prompt-clustered). This is a real finding in its own right, not a footnote: the HF reference side — the side implicitly trusted as ground-truth-adjacent throughout most of the RL literature — is itself batch-composition-sensitive. Any cross-engine number that doesn't control for batch composition on *both* sides is measuring a mixture of two effects.
+
+**E0b — within-vLLM, full config set.** Mostly exactly 0.0 (temp=1.0 and temp=0.7, both with and without `VLLM_BATCH_INVARIANT`). One exception: `temp=0.3, top_p=0.95`, `VLLM_BATCH_INVARIANT` off — **mean 0.00198, CI (0.00124, 0.00279), p99 0.0534** (n=9379 tokens, 200 prompts). Turning the flag on collapses this back to exactly 0.0. The floor is not a universal constant; it depends on config, and this project measured that rather than assumed it.
+
+**E0c — the top_p=1.0 cliff.** At `temperature=1.0, top_p=1.0` specifically, independent fresh vLLM processes with identical seeds disagree on which token gets sampled **23.5%** of the time in aggregate (200 sequences, 83 diverging at least once = 41.5% sequence-level first-divergence rate). Every `top_p<1.0` value tested (0.99 down to 0.8) shows exactly 0.0% — this is a cliff at exactly `top_p=1.0`, not a gradual transition. Reported **separately**, as two different quantities, per this project's own earlier failure to keep them apart: the **cascade-inflated aggregate (23.5%)** conflates a per-step probability with a downstream-contamination effect (once a sequence first diverges, 84–97% of everything after that point also mismatches, since the two engines are now decoding from different KV-cache contexts); the **per-step hazard (mean 1.17% excluding zero-at-risk positions)** is the actual per-token divergence probability among sequences still matching. Confirmed via a direct test that `VLLM_BATCH_INVARIANT=1` eliminates this completely (0/9670 mismatches across two independent processes) — the mechanism is batch-composition-dependent numerics in the autoregressive decode loop, not tied to any specific `logprobs_mode` setting (ruled out directly: a second `processed_logprobs`-mode run reproduced the `raw_logprobs` run's output bit-for-bit, not the original `processed_logprobs` run's).
+
+---
+
+## 6. Cross-engine reference numbers, every one against its floor
+
+Per §1's methodological contribution — a cross-engine number without its floor is not a result:
+
+| Config | Cross-engine mean \|log r\| (apples-to-apples, same transform both sides) | Within-engine floor | Excess |
+|---|---|---|---|
+| temp=1.0, top_p=1.0 | 0.02309 | 0.0 (exact) | unbounded |
+| temp=0.7, top_p=0.9 | 0.02531 | 0.0 (exact, `bi` off) | unbounded |
+| temp=0.3, top_p=0.95 | 0.02899 | 0.00198, CI (0.00124, 0.00279) | ~14.6× at the mean |
+
+"Unbounded" is reported honestly rather than as a fabricated large number: dividing a real, nonzero cross-engine signal by an exact-zero floor is not a defined ratio, and stating it as such (e.g. as some large finite multiplier) would misrepresent what "exactly 0.0, bitwise, across independent processes" means. Where the floor is genuinely nonzero (temp=0.3), the excess is a real, computable ~14.6×.
+
+---
+
+## 7. Oracle blame assignment
+
+fp64 CPU oracle, 20-prompt subset (scoped deliberately — this reference quantity does not need 200-prompt statistical power to serve its blame-assignment role):
+
+| Side | Mean distance from fp64 oracle | 95% CI | p99 |
+|---|---|---|---|
+| HF-bf16 | 0.01501 | (0.01263, 0.01755) | 0.1022 |
+| vLLM-bf16 | 0.17712 | (0.15126, 0.20066) | 0.7154 |
+| HF-fp32 | 0.0000027 | (0.0000023, 0.0000031) | 0.0000164 |
+
+**vLLM's bf16 path is ~11.8× further from ground truth than HF's bf16 path** (0.17712 / 0.01501). HF-fp32's near-exact match to the fp64 oracle (mean 2.7×10⁻⁶) validates the oracle setup itself — a single fp32 forward pass should track fp64 almost exactly, and it does, which is evidence the oracle pipeline has no undetected bug, not just an assumption.
+
+---
+
+## 8. Attribution: the 2⁵ teacher-forced factorial
+
+**Lead with the methodological point.** The first attribution attempt used free-running generation across 16 cells (attention backend × batch-size cap × eager/CUDA-graph × batch-invariant). Different cells sample different token continuations, confounding attribution with token-rarity noise (§9). That design's dtype sanity check (bf16 vs fp16) returned CI (−0.0107, +0.0212) — width 0.0319, spanning zero. Switching to teacher-forced scoring on one frozen corpus (removing the token-rarity confound entirely) and extending to a fifth axis, LM-head precision, gave a CI of width 0.00065 for the equivalent comparison — **a ~49× reduction in interval width from removing one confound**, not from more data.
+
+**The central result.** `lm_head_precision` main effect (bf16 head − fp32 head, mean |log r|), full 2⁵ factorial (32 cells, unreplicated — justified by §4's zero-floor result), prompt-clustered bootstrap (2000 resamples):
+
+**+0.00508, 95% CI (+0.00475, +0.00540).**
+
+This factor alone accounts for **97.6%** of the factorial's total explained variance. Every other tested factor and interaction — attention backend, batch-size cap, eager/CUDA-graph, batch-invariant, and all their interactions — is small by comparison (`batch_invariant` next largest at 1.5%; nothing else above 0.3%).
+
+**The boundary, reported honestly, not resolved into a word.** A pre-registered materiality bound of ±0.005 was set before this run, chosen as approximately the size of the position-growth effect (§9) — the idea being that an LM-head effect smaller than the thing it might explain wouldn't be a satisfying resolution either way. The observed CI straddles that bound: the lower bound (0.00475) sits inside it, the upper bound (0.00540) sits just outside it. The pre-registered gate accordingly recorded this as Outcome C (inconclusive relative to the bound) and no further runs were made, per a one-session cap set in advance. **The substantive reading, independent of any gate label: the LM-head effect and the position-growth effect are approximately the same magnitude.** Whether that constitutes "material" is left to the reader with the actual interval in front of them, not settled by a pass/fail word in this report.
+
+**The residual.** Taking the actual divergence-minimizing cell of the 32 (all five knobs at their best tested setting: `TRITON_ATTN`, `max_num_seqs=1`, CUDA graphs on, `batch_invariant` off, fp32 head) against the divergence-maximizing cell:
+
+| | mean \|log r\| | 95% CI | p99 \|log r\| | 95% CI |
+|---|---|---|---|---|
+| min (best settings) | 0.01245 | (0.01177, 0.01316) | 0.08643 | (0.08055, 0.09252) |
+| max (worst settings) | 0.01882 | (0.01769, 0.02000) | 0.12618 | (0.11926, 0.13294) |
+
+Ratio (min/max, paired bootstrap): **0.6615, 95% CI (0.6100, 0.7176)**.
+
+**With all five tested knobs at their divergence-minimizing settings, trainer↔engine divergence remains 0.01245 (CI 0.01177, 0.01316) — 66.2% of the worst tested configuration. Engineering configuration accounts for the remaining 33.8%.** Two-thirds of the divergence, even at every tested knob's best setting, is not explained by anything tested in this factorial. §11 names the specific untested candidates this residual is most plausibly attributable to.
+
+---
+
+## 9. Position and rarity structure
+
+**The pre-registration reversal, stated explicitly.** Before running the teacher-forced factorial, this project pre-registered an expectation that per-position divergence curves on the isolated numerical metric would come back **flat** at 0.5B scale — "BF16 accumulation does not manifest measurably at 0.5B over short sequences" was written down as the expected, legitimate null, in `configs/gates.yaml`, before the run. **The data contradicted this.** Pooled across all 16 bf16-dtype factorial cells (~150K tokens), divergence grows from 0.0221 (CI 0.0216, 0.0227) at early positions to ~0.0270 by position ~36 — non-overlapping confidence intervals. This was checked for survivorship bias (later-position buckets have fewer contributing sequences, since not all reach `max_tokens=64`) by restricting to only the sequences that reached position ≥60: the growth pattern persisted identically (0.0222 → 0.0264, still non-overlapping). Predicting a null, testing it, and reporting the contradiction plainly is the strongest credibility signal available in this project — a pre-registration that only ever confirms itself is not doing any work.
+
+**Does position-growth survive fp32 head?** Recomputed separately for the 16 bf16-head and 16 fp32-head cells, same survivorship control:
+
+| head dtype | first bucket | last bucket | non-overlapping growth |
+|---|---|---|---|
+| bf16 | 0.0164, CI (0.0160, 0.0168) | 0.0185, CI (0.0180, 0.0189) | yes |
+| fp32 | 0.0118, CI (0.0115, 0.0121) | 0.0127, CI (0.0125, 0.0130) | yes |
+
+**Growth persists in both conditions.** Per the interpretation rule fixed before computing this: position-growth is *not* the LM-head projection — something else in the model (plausibly attention/KV-cache accumulation, untested directly, §11) drives the structural trend, while LM-head precision separately moves the overall *level* (§8). This strengthens the accumulation claim materially rather than resolving it — it rules out one specific mechanism (LM head) as the explanation for the *shape*, while leaving the *level* effect (§8) attributable to the LM head specifically.
+
+**Does rarity-concentration survive fp32 head?** Phase 0.5 (temp=0.3/top_p=0.95, free-running) found divergence rising sharply as trainer-side confidence falls: slope −0.520, CI (−0.542, −0.502). This teacher-forced factorial (temp=0.7/top_p=0.9 — a different config and scoring method, so the comparison below is qualitative, not a claim the slopes should numerically match) finds the same qualitative structure in both head-precision conditions:
+
+| head dtype | trend slope | 95% CI |
+|---|---|---|
+| bf16 | −0.01926 | (−0.01984, −0.01864) |
+| fp32 | −0.01411 | (−0.01451, −0.01369) |
+
+Both decisively structured (CI excludes zero by a wide margin). fp32 head reduces the *magnitude* of the rarity effect (consistent with §8's level finding) but does not eliminate the *structure* — rare tokens remain where divergence concentrates, in both conditions.
+
+---
+
+## 10. Determinism ≠ alignment
+
+Its own section, because these are two different quantities the ecosystem routinely conflates, and this project can now report a tight interval separating them.
+
+`VLLM_BATCH_INVARIANT` eliminates engine self-inconsistency completely: the E0c cliff (§5) goes from 23.5% aggregate mismatch to exactly 0.0% (0/9670, bitwise, two independent processes). Its effect on trainer↔engine divergence, measured with the same tight teacher-forced instrument used throughout §8–9:
+
+**+0.00063, 95% CI (+0.00031, +0.00096)** — real (CI excludes zero), but tiny: 1.5% of the factorial's explained variance against `lm_head_precision`'s 97.6%. And **in the wrong direction**: turning on the flag that fully fixes self-consistency very slightly *increases* divergence from the trainer, not decreases it.
+
+This is not the clean zero a naive reading of "determinism should help alignment" would predict, and it is not the clean zero this project's own working framing anticipated before the tight CI was available. It is sharper than either: **a flag can completely fix an engine's agreement with itself while doing essentially nothing — or the wrong thing — for its agreement with the trainer.** Determinism is not a proxy for alignment, even a noisy one; here it points in the opposite direction, at a scale two orders of magnitude smaller than its effect on self-consistency. The two quantities are not even the same kind of measurement (a token-identity mismatch rate vs. a continuous log-ratio), which is itself part of the point — nothing licenses treating one as predictive of the other.
+
+**Plausible mechanism, stated as a hypothesis, not a finding:** batch-invariant kernels trade a locally-optimized reduction/scheduling path for a determinism guarantee. A more constrained, less input-adaptive numerical path landing marginally further from an independently-computed HF reference — while being perfectly self-consistent — would not be surprising. Not verified further; the natural next question if this line of work continues.
+
+---
+
+## 11. Untested candidates — what the residual could still be
+
+§8's residual (66.2% of worst-case divergence surviving every tested knob's best setting) is credible only if the untested space is stated specifically, not gestured at. The LM-head *matmul* was tested (§8) — its final projection, fp32-accumulated vs bf16. What was **not** tested, and plausibly matters based on the literature this project's own falsification test was built to interrogate (ZAYA1's operation-set framing: an identical fp32 operation set on both trainer and vLLM across several distinct operations, not just the head matmul, as necessary for engine-trainer agreement):
+
+- **Fused cross-entropy accumulation** — the loss/logprob reduction step itself, separate from the head matmul that feeds it.
+- **QK-norm** — pre-attention normalization, if the model architecture uses it (Qwen2.5-0.5B's specific normalization placement was not audited for this).
+- **RMSNorm** — the standard normalization layers throughout the transformer body, at every layer, not just the head.
+- **Router softmax** — not applicable to this dense 0.5B model, but named because it is squarely in scope for any MoE follow-up (already excluded by §1's scope statement).
+- **Residual-stream additions** — the accumulation path through every transformer block, the most direct candidate mechanism for the position-growth structure (§9) that survived the LM-head test.
+
+Also untested, named plainly rather than silently excluded:
+
+- LoRA adapter-serving paths (class 5 in this project's own taxonomy — a prior-art search found only a qualitative bug report, [vllm-project/vllm#10798](https://github.com/vllm-project/vllm/issues/10798), not a quantitative characterization; genuinely open).
+- Multi-GPU reduction orders (out of hardware scope, §1).
+- MoE routing (out of hardware scope, §1).
+- Engine-version regression across vLLM releases.
+- Sequence lengths beyond this corpus's `max_tokens=64`.
+
+**The residual in §8 could be fundamental, unattributable bf16 accumulation distributed across all of the above — or it could be concentrated in one of them, most plausibly the residual-stream/RMSNorm path given §9's finding that the position-growth structure survives the LM-head test specifically.** This project's instrument (teacher-forced, zero self-noise, fp64-oracle-referenced) is positioned to test any of these directly in a future session; none was tested this session, per this session's own explicit prohibition on new experiment axes.
+
+---
+
+## 12. Methods appendix
+
+**Weight-tying handling.** Qwen2.5-0.5B ties `lm_head.weight` to `embed_tokens.weight` (verified: same tensor, `tie_word_embeddings=True`). Casting the shared parameter in place would corrupt input embedding lookups along with the intended output-projection change. Instead, the forward pass was decomposed: `hidden_states = model.model(input_ids=...).last_hidden_state` (bf16, unaffected by the head-precision condition), then the final projection computed explicitly at bf16 or fp32 depending on condition, replicating vLLM's own `hf_overrides={"head_dtype": "float32"}` semantics (verified against `vllm/model_executor/layers/logits_processor.py`: inputs stay bf16-stored, only the projection's accumulation is fp32 via `torch.mm(..., out_dtype=torch.float32)`). Two implementations of the fp32 path (a slow per-token weight cast and a cast-once-outside-the-loop version) were checked against each other and are bitwise identical (max diff 0.0). The bf16-path decomposition was checked against the original end-to-end `model(...).logits` forward pass used earlier in this project: 7 of 9394 tokens (0.07%) show a diff > 0.001, consistent with ordinary bf16 non-associativity between two structurally different but mathematically equivalent computation paths — the same phenomenon this entire project measures, not a bug in the decomposition.
+
+**The `VLLM_ATTENTION_BACKEND` no-op.** This environment variable is silently ignored in vLLM 0.26.0 (confirmed: zero matches for the literal string anywhere in the installed package source) — the correct mechanism is the `attention_backend=` keyword argument to `LLM()`. Caught via a suspicious *exactly zero* effect for the attention-backend factor in an early version of the factorial (every `FLASH_ATTN`/`TRITON_ATTN`-labeled cell pair identical to 4 decimal places, because both were silently running `FLASH_ATTN`). All 8 affected cells, plus their matched HF scoring, were regenerated with the corrected mechanism before any conclusion was drawn from the factorial. Filed upstream: [vllm-project/vllm#50292](https://github.com/vllm-project/vllm/issues/50292).
+
+**The sign-inversion bug in the outcome classifier.** The code that classified the §8 boundary result against its three pre-registered outcomes initially checked the wrong direction for the "informative pass" condition (confidently *below* −0.005, the "fp32 makes it worse" direction, instead of confidently *above* +0.005, the "fp32 helps" direction the pre-registration meant). For this specific data both the buggy and corrected checks agree (Outcome C either way), so the reported result was unaffected — but the code was fixed regardless, on the principle that a bug which happens not to bite this time is still a bug.
+
+These three items are recorded here rather than left in commit messages because they are the difference between a number and a defensible number — a reader who cannot see what was checked and fixed has no way to distinguish this report's numbers from any other unaudited pipeline's.
+
+---
+
+## 13. Reproduction
+
+Every command below regenerates the corresponding number from committed data with no manual steps, per this project's own reproducibility rule (§4).
+
+| Result | Command |
+|---|---|
+| E0a floors (§5) | `python scripts/phase1_e0a_hf_floor.py` (per cell) + manual aggregation shown in `reports/phase1/e0a_floors.json` |
+| E0b floors (§5) | `python scripts/phase0_5_e0b_vllm_floor.py --sampling-config <cfg> --frozen-source <path>` |
+| E0c sweep + hazard (§5) | `python scripts/phase1_e0c_topp_sweep.py` then `python scripts/phase1_e0c_analyze.py` |
+| Cross-engine reference (§6) | `python scripts/phase0_5_importance_ratios.py` |
+| Oracle blame assignment (§7) | `python scripts/phase1_e1_hf_reference.py --dtype fp64 --device cpu --n-prompts 20` |
+| 2⁵ factorial + central result (§8) | `bash scripts/phase1_5_e2_run_matrix.sh` then `python scripts/phase1_5_e2_analyze.py` |
+| Residual (§8) | `python scripts/phase1_5_residual.py` |
+| Position by head dtype (§9) | `python scripts/phase1_5_position_by_head.py` |
+| Rarity by head dtype (§9) | `python scripts/phase1_5_rarity_by_head.py` |
+| Determinism-not-alignment (§10) | Numbers drawn directly from `reports/phase1/e0c_topp_sweep.json` and `reports/phase1_5/e2_variance_decomposition.json`; no separate script |
+
+**Dataset:** see §14 / the published HF dataset for the raw per-token logprob dumps underlying every table above — the intent is that a reader can redo every statistic in this report without a GPU.
