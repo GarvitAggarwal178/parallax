@@ -1,0 +1,141 @@
+=== attnFLASH_mns1_eagerT_bioff_headbf16 ===
+(EngineCore pid=512) INFO 07-29 16:55:09 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=512) INFO 07-29 16:55:09 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnFLASH_mns1_eagerT_bioff_headbf16] wrote 9394 token rows -> reports/phase1_5/e2tf
+=== attnFLASH_mns1_eagerT_bioff_headfp32 ===
+(EngineCore pid=726) INFO 07-29 16:55:58 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=726) INFO 07-29 16:55:58 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnFLASH_mns1_eagerT_bioff_headfp32] wrote 9394 token rows -> reports/phase1_5/e2tf
+=== attnFLASH_mns1_eagerT_bion_headbf16 ===
+(EngineCore pid=940) INFO 07-29 16:56:49 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=940) INFO 07-29 16:56:49 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnFLASH_mns1_eagerT_bion_headbf16] wrote 9394 token rows -> reports/phase1_5/e2tf
+=== attnFLASH_mns1_eagerT_bion_headfp32 ===
+(EngineCore pid=1156) INFO 07-29 16:57:34 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=1156) INFO 07-29 16:57:34 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnFLASH_mns1_eagerT_bion_headfp32] wrote 9394 token rows -> reports/phase1_5/e2tf
+=== attnFLASH_mns1_eagerF_bioff_headbf16 ===
+(EngineCore pid=1372) INFO 07-29 16:58:21 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=1372) INFO 07-29 16:58:21 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnFLASH_mns1_eagerF_bioff_headbf16] wrote 9394 token rows -> reports/phase1_5/e2tf
+=== attnFLASH_mns1_eagerF_bioff_headfp32 ===
+(EngineCore pid=1587) INFO 07-29 16:59:09 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=1587) INFO 07-29 16:59:09 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnFLASH_mns1_eagerF_bioff_headfp32] wrote 9394 token rows -> reports/phase1_5/e2tf
+=== attnFLASH_mns1_eagerF_bion_headbf16 ===
+(EngineCore pid=1898) INFO 07-29 17:00:46 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnFLASH_mns1_eagerF_bion_headbf16] wrote 9394 token rows -> reports/phase1_5/e2tf
+WARNING 07-29 17:00:51 [utils.py:626] [shutdown] Process manager: force killing remaining processes count=1
+=== attnFLASH_mns1_eagerF_bion_headfp32 ===
+(EngineCore pid=2269) INFO 07-29 17:01:48 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=2269) INFO 07-29 17:01:48 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnFLASH_mns1_eagerF_bion_headfp32] wrote 9394 token rows -> reports/phase1_5/e2tf
+=== attnFLASH_mns16_eagerT_bioff_headbf16 ===
+(EngineCore pid=2513) INFO 07-29 17:02:29 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=2513) INFO 07-29 17:02:29 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnFLASH_mns16_eagerT_bioff_headbf16] wrote 9394 token rows -> reports/phase1_5/e2tf
+=== attnFLASH_mns16_eagerT_bioff_headfp32 ===
+(EngineCore pid=2745) INFO 07-29 17:03:05 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=2745) INFO 07-29 17:03:05 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnFLASH_mns16_eagerT_bioff_headfp32] wrote 9394 token rows -> reports/phase1_5/e2tf
+=== attnFLASH_mns16_eagerT_bion_headbf16 ===
+(EngineCore pid=2968) INFO 07-29 17:03:40 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=2968) INFO 07-29 17:03:40 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnFLASH_mns16_eagerT_bion_headbf16] wrote 9394 token rows -> reports/phase1_5/e2tf
+=== attnFLASH_mns16_eagerT_bion_headfp32 ===
+(EngineCore pid=3189) INFO 07-29 17:04:17 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=3189) INFO 07-29 17:04:17 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnFLASH_mns16_eagerT_bion_headfp32] wrote 9394 token rows -> reports/phase1_5/e2tf
+=== attnFLASH_mns16_eagerF_bioff_headbf16 ===
+(EngineCore pid=3431) INFO 07-29 17:05:22 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=3431) INFO 07-29 17:05:22 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnFLASH_mns16_eagerF_bioff_headbf16] wrote 9394 token rows -> reports/phase1_5/e2tf
+=== attnFLASH_mns16_eagerF_bioff_headfp32 ===
+(EngineCore pid=3804) INFO 07-29 17:06:26 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=3804) INFO 07-29 17:06:26 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnFLASH_mns16_eagerF_bioff_headfp32] wrote 9394 token rows -> reports/phase1_5/e2tf
+=== attnFLASH_mns16_eagerF_bion_headbf16 ===
+(EngineCore pid=4163) INFO 07-29 17:07:33 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=4163) INFO 07-29 17:07:33 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnFLASH_mns16_eagerF_bion_headbf16] wrote 9394 token rows -> reports/phase1_5/e2tf
+=== attnFLASH_mns16_eagerF_bion_headfp32 ===
+(EngineCore pid=4406) INFO 07-29 17:08:25 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=4406) INFO 07-29 17:08:25 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnFLASH_mns16_eagerF_bion_headfp32] wrote 9394 token rows -> reports/phase1_5/e2tf
+=== attnTRITON_mns1_eagerT_bioff_headbf16 ===
+(EngineCore pid=4631) INFO 07-29 17:09:07 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=4631) INFO 07-29 17:09:07 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnTRITON_mns1_eagerT_bioff_headbf16] wrote 9394 token rows -> reports/phase1_5/e2tf
+=== attnTRITON_mns1_eagerT_bioff_headfp32 ===
+(EngineCore pid=4848) INFO 07-29 17:09:48 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=4848) INFO 07-29 17:09:48 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnTRITON_mns1_eagerT_bioff_headfp32] wrote 9394 token rows -> reports/phase1_5/e2tf
+=== attnTRITON_mns1_eagerT_bion_headbf16 ===
+(EngineCore pid=5064) INFO 07-29 17:10:28 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=5064) INFO 07-29 17:10:28 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnTRITON_mns1_eagerT_bion_headbf16] wrote 9394 token rows -> reports/phase1_5/e2tf
+=== attnTRITON_mns1_eagerT_bion_headfp32 ===
+(EngineCore pid=5278) INFO 07-29 17:11:08 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=5278) INFO 07-29 17:11:08 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnTRITON_mns1_eagerT_bion_headfp32] wrote 9394 token rows -> reports/phase1_5/e2tf
+=== attnTRITON_mns1_eagerF_bioff_headbf16 ===
+(EngineCore pid=5494) INFO 07-29 17:11:50 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=5494) INFO 07-29 17:11:50 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnTRITON_mns1_eagerF_bioff_headbf16] wrote 9394 token rows -> reports/phase1_5/e2tf
+=== attnTRITON_mns1_eagerF_bioff_headfp32 ===
+(EngineCore pid=5709) INFO 07-29 17:12:58 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=5709) INFO 07-29 17:12:58 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnTRITON_mns1_eagerF_bioff_headfp32] wrote 9394 token rows -> reports/phase1_5/e2tf
+=== attnTRITON_mns1_eagerF_bion_headbf16 ===
+(EngineCore pid=6084) INFO 07-29 17:13:48 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=6084) INFO 07-29 17:13:48 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnTRITON_mns1_eagerF_bion_headbf16] wrote 9394 token rows -> reports/phase1_5/e2tf
+=== attnTRITON_mns1_eagerF_bion_headfp32 ===
+(EngineCore pid=6326) INFO 07-29 17:14:38 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=6326) INFO 07-29 17:14:38 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnTRITON_mns1_eagerF_bion_headfp32] wrote 9394 token rows -> reports/phase1_5/e2tf
+=== attnTRITON_mns16_eagerT_bioff_headbf16 ===
+(EngineCore pid=6544) INFO 07-29 17:15:18 [core.py:1463] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=6544) INFO 07-29 17:15:18 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnTRITON_mns16_eagerT_bioff_headbf16] wrote 9394 token rows -> reports/phase1_5/e2tf
+=== attnTRITON_mns16_eagerT_bioff_headfp32 ===
+(EngineCore pid=6964) INFO 07-29 17:16:05 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnTRITON_mns16_eagerT_bioff_headfp32] wrote 9394 token rows -> reports/phase1_5/e2tf
+WARNING 07-29 17:16:10 [utils.py:626] [shutdown] Process manager: force killing remaining processes count=1
+=== attnTRITON_mns16_eagerT_bion_headbf16 ===
+(EngineCore pid=7298) INFO 07-29 17:17:24 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnTRITON_mns16_eagerT_bion_headbf16] wrote 9394 token rows -> reports/phase1_5/e2tf
+WARNING 07-29 17:17:29 [utils.py:626] [shutdown] Process manager: force killing remaining processes count=1
+=== attnTRITON_mns16_eagerT_bion_headfp32 ===
+WARNING 07-29 17:18:56 [utils.py:626] [shutdown] Process manager: force killing remaining processes count=1
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-jw8ky63f'}
+  warnings.warn(
+=== attnTRITON_mns16_eagerF_bioff_headbf16 ===
+(EngineCore pid=8211) INFO 07-29 17:20:24 [core.py:1326] [shutdown] EngineCore: exiting busy loop
+[E2tf attnTRITON_mns16_eagerF_bioff_headbf16] wrote 9394 token rows -> reports/phase1_5/e2tf
+WARNING 07-29 17:20:29 [utils.py:626] [shutdown] Process manager: force killing remaining processes count=1
+=== attnTRITON_mns16_eagerF_bioff_headfp32 ===
+WARNING 07-29 17:22:41 [utils.py:626] [shutdown] Process manager: force killing remaining processes count=1
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-w_hzi8ms'}
+  warnings.warn(
+=== attnTRITON_mns16_eagerF_bion_headbf16 ===
+WARNING 07-29 17:24:38 [utils.py:626] [shutdown] Process manager: force killing remaining processes count=1
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-5x11mvj3'}
+  warnings.warn(
+=== attnTRITON_mns16_eagerF_bion_headfp32 ===
+WARNING 07-29 17:26:55 [utils.py:626] [shutdown] Process manager: force killing remaining processes count=1
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-zg_9ym3_'}
+  warnings.warn(
+ALL_DONE
+ [shutdown] Process manager: force killing remaining processes count=1
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-_xu3y6n9'}
+  warnings.warn(
+=== attnTRITON_mns16_eagerF_bion_headbf16 ===
+WARNING 07-29 17:24:34 [utils.py:626] [shutdown] Process manager: force killing remaining processes count=1
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-ls2eai8a'}
+  warnings.warn(
+=== attnTRITON_mns16_eagerF_bion_headfp32 ===
+WARNING 07-29 17:26:57 [utils.py:626] [shutdown] Process manager: force killing remaining processes count=1
+/usr/lib/python3.14/multiprocessing/resource_tracker.py:396: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-ryc65f3y'}
+  warnings.warn(
+ALL_DONE
