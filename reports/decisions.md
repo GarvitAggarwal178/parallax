@@ -39,3 +39,17 @@ Also: pre-registered flat-position-curve expectation did NOT hold (real, robustn
 Also: a real bug was found and fixed mid-phase -- VLLM_ATTENTION_BACKEND env var does not exist in vLLM 0.26.0 (silently ignored, no error); correct mechanism is LLM(attention_backend=...). 8 of 16 E2 cells were regenerated after the fix before any conclusion was drawn.
 
 Full report: reports/phase1_gate_report.md
+
+---
+
+**2026-07-29 — Phase 1.5 gate: OUTCOME C (fail-and-stop), lm_head_precision effect real but knife-edge.**
+
+Teacher-forced 2^5 factorial (32 cells, removes free-running token-rarity confound). lm_head_precision main effect (bf16-fp32): +0.00508, CI (+0.00475,+0.00540) -- tight, excludes zero, correct direction (fp32 reduces divergence), but straddles the pre-registered +/-0.005 practical-significance bound (ci_lo just inside, ci_hi just outside). Per configs/gates.yaml phase1_5 pre_registered_outcomes: does not clear outcome A (needs ci_lo > 0.005) or outcome B (needs ci_hi <= 0.005). Outcome C by the rule as written.
+
+Per phase1_5_kill_conditions.wide_ci: STOP, writeup only, no third attempt. Session cap respected -- not extended to try to resolve the knife-edge.
+
+Also: found and fixed a sign-inversion bug in the outcome-classification code (checked for CI confidently below -0.005 instead of above +0.005 for outcome A) before trusting the result. Did not change the outcome for this data (both versions agree on C by elimination) but was fixed regardless.
+
+Also: determinism-not-alignment writeup extracted with the tight CI, per the review's revised path. Landed differently than predicted -- VLLM_BATCH_INVARIANT shows a real (CI excludes zero) but tiny effect on trainer-engine divergence (+0.00063, CI +0.00031 to +0.00096), not the clean zero the review's framing anticipated, and in the wrong direction (batch-invariant mode very slightly increases divergence from the trainer even as it fully eliminates self-inconsistency, 24%->0%). Reported as computed.
+
+Full reports: reports/phase1_5_gate_report.md, reports/phase1_5_determinism_not_alignment.md
