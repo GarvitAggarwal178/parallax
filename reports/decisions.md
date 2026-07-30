@@ -145,3 +145,19 @@ Recomputed with the apples-to-apples pairing (`scripts/phase1_9_stage_c1_ess_con
 Commit: script `phase1_9_stage_c1_ess_confound_check.py`, report `phase1_9/stage_c1_ess_confound_check.json`; edits to `reports/parallax_report.md` §6, `fix_list.md`.
 
 Commit: script `phase1_9_stage_c_analysis.py`, report `phase1_9/stage_c_analysis.json`; edits to `reports/parallax_report.md` (§4, §6, §7, §8, §13), `fix_list.md`.
+
+---
+
+**2026-07-30 — Stage D: P1-1 FP16 instrument check, the one authorized new run this session. Outcome: PASS.**
+
+Predicate corrected before the run: `fix_list.md`'s original P1-1 predicate was self-contradictory ("INFORMATIVE NULL: CI excludes zero and is narrower than ±0.002" — a null requires the interval to *include* zero) and had no adverse-direction outcome. Corrected predicate (PASS/ADVERSE/INFORMATIVE_NULL/INCONCLUSIVE, full definitions in `configs/gates.yaml` Phase 1.9 §P1-1) committed as its own commit (`29946f1`), before this analysis was run, per this project's own precedence rule.
+
+Design: whole-model dtype (bf16 vs fp16), teacher-forced, both attention backends (FLASH_ATTN, TRITON_ATTN), on Phase 0's frozen temp=0.7/top_p=0.9 corpus (200 prompts) — the matched comparison Stage C's P1-6 audit established had never been run (Phase 1 tested this axis under the discarded free-running design; Phase 1.5 tested LM-head-only precision, not whole-model dtype).
+
+Pre-flight, before trusting any of it: dtype confirmed honored via the engine's own reported config (`torch.float16`/`torch.bfloat16`, not the passed argument — the `VLLM_ATTENTION_BACKEND` no-op precedent), zero inf/NaN across all 4 vLLM cells and both HF references (fp16's narrower dynamic range was a real risk, checked directly).
+
+**Result: d = mean|log r|(bf16) − mean|log r|(fp16) = +0.01533, 95% CI (+0.01442, +0.01628), n=200 true prompts** (paired bootstrap, true-prompt-level, both backends carried per resampled prompt — not `(backend, prompt)` pseudo-clusters, per P0-5's standing rule). `ci_lo > 0` → **PASS**. Consistent across both backends independently (+0.0155 FLASH, +0.0152 TRITON). Bf16/fp16 ratio 7.67× — close to sail-sg/Relax's published ~7.7× at 4B, noted as a point-estimate coincidence, not claimed as meaningful agreement (different scale, different corpus).
+
+**This is the first time this project's instrument has reproduced a published external effect.** Written up `reports/parallax_report.md` §8.5.
+
+Commit: script `phase1_9_p1_1_vllm_dtype_capture.py`, `phase1_9_p1_1_analyze.py`; predicate `configs/gates.yaml` (separate commit `29946f1`); reports `phase1_9/p1_1/*`, `phase1_9/p1_1_fp16_instrument_check.json`; new HF references `reports/phase1/e1/e1_{fp16,bf16}_cuda_temp0.7_topp0.9.parquet`; edits to `reports/parallax_report.md` §8.5/§13, `fix_list.md`.

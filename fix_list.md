@@ -131,6 +131,16 @@ Cap: one session. No additional axes. Note the tension to resolve in the writeup
 
 **Cost:** one session, one axis.
 
+**CORRECTED PREDICATE, found in review before the run (not after) — the original above is defective and superseded.** "INFORMATIVE NULL — CI excludes zero and is narrower than ±0.002" is self-contradictory (a null requires the interval to *include* zero, not exclude it), and the original had no adverse-direction outcome at all — the same defect class as the ±0.005 boundary problem elsewhere in this project. Effect `d = mean|log r|(bf16) − mean|log r|(fp16)`, prompt-clustered, true n stated:
+- **PASS** — `ci_lo > 0`: fp16 confidently reduces divergence. Instrument validated externally.
+- **ADVERSE** — `ci_hi < 0`: fp16 confidently *increases* divergence — contradicts the published direction at this scale, an upstream-question candidate (`batch_invariant` already came back adverse-and-robust once this session; not hypothetical).
+- **INFORMATIVE NULL** — `ci_lo < 0 < ci_hi` **and** `max(|ci_lo|,|ci_hi|) < 0.002`: no effect larger than 0.002 exists. The published effect would be ~0.022 at this baseline (sail-sg's 7.7× at 4B applied to this project's ~0.025 apples-to-apples baseline) — a substantive scale-dependence finding, not underpowered.
+- **INCONCLUSIVE** — `ci_lo < 0 < ci_hi` **and** wider than ±0.002: instrument validation unresolved. No second attempt.
+
+Single axis, single test — no multiple-comparison correction applies.
+
+**CLOSED. Outcome: PASS.** Predicate committed to `configs/gates.yaml` (Phase 1.9 P1-1) before the effect was computed. Whole-model bf16 vs fp16, teacher-forced, both attention backends, on Phase 0's frozen temp=0.7/top_p=0.9 corpus (`scripts/phase1_9_p1_1_vllm_dtype_capture.py`, `scripts/phase1_9_p1_1_analyze.py`). Pre-flight clean: dtype honored (engine-reported, not the passed argument), zero inf/NaN across all 4 vLLM cells and both HF references. **d = bf16 − fp16 = +0.01533, 95% CI (+0.01442, +0.01628), n=200 true prompts** — `ci_lo > 0`, consistent in both direction and magnitude across both backends independently (+0.0155 FLASH, +0.0152 TRITON). The instrument reproduces the published fp16-reduces-divergence effect for the first time this project has attempted it, at 0.5B (the literature's tested scales start at 4B). Written up `reports/parallax_report.md` §8.5.
+
 ### P1-2. Sub-gate criterion (c) has never actually been evaluated
 **Problem.** Blueprint defines (c) as cross-engine **p99** |log r| ≥ 5× within-engine teacher-forced **p99**. At temp=1.0 and 0.7 the floor is bitwise zero → ratio undefined → correctly reported as "unbounded," but that is a non-evaluation. At temp=0.3 the floor p99 is 0.0534 and **is** computable; §6 reports only the mean excess (14.6×).
 

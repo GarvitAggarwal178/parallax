@@ -1,0 +1,55 @@
+{
+  "stage": "phase1_9_p1_1_vllm_dtype_capture",
+  "config": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "seed": 12345,
+    "prompt_dataset": "tatsu-lab/alpaca",
+    "prompt_dataset_split": "train",
+    "num_prompts": 200,
+    "max_new_tokens": 64,
+    "max_model_len": 512,
+    "gpu_memory_utilization": 0.7,
+    "dtype": "bfloat16",
+    "sampling_configs": [
+      {
+        "name": "temp1.0_topp1.0",
+        "temperature": 1.0,
+        "top_p": 1.0
+      },
+      {
+        "name": "temp0.7_topp0.9",
+        "temperature": 0.7,
+        "top_p": 0.9
+      },
+      {
+        "name": "temp0.3_topp0.95",
+        "temperature": 0.3,
+        "top_p": 0.95
+      }
+    ],
+    "noise_floor_config": "temp0.7_topp0.9",
+    "noise_floor_repeats": 3
+  },
+  "config_hash": "4277adf850c3",
+  "git_commit": "2995c02c45780428134748a52dc5c6d33ba8da59-dirty",
+  "python_version": "3.14.4 (main, Jun 18 2026, 14:25:02) [GCC 15.2.0]",
+  "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "gpu": {
+    "available": true,
+    "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+    "capability": "8.6",
+    "total_memory_mb": 6143.5
+  },
+  "package_versions": {
+    "torch": "2.11.0+cu130",
+    "vllm": "0.26.0",
+    "transformers": "5.14.1",
+    "numpy": "2.4.6"
+  },
+  "extra": {
+    "dtype": "bfloat16",
+    "attention_backend": "TRITON_ATTN",
+    "reported_engine_dtype": "torch.bfloat16",
+    "n_inf_or_nan_excluded": 0
+  }
+}

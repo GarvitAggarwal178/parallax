@@ -184,6 +184,46 @@ Both cells' K3 KL and ESS are an order of magnitude smaller than any of §6's pe
 
 ---
 
+## 8.5. The FP16 instrument check (P1-1) — the one authorized new run this session
+
+**Why this run exists.** This project's instrument had never been validated against a published external effect in a design with power to detect it. The only prior attempt (Phase 1's free-running dtype anchor) returned CI (−0.0107, +0.0212) — spanning zero, underpowered by the token-rarity confound the teacher-forced redesign exists to remove. Phase 1.5 replaced the dtype axis with LM-head-only precision rather than re-testing whole-model dtype. Stage C's P1-6 audit made this gap explicit: a matched, teacher-forced, whole-model bf16-vs-fp16 comparison had simply never been run.
+
+**Predicate committed before the result was computed** (`configs/gates.yaml`, Phase 1.9 §P1-1 — committed as its own commit, `29946f1`, before this analysis ran). The original fix-list predicate was itself defective — "INFORMATIVE NULL: CI excludes zero and is narrower than ±0.002" is self-contradictory, and it had no adverse-direction outcome — corrected before the run, logged in `reports/decisions.md`:
+
+```
+d = mean|log r|(bf16) − mean|log r|(fp16), prompt-clustered, true n stated
+PASS:              ci_lo > 0
+ADVERSE:           ci_hi < 0
+INFORMATIVE_NULL:  ci_lo < 0 < ci_hi  AND  max(|ci_lo|, |ci_hi|) < 0.002
+INCONCLUSIVE:      ci_lo < 0 < ci_hi  AND  max(|ci_lo|, |ci_hi|) >= 0.002
+```
+
+Power argument, stated in advance: sail-sg/Relax report ~7.7× reduction at 4B (≈0.0122→0.0016); applied to this project's ~0.025 apples-to-apples baseline, a comparable effect would be ~0.022 — roughly 10× the ±0.002 null bound. A null here is informative, not merely underpowered.
+
+**Design.** Whole-model dtype (bf16 vs fp16), teacher-forced, on **both** attention backends (FLASH_ATTN, TRITON_ATTN), on the same frozen corpus as the existing 2⁵ factorial (Phase 0's temp=0.7/top_p=0.9 realized sequences, 200 prompts). 4 vLLM cells (`scripts/phase1_9_p1_1_vllm_dtype_capture.py`), each scored against a dtype-matched whole-model HF reference (`scripts/phase1_e1_hf_reference.py --dtype {fp16,bf16} --device cuda`, full 200-prompt corpus — not the LM-head-only decomposition Phase 1.5 used).
+
+**Pre-flight, checked and passed before trusting any of this:**
+- **dtype actually honored**, read from the engine's own config (`llm.llm_engine.model_config.dtype`), not the argument passed — the `VLLM_ATTENTION_BACKEND` no-op (§12) is the standing precedent for why this matters. Confirmed `torch.float16`/`torch.bfloat16` reported for all 4 cells.
+- **Zero inf/NaN** across all 4 vLLM cells and both HF references — fp16's narrower dynamic range was a real risk at this scale, checked directly rather than assumed.
+- **HF cast points match the existing convention**: fp32 log-softmax from raw logits on both sides.
+- **Config parity**: identical corpus, identical frozen token sequences, identical scoring path (teacher-forced `prompt_logprobs`/single-sequence forward pass), differing only in dtype.
+- Invocation matches the existing factorial's: `wsl.exe -d Ubuntu -- bash -lc "cd /root/parallax && source .venv/bin/activate && export VLLM_WSL2_ENABLE_PIN_MEMORY=1 VLLM_USE_FLASHINFER_SAMPLER=0 && python scripts/phase1_9_p1_1_vllm_dtype_capture.py ..."`.
+
+**Result.** Both sides untransformed (matching this project's raw-vs-raw teacher-forced convention, P1-6), pooled across both backends at the true prompt level (n=200, not `(backend, prompt)` pseudo-clusters — this session's own standing requirement, P0-5):
+
+| | mean \|log r\| | per-backend (FLASH / TRITON) |
+|---|---|---|
+| bf16 | 0.01764 | 0.01775 / 0.01752 |
+| fp16 | 0.00230 | 0.00228 / 0.00233 |
+
+**d = bf16 − fp16 = +0.01533, 95% CI (+0.01442, +0.01628), n = 200 true prompts (paired bootstrap).**
+
+**Outcome: PASS.** `ci_lo > 0` — fp16 confidently reduces divergence, consistent in both direction and magnitude across both attention backends independently (+0.01547 FLASH, +0.01519 TRITON). **This instrument reproduces a published external effect for the first time this project has attempted it.** The bf16/fp16 ratio here is 7.67× — strikingly close to sail-sg/Relax's reported ~7.7× at 4B; stated as a notable point-estimate coincidence, not claimed as a meaningful match (different model scale, different corpus, no reason to expect agreement to two significant figures). The qualitative result — fp16's wider mantissa measurably reduces cross-engine divergence, and it does so at 0.5B, not only at 4B — is the finding; the exact ratio matching is not evidence of anything beyond itself.
+
+Full outcome, per-backend breakdown, and environment metadata: `reports/phase1_9/p1_1_fp16_instrument_check.json`.
+
+---
+
 ## 9. Position and rarity structure
 
 **Position accumulation: a narrower, more fragile reversal than originally reported — found in review, corrected here.** Before running the teacher-forced factorial, this project pre-registered an expectation that per-position divergence curves on the isolated numerical metric would come back **flat** at 0.5B scale — "BF16 accumulation does not manifest measurably at 0.5B over short sequences" was written down as the expected, legitimate null, in `configs/gates.yaml`, before the run. This report originally claimed the data contradicted that null, pooling across all 16 bf16-dtype factorial cells (~150K tokens) and reporting growth from 0.0221 to ~0.0270 with non-overlapping CIs, robustness-checked against survivorship bias. **That analysis clustered its bootstrap on `(engine_config, prompt)` rather than the true prompt — 16 correlated re-scores of the same prompt treated as independent clusters (true n=200, not the pseudo-count the original clustering implied).** Audited at the true prompt level (`reports/phase1_9/p0_6_phase1_position_audit.md`):
@@ -294,5 +334,7 @@ Every command below regenerates the corresponding number from committed data wit
 | Position and rarity by head dtype, corrected (§9) | `python scripts/phase1_9_p0_5_prompt_level_recheck.py` (superseded: `phase1_5_position_by_head.py` / `phase1_5_rarity_by_head.py` used an invalid `(cell, prompt)`-pooled bootstrap, P0-5) |
 | Phase 1 free-running position-curve audit (§9) | `python scripts/phase1_9_p0_6_phase1_position_audit.py` |
 | Determinism-not-alignment (§10) | E0c numbers: `reports/phase1/e0c_topp_sweep.json`. `batch_invariant` effect + Holm-Bonferroni survival: `python scripts/phase1_9_p0_4_holm_bonferroni.py` (superseded: `reports/phase1_5/e2_variance_decomposition.json`'s `bi` effect used the same invalid per-cell-independent bootstrap as the factorial central result, P0-5 — do not cite it directly) |
+| FP16 instrument check capture (§8.5) | `python scripts/phase1_9_p1_1_vllm_dtype_capture.py --dtype {bfloat16,float16} --attention-backend {FLASH_ATTN,TRITON_ATTN}` (4 cells) then `python scripts/phase1_e1_hf_reference.py --dtype {fp16,bf16} --device cuda --sampling-config temp0.7_topp0.9` (2 HF references) |
+| FP16 instrument check analysis + predicate evaluation (§8.5) | `python scripts/phase1_9_p1_1_analyze.py` (predicate itself: `configs/gates.yaml`, Phase 1.9 P1-1 section) |
 
 **Dataset:** see §14 / the published HF dataset for the raw per-token logprob dumps underlying every table above — the intent is that a reader can redo every statistic in this report without a GPU.
