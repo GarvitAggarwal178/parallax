@@ -321,7 +321,7 @@
       "noise_floor_repeats": 3
     },
     "config_hash": "fda8e004765e",
-    "git_commit": "81976a090c9e67833151b2490185ac9430cdd8e0-dirty",
+    "git_commit": "772c98592a1ecbdf60316a87e10debaf5e45ebbf",
     "python_version": "3.14.4 (main, Jun 18 2026, 14:25:02) [GCC 15.2.0]",
     "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
     "gpu": {

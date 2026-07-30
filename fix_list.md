@@ -14,6 +14,32 @@
 
 ## P0 — Wrong or contradictory claims. Fix before anything is public.
 
+### P0-5. Invalid resampling unit in pooled Phase 1.5 analyses (found in review, ahead of everything else)
+**Problem.** Every Phase 1.5 quantity pooled across the 16 engine configs (attn_backend × max_num_seqs × enforce_eager × batch_invariant) was bootstrapped with an invalid resampling unit. Two distinct bugs, not one:
+
+1. `scripts/phase1_5_position_by_head.py` and `scripts/phase1_5_rarity_by_head.py` pool the 16 configs sharing a head dtype into one dataframe keyed by `cell + "_" + prompt_idx`, and bootstrap on *that* as the cluster id. Since all 16 configs replay the identical frozen sequence per prompt (teacher-forced, no new generation), this treats 16 correlated re-scores of the same prompt as 16 independent clusters — the true prompt count is 121 (position, survivorship-controlled) / 200 (rarity), not the 1936/3200 the reported `n_prompts` field claims. Anti-conservative: overstates precision.
+2. `scripts/phase1_5_e2_analyze.py` (the 2⁵ factorial variance decomposition) does **not** have that bug — it resamples real `prompt_idx` values — but resamples **independently per cell** within each bootstrap iteration, breaking the pairing that makes a factorial contrast (a difference between cell means over the *same* 200 prompts) precise. This is a different, largely conservative bug (opposite direction from bug 1).
+
+**Verification, not assumption:** re-bootstrapped every pooled quantity with prompt as the true resampling unit, carrying all configs for each resampled prompt (`scripts/phase1_9_p0_5_prompt_level_recheck.py`, full old-vs-new table in `reports/phase1_9/p0_5_prompt_level_recheck.md`). Results diverge by quantity — **audited individually, no blanket correction factor applies**:
+
+- **lm_head_precision:** barely moves. Old CI (+0.00475,+0.00540), new (+0.00470,+0.00549) — 1.23× wider, Outcome C unchanged.
+- **batch_invariant:** gets *tighter*, not wider. Old CI (+0.00031,+0.00096), new (+0.00045,+0.00079) — 0.53× the old width, still excludes zero in the same (wrong) direction. The hypothesis that this effect would lose significance under correct clustering is **refuted** by direct test.
+- **Position growth ratio-of-ratios (P0-1's central number):** does **not** survive. Old (flawed-clustering) CI (0.4655, 0.8004); true prompt-level CI **(−0.2371, 1.0461)** — spans both zero-effect and proportional territory. fp32-head growth alone is no longer confidently nonzero (CI (−0.0001, 0.0020), includes zero) at the true n=121. **The "LM head contributes disproportionately to position growth" claim is not defensible at this sample size — P0-1's fix must be rewritten as a downgrade, not a refinement.**
+- **Rarity level-normalized-slope ratio (P0-2):** essentially unchanged. Old CI (1.0093, 1.0218), true CI (1.0014, 1.0308) at n=200 — barely wider, same conclusion.
+- Four smaller factorial effects (`mns`, `eager`, `mns:bi`, `attn:head`) newly cross the naive CI-excludes-zero bar under correct pairing. This *strengthens* the case for P0-4's family-wise-correction option, not weakens it — more candidates now clear the uncorrected bar.
+
+**Audited, confirmed clean (genuine prompt_idx clustering, no fix needed):** `phase0_5_e0b_vllm_floor.py`, `phase1_e0a_hf_floor.py`, `phase1_e0c_analyze.py`, `phase1_e1_hf_reference.py`, `phase0_5_rig_check.py`, `phase0_5_importance_ratios.py`, `phase0_5_rarity_axis.py`, `03_analyze.py`, `phase1_5_residual.py` (verified n_prompts=200 on both min/max cells directly).
+
+**Noted, not corrected here (out of P0-5's scope — a historical, already-gated Phase 1 result, not a Phase 1.9 pooled quantity):** `scripts/phase1_e2_analyze.py` (Phase 1's original 4-factor factorial, predecessor to Phase 1.5's) has the same independent-per-cell-resampling pattern as bug 2 above. Given bug 2's correction narrowed most non-dominant effects in the 1.5 factorial, re-checking Phase 1's EMPTY_ATTRIBUTION_TABLE gate firing under proper pairing might change which of its 16 effects exclude zero. Flagging for the methods appendix / a future session — not reopening a closed, already-logged gate outcome without being asked.
+
+**Fix.** Done — the recheck script and table above are the fix. Re-evaluate P0-1 through P0-4 against the corrected intervals in Stage B:
+- P0-1: rewrite as a downgrade (point estimate suggestive of disproportionate contribution, not statistically defensible at n=121 — say so plainly, do not claim the finding).
+- P0-2: unaffected, proceed as planned.
+- P0-3: unaffected (editorial fix, no CI dependency).
+- P0-4: unaffected in substance, strengthened in justification (more effects now clear the naive bar, sharpening the need for the family-wise-correction discussion).
+
+**Cost:** one committed script, analysis on existing data, no new capture.
+
 ### P0-1. §9's position-growth conclusion contradicts its own table
 **Problem.** §9 concludes "position-growth is *not* the LM-head projection." The table above it shows:
 - bf16 head: 0.0164 → 0.0185, absolute growth **+0.0021**
@@ -202,6 +228,7 @@ Items deferred for authorization reasons (not skipped, not forgotten) are listed
 
 ## Execution order
 
+0. **P0-5** — found in review, resampling-unit correction. Done (script + table committed); reread before touching P0-1/P0-4 wording.
 1. **P0-1, P0-2** — same data, same session. They change conclusions and they're free.
 2. **P0-3, P0-4** — editing and one optional correction.
 3. **P1-2, P1-5, P1-3, P1-4** — analysis batch on committed data.

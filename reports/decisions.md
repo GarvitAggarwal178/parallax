@@ -63,3 +63,18 @@ Full reports: reports/phase1_5_gate_report.md, reports/phase1_5_determinism_not_
 **2026-07-30 — Phase 1.9 Stage 0: fix-list item P2-2 (batch-invariant latency) deferred, not skipped.**
 
 P2-2 requires a new capture (wall-clock timing at matched configs, `VLLM_BATCH_INVARIANT` on/off, with repeats for variance). Phase 1.9 authorizes exactly one new experimental run this session (P1-1, the FP16 bf16-vs-fp16 instrument check); P2-2 would be a second. Deferred to the post-1.9 continuation, where it can share environment setup with Phase 2 item 2 (version-regression) if that gets authorized. Logged per fix_list.md "Deferred items" register (P2-9).
+
+---
+
+**2026-07-30 — Phase 1.9 P0-5, found in review: invalid resampling unit in pooled Phase 1.5 analyses. Fourth bug this project has caught before publication (methods appendix).**
+
+`scripts/phase1_5_position_by_head.py` / `scripts/phase1_5_rarity_by_head.py` bootstrapped on `cell + "_" + prompt_idx` as the cluster id when pooling the 16 engine configs sharing a head dtype — 16 correlated re-scores of the same teacher-forced sequence treated as independent clusters (true n=121/200 prompts, not the 1936/3200 the old `n_prompts` field claimed). Separately, `scripts/phase1_5_e2_analyze.py` (the 2⁵ factorial) resampled real prompts but independently per cell, breaking the pairing a repeated-measures contrast needs — a different, largely conservative bug, not the same one.
+
+Recomputed every pooled quantity with prompt as the true resampling unit (`scripts/phase1_9_p0_5_prompt_level_recheck.py`; full old-vs-new table `reports/phase1_9/p0_5_prompt_level_recheck.md`). Outcome, audited per-quantity, no blanket correction factor:
+
+- `lm_head_precision`: CI (+0.00475,+0.00540) → (+0.00470,+0.00549), 1.23× wider. Outcome C unchanged.
+- `batch_invariant`: CI (+0.00031,+0.00096) → (+0.00045,+0.00079), **0.53× — tighter, not wider.** Directly refutes the hypothesis (raised in review) that this effect would lose significance under correct clustering.
+- Position growth ratio-of-ratios (P0-1's central number): CI (0.4655,0.8004) → **(−0.2371,1.0461)** at true n=121 — spans zero-effect and proportional territory both. **P0-1's "disproportionate LM-head contribution" claim does not survive; downgraded to a directional-only observation, not a defensible finding.**
+- Rarity level-normalized-slope ratio (P0-2): CI (1.0093,1.0218) → (1.0014,1.0308) at true n=200 — essentially unchanged.
+
+Audited and confirmed clean (genuine prompt-level clustering already, no fix needed): E0a/E0b/E0c/E1 floors, rig check, Phase 0.5 importance-ratio/rarity analyses, Phase 0's `03_analyze.py`, Phase 1.5's residual script. Noted but explicitly not corrected: Phase 1's original 4-factor factorial (`phase1_e2_analyze.py`) shares bug 2's pattern — out of P0-5's scope since it's a historical, already-gated result; flagged for a future session rather than reopening a closed gate outcome unprompted.
