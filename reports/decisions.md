@@ -192,3 +192,13 @@ Capture-only rows (E0a/E0b/E0c raw cells, the 2⁵ factorial matrix) explicitly 
 §13 preamble now states the shell every command assumes (real WSL2, venv activated — not the Windows-side default) and confirms every row is a single script invocation, per the session's own standing requirement (P2-8).
 
 Commit: scripts `phase1_e0a_analyze.py`, `phase0_5_e0b_analyze.py`; edits to `scripts/phase1_9_stage_c_analysis.py` (HF-fp32 addition), `reports/phase1/e0a_floors.json`, `reports/phase0_5/e0b_floors_full_configset.json` (benign `n_boot` precision change only), `reports/parallax_report.md` §13, `fix_list.md`.
+
+---
+
+**2026-07-30 — Stage E: second upstream candidate (`batch_invariant`'s adverse effect) assessed and drafted. NOT filed.**
+
+Prior-art check before drafting anything, per guardrails' own filing rule ("if the likely reply is 'working as intended,' don't file it"): searched vLLM's GitHub issues (none address numerical alignment with an external reference — all are hardware/feature-support bugs) and read vLLM's own blog post on bitwise-consistent train-inference RL directly, not assumed from its title. **Confirmed it's a different mechanism**: that post achieves KL=0.0 via coordinated bitwise-matched kernel-sharing between vLLM and TorchTitan specifically (analogous to this project's own "Miles" competitive-map entry), not a measurement of what plain `VLLM_BATCH_INVARIANT` does to alignment with an *independent*, non-coordinated reference. This project's finding is not duplicative.
+
+Drafted question (not bug report), full prior-art writeup, and filing recommendation in `notes/batch_invariant_upstream_candidate.md`. **Recommendation: file once the dataset/report is public and there's a repro link to point to (P1-8, currently blocked on credentials) — not this session, no approval requested or given for actual submission.**
+
+Commit: new file `notes/batch_invariant_upstream_candidate.md`.
