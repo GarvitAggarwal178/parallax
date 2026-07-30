@@ -2,7 +2,7 @@
 
 **Status: Phase 0 (kill-switch week) only.** This repo currently contains the
 Phase 0 repro and gate decision, not the full baseline matrix (Phase 1) or
-the dose-response study (Phase 2). See `docs/architecture.md` for the full
+the dose-response study (Phase 2). See `architecture.md` for the full
 project blueprint.
 
 ## The claim
@@ -23,7 +23,7 @@ training framework, a paper.
 | rollout-diff (verl discussion #5984 / `rylinjames/easyinference`) | Per-token logprob deltas, pairwise engine comparison, coarse position-bucket histogram of outliers | Not an official verl feature — third-party CLI. No clustered stats/CIs, no real per-position curves (only an outlier histogram), no cross-engine matrix, vibes-based 0.01 threshold |
 | NeMo-RL `gen_kl_error` | K3 KL estimator, single scalar per training microbatch | No position resolution, no clustering, no cross-engine concept at all — it's an in-loop training diagnostic, not a standalone measurement tool |
 
-(Full competitive map incl. Miles, sail-sg, TRL TIS/MIS, batch-invariant modes: `docs/architecture.md` §3.)
+(Full competitive map incl. Miles, sail-sg, TRL TIS/MIS, batch-invariant modes: `architecture.md` §3.)
 
 ## Scope statement
 
@@ -133,7 +133,9 @@ scripts/02_recompute_hf.py    Stage B
 scripts/03_analyze.py         Stage C + gate decision
 scripts/run_phase0.sh         Driver — runs the whole repro end to end
 notes/A1_literature_check.md  A1 resolution (rollout-diff / gen_kl_error source read)
-docs/architecture.md          Full project blueprint (reference copy)
+architecture.md               Full project blueprint, authoritative (v3)
+guardrails.md                 Failure patterns, engineering rules, kill triggers
+fix_list.md                   Prioritized outstanding work (Phase 1.9)
 ```
 
 ## Gate verdict

@@ -1,3 +1,5 @@
+> **SUPERSEDED 2026-07-30.** This is the pre-v2 original blueprint, kept for provenance only. The live, authoritative blueprint is `architecture.md` at the repo root ("Authoritative Blueprint v3"). Do not read this file for current scope, gates, or status — it predates Phase 0 and still lists the GPU as 4GB (actual: 6GB).
+
 # Training↔Inference Divergence Conformance Harness — Project Blueprint
 
 **Status:** FINAL. This is the last planning document. The next artifact produced for this project is code.

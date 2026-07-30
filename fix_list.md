@@ -1,0 +1,200 @@
+# Parallax — Fix List (Phase 1.9 close-out)
+
+**Generated 2026-07-30.** Consolidates the report review and the blueprint-compliance audit into one ordered queue. Governing doc: `parallax_blueprint_v3.md`. Failure patterns: `parallax_guardrails.md`.
+
+**Rule for this phase: exactly one new run is authorized (P1-1). Everything else is analysis on committed data, or writing.** If an item appears to need a capture that doesn't exist, stop and report it — do not capture.
+
+**Legend**
+- **P0** — a stated conclusion is wrong or self-contradictory. Blocks any public release.
+- **P1** — a blueprint requirement is unmet, or a headline number is not defensible.
+- **P2** — accuracy and completeness. Should land before release, doesn't block correctness.
+- **P3** — decisions, not work. Deferred by rule until P0/P1 close.
+
+---
+
+## P0 — Wrong or contradictory claims. Fix before anything is public.
+
+### P0-1. §9's position-growth conclusion contradicts its own table
+**Problem.** §9 concludes "position-growth is *not* the LM-head projection." The table above it shows:
+- bf16 head: 0.0164 → 0.0185, absolute growth **+0.0021**
+- fp32 head: 0.0118 → 0.0127, absolute growth **+0.0009**
+
+The fp32 head removes ~57% of absolute growth. Test whether that's mere level-scaling:
+- level ratio (fp32/bf16) = 0.0118/0.0164 = **0.72**
+- growth ratio (fp32/bf16) = 0.0009/0.0021 = **0.43**
+
+Growth drops *more than proportionally* to level → the LM head contributes **disproportionately** to the position-dependent component.
+
+**Fix.**
+1. Compute the growth ratio and level ratio properly, with paired prompt-clustered bootstrap CIs on both, and on their ratio-of-ratios.
+2. Rewrite §9's conclusion: the LM-head projection accounts for roughly half the position-growth mechanism; a residual growth of ~+0.0009 (CIs non-overlapping) survives it.
+3. State explicitly that the pre-registered interpretation rule was binary (persists / collapses / ambiguous) and **did not anticipate partial attenuation**. Say the rule was under-specified and report both numbers. **Do not retrofit "ambiguous."**
+
+**Cost:** analysis on existing data. Output: `reports/phase1_9/position_attenuation.{json,md}`.
+
+### P0-2. The rarity/position dissociation is unclaimed — and it's the sharpest result
+**Problem.** Normalizing the rarity slopes by divergence level:
+- bf16: 0.01926 / 0.0164 ≈ 1.17
+- fp32: 0.01411 / 0.0118 ≈ 1.20
+
+Essentially identical. So **rarity concentration is level-invariant and untouched by the LM head; position growth is not and is roughly half LM-head.** Two structural signatures with different mechanistic origins. Neither alone is as interesting as the contrast.
+
+**Fix.**
+1. Compute level-normalized rarity slopes properly with CIs (the numbers above use the position table's first bucket as a level proxy and the configs differ — redo it against the correct per-condition level).
+2. Make the dissociation §9's headline sentence.
+3. State the config/scoring caveat where the Phase 0.5 free-running slope (−0.520) is mentioned — qualitative comparison only.
+
+**Cost:** analysis on existing data. Output: `reports/phase1_9/structure_dissociation.{json,md}`.
+
+### P0-3. "Engineering configuration accounts for the remaining 33.8%" is a category error
+**Problem.** min/max = 0.6615 measures the **swing across tested settings**, not configuration's causal share. The min cell doesn't have knobs "off" — there is no knobs-off baseline. Setting the head to fp32 changes a setting; it doesn't remove a cause.
+
+**Fix.** Replace the sentence with:
+> Total swing across all 32 tested cells is 0.00637 in mean |log r|, of which the LM-head axis accounts for 0.00508. At the divergence-minimizing settings, divergence remains 0.01245 (CI 0.01177–0.01316), unexplained by anything tested in this factorial.
+
+Delete every percentage-attributable phrasing. Add to the not-to-do list (already in blueprint v3 §9.7).
+
+**Cost:** editing. No computation.
+
+### P0-4. `batch_invariant` is used as a headline after being used to prove such effects are noise
+**Problem.** The argument that killed the "CI excludes zero" gate criterion was precisely that `batch_invariant` (+0.00063, CI 0.00031–0.00096) clears that bar while being 1.5% of variance and pointing the wrong way, with ~1.5 spurious exclusions expected across 31 effects at 95%. That argument was accepted. §10 then builds a full section on that same effect.
+
+**Fix — pick one and apply it consistently:**
+- (a) Apply a family-wise correction (Bonferroni–Holm or equivalent) across the 31 effects and report whether `batch_invariant` survives; or
+- (b) State in §10 that the effect sits at the family-wise noise expectation and that the robust claim is **the absence of a large alignment benefit**, with the sign as suggestive only.
+
+Recommended: **(b)**, plus a one-line note that (a) was considered. It is honest and still strong:
+> Batch invariance buys complete self-consistency and no detectable alignment benefit; the point estimate is slightly adverse but within family-wise noise expectation for a 31-effect family.
+
+**Cost:** editing, or ~20 min if doing the correction.
+
+---
+
+## P1 — Unmet blueprint requirements and undefensible headline numbers.
+
+### P1-1. The FP16 instrument check — the one authorized new run
+**Problem.** Blueprint (v2 §7 Phase 1, v3 §7 Phase 1.9) requires validating the method against the published FP16-reduces-divergence result as a built-in instrument check. The only attempt used the discarded free-running design and returned CI (−0.0107, +0.0212) — spanning zero. Phase 1.5 replaced the dtype axis with LM-head precision rather than re-testing it. **The instrument has never been validated against an external published effect in the design that actually has power.**
+
+**Fix.** Single-axis bf16 vs fp16 in the teacher-forced design, same corpus, same statistics. **Pre-register in `configs/gates.yaml` before running, as an executable predicate:**
+- **PASS** — CI excludes zero in the fp16-reduces-divergence direction → instrument validated externally.
+- **INFORMATIVE NULL** — CI excludes zero *and* is narrower than ±0.002 → "the FP16 mitigation's benefit does not manifest at 0.5B" is a scope finding worth stating.
+- **FAIL** — interval wide → validation unresolved. Say so in the report. **No third attempt.**
+
+Cap: one session. No additional axes. Note the tension to resolve in the writeup: sail-sg's mantissa-width argument predicts a real effect, Relax reports ~7.7× reduction at 4B — if it's absent at 0.5B that is a scale-dependence finding, not a failed instrument.
+
+**Cost:** one session, one axis.
+
+### P1-2. Sub-gate criterion (c) has never actually been evaluated
+**Problem.** Blueprint defines (c) as cross-engine **p99** |log r| ≥ 5× within-engine teacher-forced **p99**. At temp=1.0 and 0.7 the floor is bitwise zero → ratio undefined → correctly reported as "unbounded," but that is a non-evaluation. At temp=0.3 the floor p99 is 0.0534 and **is** computable; §6 reports only the mean excess (14.6×).
+
+**Fix.** Compute the p99 ratio at temp=0.3 with a paired prompt-clustered bootstrap CI. Add a row to §6. State plainly that (c) is evaluable at exactly one config and undefined at the other two — that's a property of a bitwise-zero floor, not a gap in the work.
+
+**Cost:** one line of analysis.
+
+### P1-3. ESS is missing — the blueprint's stated translation layer
+**Problem.** Blueprint §6 metric 6 and §7 Phase 2 item 4 both make ESS load-bearing: it converts "mean |log r| = 0.023" into "your 256-sample batch is effectively N samples," which is the number a practitioner acts on. Absent from the report entirely.
+
+**Fix.** Compute ESS from the per-token importance weights on logged data, per config and per factorial cell, with prompt-clustered CIs. Report as its own short section with the practitioner sentence filled in. Also unlocks part of Phase 2 item 4.
+
+**Cost:** analysis on existing data.
+
+### P1-4. Exceedance fractions absent — metric #1 in the hierarchy
+**Problem.** Blueprint §6 mandates the importance-ratio distribution **plus** the fraction of tokens with |log r| exceeding 1e-3 / 1e-2 / 1e-1, and §9.15 forbids mean-only reporting ("the tail is the phenomenon"). The report gives means and p99s. These were computed in Phase 0.5 and never carried into the writeup. Also missing: **K3 KL** and **sequence-level log-ratio sums** (metric #5).
+
+**Fix.** Add exceedance-fraction tables for every config and for the min/max factorial cells. Add K3 KL and sequence-level sums. This is the difference between "uniformly tiny" and "99% zero, 1% catastrophic" — different projects, and the report currently can't distinguish them.
+
+**Cost:** analysis on existing data.
+
+### P1-5. The 11.8× oracle ratio has no CI, on 20 clusters
+**Problem.** Each side has a CI; the ratio doesn't. And 20 prompts = 20 bootstrap clusters, which is thin. This is the project's most quotable number and currently the least defensible.
+
+**Fix.** Bootstrap the ratio directly (paired, prompt-clustered), report the interval, and state the cluster count beside it. If the interval is wide, say so — a wide interval on a 11.8× point estimate is still a strong claim.
+
+**Cost:** analysis on existing data.
+
+### P1-6. Number reconciliation across sections
+**Problem A.** §6 reports 0.02531 at temp=0.7; §8's *worst* of 32 cells is 0.01882. The worst tested configuration is better than the headline cross-engine number. Presumably different scoring paths or corpora; the report never says.
+
+**Problem B.** §9's opening cites 0.0221→0.0270 from "16 bf16-dtype factorial cells (~150K tokens)" — the Phase 1 free-running factorial — then the table gives 0.0164→0.0185 from the Phase 1.5 teacher-forced one. Both labelled "bf16 factorial cells."
+
+**Fix.** Label every number with its experiment ID, scoring method (free-running vs teacher-forced), and corpus. Add an explicit reconciliation note wherever two sections give different values for a nominally similar quantity. A reader who spots an unexplained discrepancy assumes an error and stops reading.
+
+**Cost:** editing plus a provenance audit of the report's tables.
+
+### P1-7. "Exactly 0.0" overstates an n=2 result
+**Problem.** Two independent processes agreeing bitwise bounds the floor below the detection threshold at n=2. It does not establish zero. E0c shows the machinery for nonzero exists at the same config under free-running; teacher-forcing suppresses it.
+
+**Fix.** Global phrasing change: "no detectable self-noise at n=2 process repeats (bitwise identical)" wherever "exactly zero" now appears as a floor claim. State the repeat count. This strengthens rather than weakens §5's point about the temp=0.3 exception being informative.
+
+**Cost:** editing.
+
+### P1-8. Dataset built but not published
+**Problem.** Blueprint Phase 2 item 6. `dataset_release/` is committed with consolidated parquet, schema README, and a GPU-free snippet that reproduces +0.00508 — but no HF push (no `HF_TOKEN`, no namespace specified).
+
+**Fix.** Authenticate and push. Verify the GPU-free snippet runs against the *published* dataset, not the local copy. Link it from the report's §13 and §14.
+
+**Cost:** minutes, once credentials exist.
+
+### P1-9. Blueprint ledger stale in six places
+Superseded by `parallax_blueprint_v3.md`, which already: resolves the 0.0297 anomaly, moves position-accumulation to verified, falsifies the position-absent risk, records SGLang as materialized, records the pre-registration reversal, and adds Phase 1.5 as an amendment.
+
+**Fix.** Commit v3 to the repo, archive v2, and confirm no script or doc still references v2's ledger.
+
+**Cost:** minutes.
+
+---
+
+## P2 — Accuracy and completeness.
+
+### P2-1. §13 breaks its own one-command rule
+The E0a row says "per cell + manual aggregation." §4 and §13's preamble both assert one command, no manual steps. **Write the aggregation script or change the claim.** Same audit for every other row — verify each command actually produces the number as printed.
+
+### P2-2. Batch-invariant latency cost unmeasured
+Blueprint Phase 2 item 3(a) requires the real latency cost against the reported 1.6–2.1×. It's a wall-clock measurement of the same configs already being run, and it's the number a practitioner deciding whether to enable the flag actually needs. Report as wall-clock per generation, matched configs, flag on vs off, with variance across repeats.
+
+### P2-3. Corpus deviation must be stated, not fixed
+Blueprint specified 500–1000 pairs with deliberately-seeded rare tokens; actual is 200 alpaca prompts, deterministic slice, no seeding. **Amend the spec, not the corpus** — re-basing would break comparability across all four phases. State in the report: n=200 bootstrap clusters beside every interval; rare tokens arrived incidentally, so the rarity effect is plausibly *understated* relative to an enriched corpus (the conservative direction).
+
+### P2-4. §1 leads with a claim it retracts
+The report opens with the full v2 claim including dose-response, then withdraws half in the next sentence. Lead with the delivered claim (blueprint v3 §1) and put dose-response in future work. A claim you retract reads as scope you failed rather than scope you declined.
+
+### P2-5. Drop or verify arXiv 2605.14220
+v2 listed it as the framing citation; it appears nowhere in the report and was never verified. Drop it unless a direct read confirms it. Do not conflate it with sail-sg's arXiv:2510.26788 — different artifacts.
+
+### P2-6. Cold-email hook rewrite
+v2's hook promises dose-response, version-regression tracking, and determinism verification. One of three exists. Use blueprint v3 §11's replacement, which is built only from delivered findings.
+
+---
+
+## P3 — Decisions, deferred by rule until P0/P1 close.
+
+- **Phase 2 item 2 (version-regression across vLLM releases).** Cheapest remaining item; gives the harness a CI reason to exist; now a precise instrument because teacher-forced scoring has no self-noise.
+- **Phase 2 item 1 (dose-response curve).** Highest ceiling, ~4 weeks, **not authorized.**
+- **Phase 2 items 4, 5 and LoRA class 5.** Item 4 partially unlocked by P1-3.
+- **The 3-week clock on vllm#50292** (filed 2026-07-29). No response by ~2026-08-19 → the harness has no external verifier; ship the report and stop per the kill conditions.
+
+---
+
+## Execution order
+
+1. **P0-1, P0-2** — same data, same session. They change conclusions and they're free.
+2. **P0-3, P0-4** — editing and one optional correction.
+3. **P1-2, P1-5, P1-3, P1-4** — analysis batch on committed data.
+4. **P1-1** — the one authorized run. Criteria committed to `gates.yaml` first.
+5. **P1-6, P1-7, P2-1** — provenance and phrasing audit across the whole report.
+6. **P1-8, P1-9, P2-2 through P2-6** — release mechanics.
+7. Log each closure in `reports/decisions.md` with the date and the number.
+
+## Definition of done for Phase 1.9
+
+- [ ] All P0 items closed; no stated conclusion contradicts a table
+- [ ] P1-1 run complete with its outcome recorded against pre-registered predicates
+- [ ] Criterion (c) evaluated where evaluable, declared undefined where not
+- [ ] ESS, exceedance fractions, K3 KL, sequence-level sums present
+- [ ] Oracle ratio bootstrapped, cluster count stated
+- [ ] Every number labelled with experiment ID, scoring method, corpus
+- [ ] No "exactly zero" floor claims; repeat counts stated
+- [ ] Every §13 command verified to produce the number as printed
+- [ ] Dataset pushed; GPU-free snippet verified against the published copy
+- [ ] Blueprint v3 committed, v2 archived
+- [ ] Repo committed
