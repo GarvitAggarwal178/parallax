@@ -55,7 +55,14 @@
         0.0009788449548698203,
         0.008049622330987721
       ],
-      "growth_excludes_zero": true
+      "growth_excludes_zero": true,
+      "bucket_coverage_check": {
+        "global_max_pos": 63,
+        "n_prompt_config_pairs": 1824,
+        "n_pairs_at_full_length": 1824,
+        "clean": true,
+        "note": "verifies the >=60 survivorship threshold doesn't leave partial coverage in the last bucket (positions between 60 and global_max_pos)"
+      }
     }
   },
   "meta": {
@@ -91,7 +98,7 @@
       "noise_floor_repeats": 3
     },
     "config_hash": "fda8e004765e",
-    "git_commit": "abf80c12d18b6a696a587dc74cc93456c77674be-dirty",
+    "git_commit": "3707a872431fe3201c7a48deba822d1597b1122d-dirty",
     "python_version": "3.14.4 (main, Jun 18 2026, 14:25:02) [GCC 15.2.0]",
     "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
     "gpu": {

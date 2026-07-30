@@ -221,10 +221,26 @@ def recheck_factorial() -> dict:
     }
 
 
+def bucket_coverage_check(raw: pd.DataFrame, long_prompts, threshold: int = 60) -> dict:
+    """Same check as scripts/phase1_9_p0_6_phase1_position_audit.py: does the
+    >=threshold survivorship filter leave partial coverage in the last
+    bucket (positions between threshold and the global max), rather than
+    every selected prompt reaching the true global max position?"""
+    global_max_pos = int(raw["token_pos"].max())
+    per_prompt_per_config_max = raw.groupby(["prompt_idx", "engine_config"])["token_pos"].max().reset_index()
+    coverage = per_prompt_per_config_max[per_prompt_per_config_max["prompt_idx"].isin(long_prompts)]
+    n_pairs_total = len(coverage)
+    n_pairs_full_length = int((coverage["token_pos"] == global_max_pos).sum())
+    return {"global_max_pos": global_max_pos, "n_prompt_config_pairs": n_pairs_total,
+            "n_pairs_at_full_length": n_pairs_full_length, "clean": bool(n_pairs_full_length == n_pairs_total)}
+
+
 def recheck_position_and_rarity() -> dict:
-    bf16 = survivorship(bucket4(load_pooled("bf16")))
+    bf16_raw = load_pooled("bf16")
+    bf16 = survivorship(bucket4(bf16_raw))
     fp32 = survivorship(bucket4(load_pooled("fp32")))
     common_prompts = np.array(sorted(set(bf16["prompt_idx"].unique()) & set(fp32["prompt_idx"].unique())))
+    coverage = bucket_coverage_check(bf16_raw, common_prompts)
 
     g_bf16 = bf16.groupby(["prompt_idx", "bucket"], observed=True)["abs_log_r"].agg(["sum", "count"])
     g_fp32 = fp32.groupby(["prompt_idx", "bucket"], observed=True)["abs_log_r"].agg(["sum", "count"])
@@ -265,6 +281,7 @@ def recheck_position_and_rarity() -> dict:
                   "fp32_first": fp32_first, "fp32_last": fp32_last, "fp32_growth": fp32_growth,
                   "level_ratio": level_ratio, "growth_ratio": growth_ratio, "ratio_of_ratios": ror},
         "ci": {k: ci_of(v) for k, v in boots.items()},
+        "bucket_coverage_check": coverage,
     }
 
     def rarity_slope_and_level(df, ids):
@@ -353,6 +370,10 @@ def main() -> None:
     p = pr["position"]
     lines.append(f"True n_prompts = {p['n_prompts_true']} (survivorship-controlled), vs. the old analysis's "
                   f"claimed 1936 (= 16 configs x 121 true prompts).")
+    cov = p["bucket_coverage_check"]
+    lines.append(f"Bucket-coverage check: global max position = {cov['global_max_pos']}; of {cov['n_prompt_config_pairs']} "
+                  f"(prompt, engine config) pairs in this cohort, {cov['n_pairs_at_full_length']} reach the full "
+                  f"position {cov['global_max_pos']} -- clean: {cov['clean']}. No partial-bucket composition drift.")
     lines.append("")
     lines.append("| quantity | point | new 95% CI (prompt-level) |")
     lines.append("|---|---|---|")

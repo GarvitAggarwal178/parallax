@@ -107,11 +107,15 @@ Recommended: **(b)**, plus a one-line note that (a) was considered. It is honest
 
 **Fix.** Reconstructed from `reports/phase1/e2/*.parquet` (`scripts/phase1_9_p0_6_phase1_position_audit.py`). Confirmed: same `(engine_config, prompt)`-pooled clustering bug as P0-5. At true prompt-level clustering: unfiltered (n=200) growth CI (−0.0003, 0.0062) includes zero, does not survive; survivorship-controlled to prompts where all 16 configs reach position ≥60 (n=114) growth CI (0.0010, 0.0080) excludes zero, survives narrowly at a much smaller magnitude. **Neither the reversal nor the pre-registered null is established — CONTESTED.**
 
-**CLOSED as an audit; the underlying scientific question is NOT closed.** `architecture.md` §2/§12 and `reports/parallax_report.md` §9/§11 updated to state contested status. Whether the survivorship-controlled subset result is real or a residual survivorship artifact is unresolved and needs its own targeted analysis — not decided here under time pressure.
+**REVISED, second pass (found in review): the unfiltered and survivorship-controlled analyses are not co-equal.** The unfiltered analysis is confounded by cohort composition (later buckets have fewer contributing prompts) — its null is not evidence against growth, not a valid competing test. The survivorship-controlled analysis is the methodologically correct one (fixed cohort, within-sequence by construction), and passes a bucket-coverage check (all 114 prompts × 16 configs = 1824/1824 pairs reach the true global max position 63, not just the ≥60 threshold — no partial-bucket drift; same check on Phase 1.5's n=121 subset, also 100% clean). **Revised verdict: position accumulation at 0.5B is real on the correct analysis — growth CI (0.0010, 0.0080) at n=114 — but narrow and fragile (lower bound close to zero), scoped to the 57% of prompts reaching near-full length, not the corpus-wide effect originally published.** `architecture.md` §2 renamed from "Contested" to "Verified, narrowed and re-scoped"; §12 risk register reverted from Open back to Falsified-at-narrower-scope. Both committed scripts (`phase1_9_p0_6_phase1_position_audit.py`, `phase1_9_p0_5_prompt_level_recheck.py`) now compute and print the bucket-coverage check directly, not as an ad hoc verification.
 
-**Cost:** one committed script, analysis on existing data, no new capture.
+**CLOSED, both passes.** `reports/parallax_report.md` §9/§11 rewritten to state this precisely — which analysis is valid and why, the coverage check, and the resulting narrow-but-real verdict.
+
+**Cost:** one committed script (two, after the coverage-check addition), analysis on existing data, no new capture.
 
 ---
+
+**Standing requirement for everything below (P0-5/P0-6's lesson, made explicit rather than left implicit):** every interval reported states its resampling unit and its **true** n — not a pseudo-cluster count. This is now the report's most likely point of attack from a knowledgeable reader; stating it everywhere converts that vulnerability into a demonstrated strength (an invalid bootstrap found and corrected before publication, not after).
 
 ## P1 — Unmet blueprint requirements and undefensible headline numbers.
 
@@ -223,6 +227,16 @@ Both are additive files, not renames or moves — no refactor risk. Recommend do
 
 ### P2-9. Deferred items register
 Items deferred for authorization reasons (not skipped, not forgotten) are listed in **Deferred items** below, with the reason and the phase each moves to. A deferral that isn't written down reads as an omission later.
+
+### P2-10. The "~49× interval-width reduction" claim compared two different axes, not two designs
+**Problem**, found in review. §8's opening compared Phase 1's free-running bf16-vs-fp16 (whole-model dtype) CI width against Phase 1.5's `lm_head_precision` (bf16-head vs fp32-head, output-projection-only) CI width, attributing the narrowing to switching from free-running to teacher-forced scoring. Verified: Phase 1.5's factorial never tested a whole-model bf16-vs-fp16 axis (no such cells exist in `reports/phase1_5/e2tf/`) — these are different axes, not the same comparison under two designs.
+
+**CLOSED.** Claim dropped from `reports/parallax_report.md` §8, not recomputed — a genuinely matched comparison doesn't exist yet. Will exist once P1-1 (the authorized FP16 instrument-check run, teacher-forced bf16-vs-fp16) lands; report it then.
+
+### P2-11. `max_num_seqs` surviving Holm-Bonferroni, and its connection to E0a, wasn't in the report
+**Problem**, found in review. §8 dismissed `max_num_seqs` by variance share alone (0.29%, grouped with "everything else <0.3%") without noting it's one of only 3 of 31 effects statistically robust at the family-wise level (P0-4). Separately, its existence as a batch-size-cap effect on the vLLM side was never connected to §5's E0a finding that the **HF** side is batch-composition-sensitive (mean 0.02069) — one coherent story split across two sections with no cross-reference.
+
+**CLOSED.** `reports/parallax_report.md` §8 rewritten: three robust effects, not one (`lm_head_precision` dominant in magnitude; `max_num_seqs` and `batch_invariant` small-but-robust), plus the E0a cross-reference paragraph. §10 also rewritten: `batch_invariant`'s effect restated as "small but statistically robust adverse effect" (was "essentially nothing"), flagged as a candidate upstream *question* (not a bug report) for release mechanics — not filed this session, no new scope authorized.
 
 ---
 

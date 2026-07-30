@@ -48,6 +48,7 @@ each resampled prompt, and tabulates old vs. new for auditability.
 ## Position growth (P0-1), old (config,prompt)-pooled vs. new (true prompt) clustering
 
 True n_prompts = 121 (survivorship-controlled), vs. the old analysis's claimed 1936 (= 16 configs x 121 true prompts).
+Bucket-coverage check: global max position = 63; of 1936 (prompt, engine config) pairs in this cohort, 1936 reach the full position 63 -- clean: True. No partial-bucket composition drift.
 
 | quantity | point | new 95% CI (prompt-level) |
 |---|---|---|
