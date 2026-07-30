@@ -199,6 +199,19 @@ def p1_5_oracle_ratio() -> dict:
     result = paired_ratio_bootstrap(numer_by_prompt, denom_by_prompt, prompts)
     result["n_tokens"] = int(len(m))
     result["n_prompts"] = int(len(prompts))
+
+    # P2-1: HF-fp32 vs fp64 oracle -- validates the oracle pipeline itself
+    # (a single fp32 forward pass should track fp64 almost exactly). Was
+    # previously reproducible only by assembling code fragments, not one
+    # documented command; added here so SS7's full 3-row table comes from
+    # one script.
+    fp32 = pd.read_parquet("reports/phase1/e1/e1_fp32_cuda_temp0.7_topp0.9.parquet")
+    fp32_20 = fp32[fp32["prompt_idx"] < 20][["prompt_idx", "token_pos", "token_id", "logprob"]].rename(columns={"logprob": "logprob_fp32"})
+    m_fp32 = fp32_20.merge(fp64, on=["prompt_idx", "token_pos", "token_id"], how="inner")
+    fp32_dist = (m_fp32["logprob_fp32"] - m_fp32["logprob_fp64"]).abs()
+    fp32_stat = prompt_clustered_bootstrap_mean(fp32_dist.values, m_fp32["prompt_idx"].values, n_boot=N_BOOT)
+    fp32_stat["p99"] = float(fp32_dist.quantile(0.99))
+    result["hf_fp32_vs_oracle"] = fp32_stat
     return result
 
 

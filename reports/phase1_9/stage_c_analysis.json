@@ -442,7 +442,16 @@
       ],
       "n_clusters": 20,
       "n_tokens": 1089,
-      "n_prompts": 20
+      "n_prompts": 20,
+      "hf_fp32_vs_oracle": {
+        "mean": 2.744083598266402e-06,
+        "ci_lo": 2.3320898686201244e-06,
+        "ci_hi": 3.1133627674674646e-06,
+        "n_tokens": 1089,
+        "n_prompts": 20,
+        "n_boot": 2000,
+        "p99": 1.6369955123263143e-05
+      }
     },
     "p1_6_metric_reconciliation": {
       "vllm_raw_vs_hf_raw_temp07": {
@@ -489,7 +498,7 @@
       "noise_floor_repeats": 3
     },
     "config_hash": "fda8e004765e",
-    "git_commit": "755d315fe58e3bf47ad2994cb1f0621b83fff3b7-dirty",
+    "git_commit": "061e83e8d24e58cd045e3ace89663a7264f0895f-dirty",
     "python_version": "3.14.4 (main, Jun 18 2026, 14:25:02) [GCC 15.2.0]",
     "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
     "gpu": {

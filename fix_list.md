@@ -223,6 +223,14 @@ Superseded by `parallax_blueprint_v3.md`, which already: resolves the 0.0297 ano
 ### P2-1. §13 breaks its own one-command rule
 The E0a row says "per cell + manual aggregation." §4 and §13's preamble both assert one command, no manual steps. **Write the aggregation script or change the claim.** Same audit for every other row — verify each command actually produces the number as printed.
 
+**CLOSED. Every analysis row in §13 re-run this pass; two gaps found and closed, one number's provenance fixed:**
+- **E0a**: "manual aggregation" was real. Wrote `scripts/phase1_e0a_analyze.py` — reproduces `reports/phase1/e0a_floors.json` exactly (batch-composition effect: mean 0.02069, CI 0.01940–0.02196, matching the report verbatim).
+- **E0b**: same gap, undocumented — the capture script only captures one run; nothing aggregated the floor. Wrote `scripts/phase0_5_e0b_analyze.py` — reproduces `e0b_floors.json` and `e0b_floors_full_configset.json`, byte-identical on the first (after fixing a bug in my own first draft that had nulled out the `cross_engine_p99_temp1_topp1` field instead of computing it — caught before committing).
+- **Oracle (§7)**: HF-fp32-vs-fp64 (the oracle-pipeline validation number, mean 2.7e-6) was previously reproducible only by assembling code fragments. Added to `scripts/phase1_9_stage_c_analysis.py`.
+- Every other analysis row re-run and diffed against committed output: byte-identical, or differing only in a `git_commit` metadata field / bootstrap-draw-count precision.
+- Capture-only rows (E0a/E0b/E0c raw cells, the 2⁵ factorial matrix) explicitly **not** re-executed — stated as such, not silently skipped.
+- §13 preamble now states the shell every command assumes and confirms every row is a single invocation, per the session's own standing requirement.
+
 ### P2-2. Batch-invariant latency cost unmeasured
 Blueprint Phase 2 item 3(a) requires the real latency cost against the reported 1.6–2.1×. It's a wall-clock measurement of the same configs already being run, and it's the number a practitioner deciding whether to enable the flag actually needs. Report as wall-clock per generation, matched configs, flag on vs off, with variance across repeats.
 

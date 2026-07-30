@@ -318,17 +318,25 @@ These three items are recorded here rather than left in commit messages because 
 
 ## 13. Reproduction
 
-Every command below regenerates the corresponding number from committed data with no manual steps, per this project's own reproducibility rule (§4).
+Every command below regenerates the corresponding number from committed data with no manual steps, per this project's own reproducibility rule (§4). **P2-1 audit, this pass: every row below was re-run and its output diffed against the committed file** (byte-identical, or differing only in a `git_commit` metadata field / bootstrap-draw-count precision — noted inline where relevant). Two gaps found and closed: the E0a and E0b floor rows previously ended in a manual aggregation step; both now have committed aggregation scripts (`phase1_e0a_analyze.py`, `phase0_5_e0b_analyze.py`). One number (HF-fp32 vs. the fp64 oracle, §7) was previously reproducible only by assembling code fragments, not one documented command; added to `phase1_9_stage_c_analysis.py`.
+
+**Shell: every command below assumes real WSL2 Ubuntu with the repo's `.venv` activated** — not the Windows-side shell some tooling defaults to, which has no access to the venv or GPU. See `CLAUDE.md` "Shell requirement" for the exact invocation and why an argv-forwarding wrapper doesn't work for this. Every row here is a single script invocation (or two sequential single invocations, explicitly noted "then") — none is a compound shell statement.
+
+**Scope of this pass:** capture rows (E0a/E0b/E0c raw cells, the 2⁵ factorial matrix) were **not** re-executed — that would mean redoing the underlying GPU captures, not verifying them, and this session's downstream analysis scripts have already been run against this exact committed data dozens of times with matching results. Every *analysis* row (everything that turns raw captures into a reported number) was re-run fresh this pass.
 
 | Result | Command |
 |---|---|
-| E0a floors (§5) | `python scripts/phase1_e0a_hf_floor.py` (per cell) + manual aggregation shown in `reports/phase1/e0a_floors.json` |
-| E0b floors (§5) | `python scripts/phase0_5_e0b_vllm_floor.py --sampling-config <cfg> --frozen-source <path>` |
-| E0c sweep + hazard (§5) | `python scripts/phase1_e0c_topp_sweep.py` then `python scripts/phase1_e0c_analyze.py` |
+| E0a floors, capture (§5) | `python scripts/phase1_e0a_hf_floor.py --batch-size <bs> --attn-impl <impl> --run-tag <tag>` (12 cells; already captured) |
+| E0a floors, aggregation (§5) | `python scripts/phase1_e0a_analyze.py` (P2-1: previously a manual step; now a script, reproduces `reports/phase1/e0a_floors.json` exactly) |
+| E0b floors, capture (§5) | `python scripts/phase0_5_e0b_vllm_floor.py --sampling-config <cfg> --frozen-source <path> --run-tag <tag> [--batch-invariant]` (already captured, all configs) |
+| E0b floors, aggregation (§5) | `python scripts/phase0_5_e0b_analyze.py` (P2-1: previously capture-only with no committed aggregation step; now a script) |
+| E0c sweep, capture (§5) | `python scripts/phase1_e0c_topp_sweep.py --top-p <value> --run-tag <tag>` (14 cells; already captured, not re-run this pass) |
+| E0c hazard + aggregate mismatch (§5) | `python scripts/phase1_e0c_analyze.py` (re-run this pass, reproduces 23.5% / 41.5% / 1.17% exactly) |
 | Cross-engine reference, means + exceedance fractions (§6) | `python scripts/phase0_5_importance_ratios.py` |
 | p99 excess ratio at temp=0.3, sequence-level metrics, oracle ratio CI, P1-6 reconciliation (§6, §7, §8) | `python scripts/phase1_9_stage_c_analysis.py` |
 | ESS, headline vs. apples-to-apples confound check (§6) | `python scripts/phase1_9_stage_c1_ess_confound_check.py` (supersedes the ESS numbers in `phase1_9_stage_c_analysis.py`'s output — those used the headline pairing only, see §6) |
-| Oracle blame assignment, point estimates (§7) | `python scripts/phase1_e1_hf_reference.py --dtype fp64 --device cpu --n-prompts 20` |
+| Oracle blame assignment, fp64 capture (§7) | `python scripts/phase1_e1_hf_reference.py --dtype fp64 --device cpu --n-prompts 20 --sampling-config temp0.7_topp0.9` (already captured; deterministic, verified byte-identical on re-run) |
+| Oracle blame assignment, all 3 distances + ratio CI (§7) | `python scripts/phase1_9_stage_c_analysis.py` (P2-1: HF-fp32-vs-oracle added here — previously reproducible only by assembling code fragments, not one documented command) |
 | 2⁵ factorial raw cells (§8) | `bash scripts/phase1_5_e2_run_matrix.sh` (capture only; superseded analysis script `phase1_5_e2_analyze.py` used an invalid per-cell-independent bootstrap — do not use for the reported CIs, P0-5) |
 | 2⁵ factorial corrected CIs (§8) | `python scripts/phase1_9_p0_5_prompt_level_recheck.py` |
 | Holm-Bonferroni family-wise correction (§8, §10) | `python scripts/phase1_9_p0_4_holm_bonferroni.py` |
@@ -336,7 +344,8 @@ Every command below regenerates the corresponding number from committed data wit
 | Position and rarity by head dtype, corrected (§9) | `python scripts/phase1_9_p0_5_prompt_level_recheck.py` (superseded: `phase1_5_position_by_head.py` / `phase1_5_rarity_by_head.py` used an invalid `(cell, prompt)`-pooled bootstrap, P0-5) |
 | Phase 1 free-running position-curve audit (§9) | `python scripts/phase1_9_p0_6_phase1_position_audit.py` |
 | Determinism-not-alignment (§10) | E0c numbers: `reports/phase1/e0c_topp_sweep.json`. `batch_invariant` effect + Holm-Bonferroni survival: `python scripts/phase1_9_p0_4_holm_bonferroni.py` (superseded: `reports/phase1_5/e2_variance_decomposition.json`'s `bi` effect used the same invalid per-cell-independent bootstrap as the factorial central result, P0-5 — do not cite it directly) |
-| FP16 instrument check capture (§8.5) | `python scripts/phase1_9_p1_1_vllm_dtype_capture.py --dtype {bfloat16,float16} --attention-backend {FLASH_ATTN,TRITON_ATTN}` (4 cells) then `python scripts/phase1_e1_hf_reference.py --dtype {fp16,bf16} --device cuda --sampling-config temp0.7_topp0.9` (2 HF references) |
+| FP16 instrument check, vLLM capture (§8.5) | `python scripts/phase1_9_p1_1_vllm_dtype_capture.py --dtype <bfloat16\|float16> --attention-backend <FLASH_ATTN\|TRITON_ATTN>` (4 cells, one invocation per combination) |
+| FP16 instrument check, HF reference capture (§8.5) | `python scripts/phase1_e1_hf_reference.py --dtype <fp16\|bf16> --device cuda --sampling-config temp0.7_topp0.9` (2 references, one invocation per dtype) |
 | FP16 instrument check analysis + predicate evaluation (§8.5) | `python scripts/phase1_9_p1_1_analyze.py` (predicate itself: `configs/gates.yaml`, Phase 1.9 P1-1 section) |
 
 **Dataset:** see §14 / the published HF dataset for the raw per-token logprob dumps underlying every table above — the intent is that a reader can redo every statistic in this report without a GPU.

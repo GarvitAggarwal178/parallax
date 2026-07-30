@@ -174,3 +174,21 @@ Commit: script `phase1_9_p1_1_vllm_dtype_capture.py`, `phase1_9_p1_1_analyze.py`
 - **P2-7:** `requirements.txt` and `configs/corpus.lock` created, both additive, no repo refactor. `scripts/generate_pinned_manifest.py` generates the former programmatically (`importlib.metadata` diffed against each package's runtime `__version__`) — **found one real mismatch this way**: `torch`'s pip-metadata version (`2.11.0`) silently drops the CUDA build tag (`torch.__version__` = `2.11.0+cu130`); pinned using the runtime value. `configs/corpus.lock` copies the existing hash from `dataset_release/manifest.json`.
 
 Commit: scripts `generate_pinned_manifest.py`; new files `requirements.txt`, `configs/corpus.lock`; edits to `reports/parallax_report.md` (§1, §4), `architecture.md` (§11), `fix_list.md`.
+
+---
+
+**2026-07-30 — Stage E: P2-1 reproduction audit. Every analysis row in §13 re-run; two undocumented manual-aggregation gaps closed, one number's provenance fixed.**
+
+Re-ran every analysis-producing row in `reports/parallax_report.md` §13 and diffed the output against the committed file. Two real gaps found, matching the fix list's own suspicion about E0a and extending it to E0b (not previously named):
+
+- **E0a**: "capture per cell + manual aggregation" was accurate — no committed script computed the floor from the 12 raw cells. Wrote `scripts/phase1_e0a_analyze.py`; reproduces `reports/phase1/e0a_floors.json`'s batch-composition effect exactly (mean 0.02069, CI 0.01940–0.02196).
+- **E0b**: same gap, previously undocumented as a gap at all — the capture script (`phase0_5_e0b_vllm_floor.py`) only captures one run; nothing in the repo computed the floor comparison between two runs. Wrote `scripts/phase0_5_e0b_analyze.py`. **Caught a bug in my own first draft before committing**: it nulled out the `cross_engine_p99_temp1_topp1` field (0.14695...) instead of computing it, which would have silently deleted a committed number. Fixed to compute it from Phase 0's own headline data; final output is byte-identical to the original `e0b_floors.json`.
+- **Oracle (§7)**: the HF-fp32-vs-fp64 oracle-validation number (mean 2.7×10⁻⁶) was reproducible only by assembling code fragments across two files, not one documented command. Added to `scripts/phase1_9_stage_c_analysis.py`.
+
+Every other analysis row (Stage C/C.1/D scripts, P0-5/P0-6 rechecks, Holm-Bonferroni, residual, importance ratios) re-run fresh this pass: byte-identical output, or differing only in a `git_commit` metadata field or bootstrap-draw-count precision (e.g. `n_boot` 1000→2000 in the E0b full-configset file, a benign improvement, not a data change).
+
+Capture-only rows (E0a/E0b/E0c raw cells, the 2⁵ factorial matrix) explicitly **not** re-executed this pass — re-running them means redoing GPU captures, not verifying reproducibility, and would risk non-determinism for no informational gain given how extensively the committed captures have already been cross-validated this session. Stated as a scope boundary in §13, not silently skipped.
+
+§13 preamble now states the shell every command assumes (real WSL2, venv activated — not the Windows-side default) and confirms every row is a single script invocation, per the session's own standing requirement (P2-8).
+
+Commit: scripts `phase1_e0a_analyze.py`, `phase0_5_e0b_analyze.py`; edits to `scripts/phase1_9_stage_c_analysis.py` (HF-fp32 addition), `reports/phase1/e0a_floors.json`, `reports/phase0_5/e0b_floors_full_configset.json` (benign `n_boot` precision change only), `reports/parallax_report.md` §13, `fix_list.md`.
