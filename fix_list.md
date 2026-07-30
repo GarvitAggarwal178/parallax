@@ -138,12 +138,16 @@ Cap: one session. No additional axes. Note the tension to resolve in the writeup
 
 **Cost:** one line of analysis.
 
+**CLOSED.** Cross-engine p99 (apples-to-apples) = 0.4288, floor p99 = 0.0534, ratio **8.03×, 95% CI (6.45, 10.12)**, paired prompt-clustered bootstrap, n=200 true clusters (`scripts/phase1_9_stage_c_analysis.py`). Entire CI clears the 5× bound. Added to `reports/parallax_report.md` §6, with the "(c) evaluable at exactly one config" statement made explicit.
+
 ### P1-3. ESS is missing — the blueprint's stated translation layer
 **Problem.** Blueprint §6 metric 6 and §7 Phase 2 item 4 both make ESS load-bearing: it converts "mean |log r| = 0.023" into "your 256-sample batch is effectively N samples," which is the number a practitioner acts on. Absent from the report entirely.
 
 **Fix.** Compute ESS from the per-token importance weights on logged data, per config and per factorial cell, with prompt-clustered CIs. Report as its own short section with the practitioner sentence filled in. Also unlocks part of Phase 2 item 4.
 
 **Cost:** analysis on existing data.
+
+**CLOSED.** ESS computed per config (sequence-level importance weight w=exp(Σ per-token log r), Kish's ESS=(Σw)²/Σw²) and for the min/max factorial cells. Headline finding: ESS/N collapses sharply with lower temperature — 94.1% at temp=1.0, 22.1% at temp=0.7, **12.9% at temp=0.3** (a 200-sequence batch behaves like ~26 effective samples). Practitioner sentence filled in, `reports/parallax_report.md` §6.
 
 ### P1-4. Exceedance fractions absent — metric #1 in the hierarchy
 **Problem.** Blueprint §6 mandates the importance-ratio distribution **plus** the fraction of tokens with |log r| exceeding 1e-3 / 1e-2 / 1e-1, and §9.15 forbids mean-only reporting ("the tail is the phenomenon"). The report gives means and p99s. These were computed in Phase 0.5 and never carried into the writeup. Also missing: **K3 KL** and **sequence-level log-ratio sums** (metric #5).
@@ -152,12 +156,16 @@ Cap: one session. No additional axes. Note the tension to resolve in the writeup
 
 **Cost:** analysis on existing data.
 
+**CLOSED.** Exceedance fractions per config pulled from the existing (Phase 0.5) computation into §6. K3 KL and sequence-level sums (Σ log r, max |log r| per sequence, mean K3 KL per sequence) computed per config and for the min/max factorial cells, all prompt-clustered with the true n stated. `reports/parallax_report.md` §6, §8.
+
 ### P1-5. The 11.8× oracle ratio has no CI, on 20 clusters
 **Problem.** Each side has a CI; the ratio doesn't. And 20 prompts = 20 bootstrap clusters, which is thin. This is the project's most quotable number and currently the least defensible.
 
 **Fix.** Bootstrap the ratio directly (paired, prompt-clustered), report the interval, and state the cluster count beside it. If the interval is wide, say so — a wide interval on a 11.8× point estimate is still a strong claim.
 
 **Cost:** analysis on existing data.
+
+**CLOSED.** Paired bootstrap on the ratio directly: **11.80×, 95% CI (10.62, 13.16), n=20 true clusters** (`scripts/phase1_9_stage_c_analysis.py`, reconstructed from Phase 0's temp=0.7 capture matched against the fp64 oracle's 1089 tokens — reproduces the point estimate exactly as a sanity check before trusting the CI). Interval is not wide relative to the point estimate; even its lower bound is a substantial multiplier. Added to `reports/parallax_report.md` §7.
 
 ### P1-6. Number reconciliation across sections
 **Problem A.** §6 reports 0.02531 at temp=0.7; §8's *worst* of 32 cells is 0.01882. The worst tested configuration is better than the headline cross-engine number. Presumably different scoring paths or corpora; the report never says.
@@ -168,12 +176,19 @@ Cap: one session. No additional axes. Note the tension to resolve in the writeup
 
 **Cost:** editing plus a provenance audit of the report's tables.
 
+**CLOSED, both problems, plus one found during the audit that wasn't anticipated.**
+- **Problem A resolved, not just labeled:** these are genuinely different metrics, not the same metric measured twice. §8's teacher-forced factorial scores with `SamplingParams(temperature=1.0, top_p=1.0)` (identity transform) regardless of which frozen corpus is replayed — so it's a **raw-vs-raw** comparison, not apples-to-apples (which reapplies the *real* sampling temperature/top_p to HF's logits). Direct test: vLLM-raw vs. HF-raw at temp=0.7 (both sides untransformed) = **mean 0.01868, CI (0.01757, 0.01987), n=200** — this interval *contains* the factorial's worst-cell value (0.01882) and sits far from the apples-to-apples number (0.02531). Not an error; a different, valid, even more isolated numerical-only comparison. Written up in `reports/parallax_report.md` §8, cross-referenced from §6.
+- **Problem B resolved** as part of P0-6: §9 now labels both numbers with experiment ID, scoring method, and true n at every mention.
+- **Found during the audit, not anticipated by this item: §4's method section itself described the invalid `(cell, prompt)` pooling as the project's standing bootstrap convention** ("resamples whole prompts (or whole prompt×cell units where multiple factorial cells are pooled)") — actively documenting the P0-5 bug as correct methodology. Fixed to state the corrected rule (resample true prompts, carry all configs per resampled prompt) as the standing convention.
+
 ### P1-7. "Exactly 0.0" overstates an n=2 result
 **Problem.** Two independent processes agreeing bitwise bounds the floor below the detection threshold at n=2. It does not establish zero. E0c shows the machinery for nonzero exists at the same config under free-running; teacher-forcing suppresses it.
 
 **Fix.** Global phrasing change: "no detectable self-noise at n=2 process repeats (bitwise identical)" wherever "exactly zero" now appears as a floor claim. State the repeat count. This strengthens rather than weakens §5's point about the temp=0.3 exception being informative.
 
 **Cost:** editing.
+
+**CLOSED.** Swept §4 (enabling finding) and §5 (E0a, E0b, E0c ×2) and §10 (batch-invariant self-consistency claim) — all floor/self-consistency claims now phrased as "no detected mismatches/no detectable self-noise at n=2 process repeats," not "exactly 0.0"/"exactly zero." One instance in §6 (explaining why "unbounded" is reported rather than a fabricated ratio) left as-is — it's describing the concept, not asserting the floor as an established fact.
 
 ### P1-8. Dataset built but not published
 **Problem.** Blueprint Phase 2 item 6. `dataset_release/` is committed with consolidated parquet, schema README, and a GPU-free snippet that reproduces +0.00508 — but no HF push (no `HF_TOKEN`, no namespace specified).

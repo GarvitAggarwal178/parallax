@@ -1,0 +1,508 @@
+{
+  "result": {
+    "p1_2_p99_ratio_temp03": {
+      "numer_p99": 0.4287535190582275,
+      "denom_p99": 0.053370633125304885,
+      "ratio_point": 8.033510077566243,
+      "ratio_ci": [
+        6.454179394431157,
+        10.12237956955893
+      ],
+      "n_clusters": 200,
+      "n_tokens_cross": 9371,
+      "n_tokens_floor": 9379,
+      "cross_engine_source": "reports/phase0/temp0.3_topp0.95/merged.parquet (delta_apples_to_apples, finite subset, Phase 0, temp0.3_topp0.95 config)",
+      "floor_source": "reports/phase0_5/e0b/e0b_off{1,2}_0.3_0.95.parquet (E0b, batch_invariant off, two independent process repeats)"
+    },
+    "p1_3_per_config_sequence_metrics": {
+      "temp1.0_topp1.0": {
+        "config": "temp1.0_topp1.0",
+        "n_sequences": 199,
+        "n_tokens": 7249,
+        "ess": {
+          "point": 187.31497143396717,
+          "ci": [
+            183.68940560297088,
+            190.61390288528662
+          ],
+          "ess_over_n": 0.9412812634872723
+        },
+        "seq_logr_sum": {
+          "mean": -0.01179706252524453,
+          "ci": [
+            -0.04521058484927519,
+            0.022229660033521594
+          ]
+        },
+        "seq_max_abs_delta": {
+          "mean": 0.12640101676011206,
+          "ci": [
+            0.1184617964953334,
+            0.13533598649123654
+          ]
+        },
+        "seq_mean_kl_k3": {
+          "mean": 0.0009587001507596524,
+          "ci": [
+            0.000854660612617119,
+            0.0010757967367460229
+          ]
+        }
+      },
+      "temp0.7_topp0.9": {
+        "config": "temp0.7_topp0.9",
+        "n_sequences": 200,
+        "n_tokens": 9394,
+        "ess": {
+          "point": 44.14788830233881,
+          "ci": [
+            35.08401503146653,
+            54.400610461687556
+          ],
+          "ess_over_n": 0.22073944151169403
+        },
+        "seq_logr_sum": {
+          "mean": -6.692146581508907,
+          "ci": [
+            -7.40719378990225,
+            -6.03957189680682
+          ]
+        },
+        "seq_max_abs_delta": {
+          "mean": 0.5719756806828081,
+          "ci": [
+            0.5389415227710269,
+            0.6056730919205583
+          ]
+        },
+        "seq_mean_kl_k3": {
+          "mean": 0.02569433684180077,
+          "ci": [
+            0.023231860920303327,
+            0.028272380505682763
+          ]
+        }
+      },
+      "temp0.3_topp0.95": {
+        "config": "temp0.3_topp0.95",
+        "n_sequences": 200,
+        "n_tokens": 9379,
+        "ess": {
+          "point": 25.835495962109864,
+          "ci": [
+            17.975832402947734,
+            37.253251299552815
+          ],
+          "ess_over_n": 0.1291774798105493
+        },
+        "seq_logr_sum": {
+          "mean": -12.861377745878121,
+          "ci": [
+            -14.325036278495409,
+            -11.498682584185975
+          ]
+        },
+        "seq_max_abs_delta": {
+          "mean": 1.1645277334563433,
+          "ci": [
+            1.0912970688124186,
+            1.2380461183399893
+          ]
+        },
+        "seq_mean_kl_k3": {
+          "mean": 0.08254731534117803,
+          "ci": [
+            0.07466355114468218,
+            0.09098631093785232
+          ]
+        }
+      }
+    },
+    "p1_4_existing_exceedance_by_config": {
+      "temp1.0_topp1.0": {
+        "primary_trainer_vs_rollout": {
+          "n_tokens": 7249,
+          "n_prompts": 199,
+          "distribution": {
+            "mean": 0.023085088411956174,
+            "p50": 0.00549006462097168,
+            "p90": 0.0749037146568298,
+            "p99": 0.14695266723632766,
+            "max": 0.40157651901245117
+          },
+          "exceedance_fractions": {
+            "gt_0.001": {
+              "mean": 0.6675403503931576,
+              "ci_lo": 0.6367548934260924,
+              "ci_hi": 0.6960264524963362,
+              "n_tokens": 7249,
+              "n_prompts": 199,
+              "n_boot": 2000
+            },
+            "gt_0.01": {
+              "mean": 0.4265415919437164,
+              "ci_lo": 0.40074271736746775,
+              "ci_hi": 0.45164282392990385,
+              "n_tokens": 7249,
+              "n_prompts": 199,
+              "n_boot": 2000
+            },
+            "gt_0.1": {
+              "mean": 0.0518692233411505,
+              "ci_lo": 0.046750881103666084,
+              "ci_hi": 0.05729215275768131,
+              "n_tokens": 7249,
+              "n_prompts": 199,
+              "n_boot": 2000
+            }
+          }
+        },
+        "secondary_apples_to_apples": {
+          "n_tokens": 7249,
+          "n_prompts": 199,
+          "distribution": {
+            "mean": 0.023085088411956174,
+            "p50": 0.00549006462097168,
+            "p90": 0.0749037146568298,
+            "p99": 0.14695266723632766,
+            "max": 0.40157651901245117
+          },
+          "exceedance_fractions": {
+            "gt_0.001": {
+              "mean": 0.6675403503931576,
+              "ci_lo": 0.6367548934260924,
+              "ci_hi": 0.6960264524963362,
+              "n_tokens": 7249,
+              "n_prompts": 199,
+              "n_boot": 2000
+            },
+            "gt_0.01": {
+              "mean": 0.4265415919437164,
+              "ci_lo": 0.40074271736746775,
+              "ci_hi": 0.45164282392990385,
+              "n_tokens": 7249,
+              "n_prompts": 199,
+              "n_boot": 2000
+            },
+            "gt_0.1": {
+              "mean": 0.0518692233411505,
+              "ci_lo": 0.046750881103666084,
+              "ci_hi": 0.05729215275768131,
+              "n_tokens": 7249,
+              "n_prompts": 199,
+              "n_boot": 2000
+            }
+          }
+        }
+      },
+      "temp0.7_topp0.9": {
+        "primary_trainer_vs_rollout": {
+          "n_tokens": 9394,
+          "n_prompts": 200,
+          "distribution": {
+            "mean": 0.170243009904758,
+            "p50": 0.11619884520769119,
+            "p90": 0.4285490214824679,
+            "p99": 0.7350082433223721,
+            "max": 1.1546785831451416
+          },
+          "exceedance_fractions": {
+            "gt_0.001": {
+              "mean": 0.8434106876729828,
+              "ci_lo": 0.8199982226171961,
+              "ci_hi": 0.8671012195337165,
+              "n_tokens": 9394,
+              "n_prompts": 200,
+              "n_boot": 2000
+            },
+            "gt_0.01": {
+              "mean": 0.7447306791569087,
+              "ci_lo": 0.7168651893121858,
+              "ci_hi": 0.7725295564784455,
+              "n_tokens": 9394,
+              "n_prompts": 200,
+              "n_boot": 2000
+            },
+            "gt_0.1": {
+              "mean": 0.5300191611667021,
+              "ci_lo": 0.501672334504334,
+              "ci_hi": 0.5578314068990428,
+              "n_tokens": 9394,
+              "n_prompts": 200,
+              "n_boot": 2000
+            }
+          }
+        },
+        "secondary_apples_to_apples": {
+          "n_tokens": 9379,
+          "n_prompts": 200,
+          "distribution": {
+            "mean": 0.02531235185986529,
+            "p50": 0.0,
+            "p90": 0.08649859428405762,
+            "p99": 0.20424895286559996,
+            "max": 0.3642153739929199
+          },
+          "exceedance_fractions": {
+            "gt_0.001": {
+              "mean": 0.45004797952873443,
+              "ci_lo": 0.4250359001183339,
+              "ci_hi": 0.4757765357965798,
+              "n_tokens": 9379,
+              "n_prompts": 200,
+              "n_boot": 2000
+            },
+            "gt_0.01": {
+              "mean": 0.384689199274976,
+              "ci_lo": 0.3636411634402489,
+              "ci_hi": 0.4069167764630233,
+              "n_tokens": 9379,
+              "n_prompts": 200,
+              "n_boot": 2000
+            },
+            "gt_0.1": {
+              "mean": 0.07740697302484273,
+              "ci_lo": 0.07031743059647655,
+              "ci_hi": 0.08457294014786136,
+              "n_tokens": 9379,
+              "n_prompts": 200,
+              "n_boot": 2000
+            }
+          }
+        }
+      },
+      "temp0.3_topp0.95": {
+        "primary_trainer_vs_rollout": {
+          "n_tokens": 9379,
+          "n_prompts": 200,
+          "distribution": {
+            "mean": 0.3068340257589521,
+            "p50": 0.16656722128391266,
+            "p90": 0.8279476046562199,
+            "p99": 1.5114006510376896,
+            "max": 3.547050103545189
+          },
+          "exceedance_fractions": {
+            "gt_0.001": {
+              "mean": 0.8340974517539184,
+              "ci_lo": 0.8095018747773287,
+              "ci_hi": 0.8579217090313521,
+              "n_tokens": 9379,
+              "n_prompts": 200,
+              "n_boot": 2000
+            },
+            "gt_0.01": {
+              "mean": 0.7404840601343426,
+              "ci_lo": 0.7122002268322358,
+              "ci_hi": 0.7683732831277118,
+              "n_tokens": 9379,
+              "n_prompts": 200,
+              "n_boot": 2000
+            },
+            "gt_0.1": {
+              "mean": 0.5710630131144045,
+              "ci_lo": 0.5408540010889369,
+              "ci_hi": 0.6003458742696803,
+              "n_tokens": 9379,
+              "n_prompts": 200,
+              "n_boot": 2000
+            }
+          }
+        },
+        "secondary_apples_to_apples": {
+          "n_tokens": 9371,
+          "n_prompts": 200,
+          "distribution": {
+            "mean": 0.02898632121440244,
+            "p50": 0.0,
+            "p90": 0.08263325691223145,
+            "p99": 0.4287535190582275,
+            "max": 0.9254817962646484
+          },
+          "exceedance_fractions": {
+            "gt_0.001": {
+              "mean": 0.2689147369544339,
+              "ci_lo": 0.25170646666136676,
+              "ci_hi": 0.2862719667291283,
+              "n_tokens": 9371,
+              "n_prompts": 200,
+              "n_boot": 2000
+            },
+            "gt_0.01": {
+              "mean": 0.24277024863941948,
+              "ci_lo": 0.22712700723948342,
+              "ci_hi": 0.2583299251305253,
+              "n_tokens": 9371,
+              "n_prompts": 200,
+              "n_boot": 2000
+            },
+            "gt_0.1": {
+              "mean": 0.08899797246825313,
+              "ci_lo": 0.0813805996032151,
+              "ci_hi": 0.09666211828982535,
+              "n_tokens": 9371,
+              "n_prompts": 200,
+              "n_boot": 2000
+            }
+          }
+        }
+      }
+    },
+    "p1_4_factorial_min_cell": {
+      "cell": "attnTRITON_mns1_eagerF_bioff_headfp32",
+      "n_tokens": 9394,
+      "n_prompts": 200,
+      "exceedance_fractions": {
+        "gt_0.001": {
+          "mean": 0.6668086012348308,
+          "ci_lo": 0.6396881036710153,
+          "ci_hi": 0.6941512197131806,
+          "n_tokens": 9394,
+          "n_prompts": 200,
+          "n_boot": 2000
+        },
+        "gt_0.01": {
+          "mean": 0.3588460719608261,
+          "ci_lo": 0.3403560977877469,
+          "ci_hi": 0.37718387459550007,
+          "n_tokens": 9394,
+          "n_prompts": 200,
+          "n_boot": 2000
+        },
+        "gt_0.1": {
+          "mean": 0.0053225463061528635,
+          "ci_lo": 0.003695277880908347,
+          "ci_hi": 0.007097182742678216,
+          "n_tokens": 9394,
+          "n_prompts": 200,
+          "n_boot": 2000
+        }
+      },
+      "kl_k3_mean": {
+        "mean": 0.0002545764164843814,
+        "ci_lo": 0.0002326240127578247,
+        "ci_hi": 0.0002776946237280133,
+        "n_tokens": 9394,
+        "n_prompts": 200,
+        "n_boot": 2000
+      },
+      "ess_point": 194.61520472884726,
+      "ess_over_n": 0.9730760236442363,
+      "seq_max_abs_mean": 0.07468067541718483
+    },
+    "p1_4_factorial_max_cell": {
+      "cell": "attnFLASH_mns16_eagerT_bion_headbf16",
+      "n_tokens": 9394,
+      "n_prompts": 200,
+      "exceedance_fractions": {
+        "gt_0.001": {
+          "mean": 0.6428571428571429,
+          "ci_lo": 0.6151728711804803,
+          "ci_hi": 0.6715324199468478,
+          "n_tokens": 9394,
+          "n_prompts": 200,
+          "n_boot": 2000
+        },
+        "gt_0.01": {
+          "mean": 0.4018522461145412,
+          "ci_lo": 0.37816141946656023,
+          "ci_hi": 0.4242488671185398,
+          "n_tokens": 9394,
+          "n_prompts": 200,
+          "n_boot": 2000
+        },
+        "gt_0.1": {
+          "mean": 0.02650628060464126,
+          "ci_lo": 0.022669667299442753,
+          "ci_hi": 0.03037719129974829,
+          "n_tokens": 9394,
+          "n_prompts": 200,
+          "n_boot": 2000
+        }
+      },
+      "kl_k3_mean": {
+        "mean": 0.0006193026186136311,
+        "ci_lo": 0.0005702769411399054,
+        "ci_hi": 0.0006711525952782989,
+        "n_tokens": 9394,
+        "n_prompts": 200,
+        "n_boot": 2000
+      },
+      "ess_point": 187.62686309586934,
+      "ess_over_n": 0.9381343154793467,
+      "seq_max_abs_mean": 0.11216163841076195
+    },
+    "p1_5_oracle_ratio": {
+      "point_numer": 0.17712027538226885,
+      "point_denom": 0.015007112683126352,
+      "ratio_point": 11.802421899678194,
+      "ratio_ci": [
+        10.62119419306106,
+        13.163208802323695
+      ],
+      "n_clusters": 20,
+      "n_tokens": 1089,
+      "n_prompts": 20
+    },
+    "p1_6_metric_reconciliation": {
+      "vllm_raw_vs_hf_raw_temp07": {
+        "mean": 0.018678962114806286,
+        "ci_lo": 0.017566126711962695,
+        "ci_hi": 0.019873394544954192,
+        "n_tokens": 9394,
+        "n_prompts": 200,
+        "n_boot": 2000
+      },
+      "note": "Both sides untransformed (no temperature/top_p applied), same realized tokens as SS6's temp=0.7 config. Compare to SS8's factorial range (0.01245-0.01882, teacher-forced, also untransformed on both sides) vs SS6's apples-to-apples number at the same config (0.02531, temperature/top_p REAPPLIED to HF's logits before comparing). The raw-vs-raw number is expected to be close to SS8's range if the hypothesis holds, and far from 0.02531 if it doesn't."
+    }
+  },
+  "meta": {
+    "stage": "phase1_9_stage_c_analysis",
+    "config": {
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "seed": 12345,
+      "prompt_dataset": "tatsu-lab/alpaca",
+      "prompt_dataset_split": "train",
+      "num_prompts": 200,
+      "max_new_tokens": 64,
+      "max_model_len": 512,
+      "gpu_memory_utilization": 0.7,
+      "dtype": "bfloat16",
+      "sampling_configs": [
+        {
+          "name": "temp1.0_topp1.0",
+          "temperature": 1.0,
+          "top_p": 1.0
+        },
+        {
+          "name": "temp0.7_topp0.9",
+          "temperature": 0.7,
+          "top_p": 0.9
+        },
+        {
+          "name": "temp0.3_topp0.95",
+          "temperature": 0.3,
+          "top_p": 0.95
+        }
+      ],
+      "noise_floor_config": "temp0.7_topp0.9",
+      "noise_floor_repeats": 3
+    },
+    "config_hash": "fda8e004765e",
+    "git_commit": "755d315fe58e3bf47ad2994cb1f0621b83fff3b7-dirty",
+    "python_version": "3.14.4 (main, Jun 18 2026, 14:25:02) [GCC 15.2.0]",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "gpu": {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "capability": "8.6",
+      "total_memory_mb": 6143.5
+    },
+    "package_versions": {
+      "torch": "2.11.0+cu130",
+      "vllm": "0.26.0",
+      "transformers": "5.14.1",
+      "numpy": "2.4.6"
+    }
+  }
+}

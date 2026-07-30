@@ -118,3 +118,18 @@ Review of the first-pass P0-6 report correctly identified that treating the unfi
 `reports/parallax_report.md` §10 also rewritten: `batch_invariant`'s effect restated as "small but statistically robust adverse effect on trainer alignment" (not "essentially nothing"), and flagged as a candidate upstream question (not a bug report) for release mechanics, not filed this session.
 
 Commit: edits to `architecture.md`, `reports/parallax_report.md`, `fix_list.md`. No new scripts this pass (bucket-coverage check and the two corrections were verified inline, not committed as separate analysis scripts — see fix_list.md note on reproducibility of the coverage check).
+
+---
+
+**2026-07-30 — Stage C: P1-2 through P1-7 closed. Committed data only, no new capture.**
+
+All computed by the new `scripts/phase1_9_stage_c_analysis.py`, every interval stating its clustering unit and true n:
+
+- **P1-2:** gate criterion (c) evaluated on p99, not just the mean, at the one config where it's defined (temp=0.3, floor nonzero). Ratio **8.03×, 95% CI (6.45, 10.12)**, n=200 true prompts, paired bootstrap. Clears the 5× bound entirely.
+- **P1-3:** ESS computed per config and for the min/max factorial cells. Headline: ESS/N is 94.1% at temp=1.0, 22.1% at temp=0.7, **12.9% at temp=0.3** — a 200-sequence batch behaves like ~26 effective samples at temp=0.3 under naive importance-weighted correction. The practitioner-facing sentence the blueprint's ESS metric was meant to fill in.
+- **P1-4:** exceedance fractions (existing Phase 0.5 computation, never previously surfaced), K3 KL, and sequence-level metrics (Σ log r, max |log r| per sequence, mean K3 KL per sequence) added per config and for the min/max factorial cells.
+- **P1-5:** oracle ratio bootstrapped directly: **11.80×, 95% CI (10.62, 13.16), n=20 true clusters** — reproduces the exact point estimate as a sanity check before trusting the interval.
+- **P1-6:** both fix-list problems resolved (not just labeled) — Problem A traced to a genuine metric difference (§8's factorial is raw-vs-raw, not apples-to-apples; direct test confirms vLLM-raw-vs-HF-raw at temp=0.7 falls inside §8's factorial range and far from the apples-to-apples number). Problem B already resolved in P0-6. **Found during the audit, not anticipated:** §4's method section was itself describing the invalid `(cell, prompt)` pooling as the project's standing bootstrap convention — fixed to state the corrected rule.
+- **P1-7:** global phrasing sweep, §4/§5/§10 — "no detected mismatches/no detectable self-noise at n=2 process repeats" everywhere a floor claim previously said "exactly 0.0"/"exactly zero."
+
+Commit: script `phase1_9_stage_c_analysis.py`, report `phase1_9/stage_c_analysis.json`; edits to `reports/parallax_report.md` (§4, §6, §7, §8, §13), `fix_list.md`.
