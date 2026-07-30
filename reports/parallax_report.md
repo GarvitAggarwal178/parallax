@@ -108,7 +108,17 @@ This is the difference between "uniformly tiny" and "mostly zero, occasionally l
 | temp=0.7, top_p=0.9 | 44.1, CI (35.1, 54.4) | **22.1%** | −6.692, CI (−7.407, −6.040) | 0.572, CI (0.539, 0.606) | 0.0257, CI (0.0232, 0.0283) |
 | temp=0.3, top_p=0.95 | 25.8, CI (18.0, 37.3) | **12.9%** | −12.861, CI (−14.325, −11.499) | 1.165, CI (1.091, 1.238) | 0.0825, CI (0.0747, 0.0910) |
 
-ESS = (Σw)²/Σw² (Kish), sequence-level importance weight w = exp(Σ per-token log r), reference = HF raw, sample = vLLM processed — the same pairing as this report's headline metric, aggregated to the sequence instead of the token. **The practitioner sentence the blueprint's ESS metric exists to fill in: at temp=0.3/top_p=0.95, a 200-sequence rollout batch is, under naive importance-weighted correction, effectively a ~26-sample batch (ESS/N = 12.9%, CI 18.0–37.3 sequences).** At temp=0.7/top_p=0.9 — a common RL default — it's ~44 of 200 (22.1%). Only at temp=1.0/top_p=1.0 does the batch retain most of its nominal size (94.1%). This is a substantially more actionable number than "mean |log r| = 0.025": it converts directly into "your effective batch size is smaller than you think, and by how much depends heavily on sampling temperature." (New computation, `scripts/phase1_9_stage_c_analysis.py`, existing per-token data, no new capture. Note the mean per-sequence K3 KL values here are close to but not identical to the token-level K3 KL means reported above/in `gate_decision.json` — a sequence-of-per-sequence-means vs. a flat token-level mean are different aggregations when sequence lengths vary slightly; both are reported, not conflated.)
+ESS = (Σw)²/Σw² (Kish), sequence-level importance weight w = exp(Σ per-token log r), reference = HF raw, sample = vLLM processed — **this is the headline pairing (Phase 0's raw-trainer-vs-rollout comparison), the same one whose ~13× growth across these three configs (0.023→0.307) is documented elsewhere in this report as predominantly the sampling-transform gap (TRL #4159), not novel cross-engine divergence.**
+
+**Confound check, run before trusting the table above as a finding (Stage C.1).** Recomputed ESS with the apples-to-apples pairing (same temperature/top_p transform reapplied to HF's logits before comparing, isolating class-2/numerical divergence from class-3/sampling-transform, finite subset only):
+
+| Config | ESS/N, headline (as above) | ESS/N, apples-to-apples | Apples-to-apples ESS CI |
+|---|---|---|---|
+| temp=1.0, top_p=1.0 | 94.1% | 94.1% (identical — identity transform at this config) | (183.7, 190.6) |
+| temp=0.7, top_p=0.9 | 22.1% | **88.1%** | (171.1, 181.4) |
+| temp=0.3, top_p=0.95 | 12.9% | **64.6%** | (110.5, 155.2) |
+
+**Classification: the headline collapse is predominantly calibration, not a novel finding — claimed with zero novelty, per guardrails Part 2 (the TRL #4159 raw-vs-processed trap is documented, not new).** Most of the apparent ESS crisis at temp=0.7/0.9 (94%→22%) evaporates once the sampling-transform gap is removed from the comparison (94%→88%). **A smaller, real decline survives on apples-to-apples and is the defensible finding:** temp=1.0's ESS CI (183.7, 190.6) and temp=0.3's (110.5, 155.2) do not overlap — the decline from 94.1% to 64.6% is real, not noise, even with the confound removed. **The practitioner sentence, corrected: at temp=0.3/top_p=0.95, isolating pure numerical/kernel divergence from the sampling-transform gap, a 200-sequence rollout batch is effectively a ~129-sample batch (ESS/N = 64.6%, CI 110.5–155.2 sequences) — a real but far more modest effect than the uncorrected headline number implies.** The originally-reported "~26 effective samples" figure used the headline pairing and should not be cited as this report's ESS finding; `reports/phase1_9/stage_c1_ess_confound_check.json` carries both computations for the record. (`scripts/phase1_9_stage_c1_ess_confound_check.py`, existing per-token data, no new capture. Note the mean per-sequence K3 KL values in the table above are close to but not identical to the token-level K3 KL means reported elsewhere in this report/`gate_decision.json` — a sequence-of-per-sequence-means vs. a flat token-level mean are different aggregations when sequence lengths vary slightly; both are reported, not conflated.)
 
 ---
 
@@ -274,7 +284,8 @@ Every command below regenerates the corresponding number from committed data wit
 | E0b floors (§5) | `python scripts/phase0_5_e0b_vllm_floor.py --sampling-config <cfg> --frozen-source <path>` |
 | E0c sweep + hazard (§5) | `python scripts/phase1_e0c_topp_sweep.py` then `python scripts/phase1_e0c_analyze.py` |
 | Cross-engine reference, means + exceedance fractions (§6) | `python scripts/phase0_5_importance_ratios.py` |
-| p99 excess ratio at temp=0.3, ESS, sequence-level metrics, oracle ratio CI, P1-6 reconciliation (§6, §7, §8) | `python scripts/phase1_9_stage_c_analysis.py` |
+| p99 excess ratio at temp=0.3, sequence-level metrics, oracle ratio CI, P1-6 reconciliation (§6, §7, §8) | `python scripts/phase1_9_stage_c_analysis.py` |
+| ESS, headline vs. apples-to-apples confound check (§6) | `python scripts/phase1_9_stage_c1_ess_confound_check.py` (supersedes the ESS numbers in `phase1_9_stage_c_analysis.py`'s output — those used the headline pairing only, see §6) |
 | Oracle blame assignment, point estimates (§7) | `python scripts/phase1_e1_hf_reference.py --dtype fp64 --device cpu --n-prompts 20` |
 | 2⁵ factorial raw cells (§8) | `bash scripts/phase1_5_e2_run_matrix.sh` (capture only; superseded analysis script `phase1_5_e2_analyze.py` used an invalid per-cell-independent bootstrap — do not use for the reported CIs, P0-5) |
 | 2⁵ factorial corrected CIs (§8) | `python scripts/phase1_9_p0_5_prompt_level_recheck.py` |

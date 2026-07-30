@@ -126,10 +126,22 @@ Commit: edits to `architecture.md`, `reports/parallax_report.md`, `fix_list.md`.
 All computed by the new `scripts/phase1_9_stage_c_analysis.py`, every interval stating its clustering unit and true n:
 
 - **P1-2:** gate criterion (c) evaluated on p99, not just the mean, at the one config where it's defined (temp=0.3, floor nonzero). Ratio **8.03×, 95% CI (6.45, 10.12)**, n=200 true prompts, paired bootstrap. Clears the 5× bound entirely.
-- **P1-3:** ESS computed per config and for the min/max factorial cells. Headline: ESS/N is 94.1% at temp=1.0, 22.1% at temp=0.7, **12.9% at temp=0.3** — a 200-sequence batch behaves like ~26 effective samples at temp=0.3 under naive importance-weighted correction. The practitioner-facing sentence the blueprint's ESS metric was meant to fill in.
+- **P1-3:** ESS computed per config and for the min/max factorial cells (headline pairing; **reclassified in Stage C.1 below before this became a public claim** — see that entry for the corrected number).
 - **P1-4:** exceedance fractions (existing Phase 0.5 computation, never previously surfaced), K3 KL, and sequence-level metrics (Σ log r, max |log r| per sequence, mean K3 KL per sequence) added per config and for the min/max factorial cells.
 - **P1-5:** oracle ratio bootstrapped directly: **11.80×, 95% CI (10.62, 13.16), n=20 true clusters** — reproduces the exact point estimate as a sanity check before trusting the interval.
 - **P1-6:** both fix-list problems resolved (not just labeled) — Problem A traced to a genuine metric difference (§8's factorial is raw-vs-raw, not apples-to-apples; direct test confirms vLLM-raw-vs-HF-raw at temp=0.7 falls inside §8's factorial range and far from the apples-to-apples number). Problem B already resolved in P0-6. **Found during the audit, not anticipated:** §4's method section was itself describing the invalid `(cell, prompt)` pooling as the project's standing bootstrap convention — fixed to state the corrected rule.
 - **P1-7:** global phrasing sweep, §4/§5/§10 — "no detected mismatches/no detectable self-noise at n=2 process repeats" everywhere a floor claim previously said "exactly 0.0"/"exactly zero."
+
+---
+
+**2026-07-30 — Stage C.1: ESS collapse reclassified as predominantly calibration (TRL #4159), not a novel finding. Caught in review before publication.**
+
+Stage C's reported ESS/N collapse (94.1%→22.1%→12.9% across temp 1.0→0.7→0.3) was computed with `logr = hf_logprob_raw − vllm_logprob_processed` — the **headline** pairing, the same one whose ~13× cross-engine growth across these three configs is documented elsewhere in this project (§6 apples-to-apples vs. headline comparison, Phase 0's calibration check) as predominantly the sampling-transform gap itself (TRL #4159), not novel divergence.
+
+Recomputed with the apples-to-apples pairing (`scripts/phase1_9_stage_c1_ess_confound_check.py`, same transform reapplied to HF's logits, finite subset): ESS/N is 94.1% / **88.1%** / **64.6%** at temp 1.0/0.7/0.3 — the collapse at temp=0.7 (94%→22%) almost entirely disappears (94%→88%). **A smaller, real decline survives**: apples-to-apples ESS CI at temp=1.0 (183.7, 190.6) and temp=0.3 (110.5, 155.2) do not overlap.
+
+**Classification: the originally-reported collapse is predominantly calibration — the harness correctly detecting the documented TRL #4159 semantic trap, zero novelty claimed, per guardrails Part 2.** The defensible finding is the apples-to-apples decline: ESS/N falls from 94.1% to 64.6% (not 12.9%) at temp=0.3 — real, CI-confirmed, but a materially smaller effect than the uncorrected number implied. `reports/parallax_report.md` §6 rewritten with both numbers, the headline-pairing figure explicitly not carried forward as a claim. `fix_list.md` P1-3 closure note corrected to match.
+
+Commit: script `phase1_9_stage_c1_ess_confound_check.py`, report `phase1_9/stage_c1_ess_confound_check.json`; edits to `reports/parallax_report.md` §6, `fix_list.md`.
 
 Commit: script `phase1_9_stage_c_analysis.py`, report `phase1_9/stage_c_analysis.json`; edits to `reports/parallax_report.md` (§4, §6, §7, §8, §13), `fix_list.md`.

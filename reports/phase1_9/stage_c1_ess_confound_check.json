@@ -1,0 +1,71 @@
+{
+  "result": {
+    "temp1.0_topp1.0": {
+      "headline": {
+        "n_sequences": 199,
+        "ess_point": 187.31497143396717,
+        "ess_ci": [
+          183.68940560297088,
+          190.61390288528662
+        ],
+        "ess_over_n": 0.9412812634872723,
+        "seq_logr_sum_mean": -0.01179706252524453
+      },
+      "apples_to_apples": {
+        "n_sequences": 199,
+        "ess_point": 187.31497143396717,
+        "ess_ci": [
+          183.68940560297088,
+          190.61390288528662
+        ],
+        "ess_over_n": 0.9412812634872723,
+        "seq_logr_sum_mean": -0.01179706252524453
+      }
+    },
+    "temp0.7_topp0.9": {
+      "headline": {
+        "n_sequences": 200,
+        "ess_point": 44.14788830233881,
+        "ess_ci": [
+          35.08401503146653,
+          54.400610461687556
+        ],
+        "ess_over_n": 0.22073944151169403,
+        "seq_logr_sum_mean": -6.692146581508907
+      },
+      "apples_to_apples": {
+        "n_sequences": 200,
+        "ess_point": 176.11319768691385,
+        "ess_ci": [
+          171.14545928805225,
+          181.41361928019725
+        ],
+        "ess_over_n": 0.8805659884345692,
+        "seq_logr_sum_mean": -0.052107475865632295
+      }
+    },
+    "temp0.3_topp0.95": {
+      "headline": {
+        "n_sequences": 200,
+        "ess_point": 25.835495962109864,
+        "ess_ci": [
+          17.975832402947734,
+          37.253251299552815
+        ],
+        "ess_over_n": 0.1291774798105493,
+        "seq_logr_sum_mean": -12.861377745878121
+      },
+      "apples_to_apples": {
+        "n_sequences": 200,
+        "ess_point": 129.27034960252075,
+        "ess_ci": [
+          110.48153988864067,
+          155.19333664280884
+        ],
+        "ess_over_n": 0.6463517480126038,
+        "seq_logr_sum_mean": -0.19828041390515863
+      }
+    }
+  },
+  "classification": "HEADLINE COLLAPSE IS PREDOMINANTLY CALIBRATION (TRL #4159), NOT A NOVEL FINDING. A SMALLER, REAL DECLINE SURVIVES ON APPLES-TO-APPLES AND IS THE DEFENSIBLE FINDING."
+}
