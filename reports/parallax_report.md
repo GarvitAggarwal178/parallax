@@ -104,13 +104,17 @@ fp64 CPU oracle, 20-prompt subset (scoped deliberately — this reference quanti
 
 **Lead with the methodological point.** The first attribution attempt used free-running generation across 16 cells (attention backend × batch-size cap × eager/CUDA-graph × batch-invariant). Different cells sample different token continuations, confounding attribution with token-rarity noise (§9). That design's dtype sanity check (bf16 vs fp16) returned CI (−0.0107, +0.0212) — width 0.0319, spanning zero. Switching to teacher-forced scoring on one frozen corpus (removing the token-rarity confound entirely) and extending to a fifth axis, LM-head precision, gave a CI of width 0.00065 for the equivalent comparison — **a ~49× reduction in interval width from removing one confound**, not from more data.
 
-**The central result.** `lm_head_precision` main effect (bf16 head − fp32 head, mean |log r|), full 2⁵ factorial (32 cells, unreplicated — justified by §4's zero-floor result), prompt-clustered bootstrap (2000 resamples):
+**The central result.** `lm_head_precision` main effect (bf16 head − fp32 head, mean |log r|), full 2⁵ factorial (32 cells, unreplicated — justified by §4's zero-floor result), prompt-clustered bootstrap (2000 resamples, **prompt as the resampling unit, paired across all 32 cells** — see the correction note below):
 
-**+0.00508, 95% CI (+0.00475, +0.00540).**
+**+0.00508, 95% CI (+0.00470, +0.00549).**
 
 This factor alone accounts for **97.6%** of the factorial's total explained variance. Every other tested factor and interaction — attention backend, batch-size cap, eager/CUDA-graph, batch-invariant, and all their interactions — is small by comparison (`batch_invariant` next largest at 1.5%; nothing else above 0.3%).
 
-**The boundary, reported honestly, not resolved into a word.** A pre-registered materiality bound of ±0.005 was set before this run, chosen as approximately the size of the position-growth effect (§9) — the idea being that an LM-head effect smaller than the thing it might explain wouldn't be a satisfying resolution either way. The observed CI straddles that bound: the lower bound (0.00475) sits inside it, the upper bound (0.00540) sits just outside it. The pre-registered gate accordingly recorded this as Outcome C (inconclusive relative to the bound) and no further runs were made, per a one-session cap set in advance. **The substantive reading, independent of any gate label: the LM-head effect and the position-growth effect are approximately the same magnitude.** Whether that constitutes "material" is left to the reader with the actual interval in front of them, not settled by a pass/fail word in this report.
+**Correction, found in review (P0-5):** the original bootstrap for this factorial resampled prompts independently per cell within each iteration, rather than drawing one common prompt resample and applying it to all 32 cells. Since every cell scores the same 200 prompts (teacher-forced replay), independent-per-cell resampling breaks the pairing a repeated-measures contrast needs — a conservative error, opposite in direction from the clustering bug found in §9. Corrected: this effect widens only slightly (old CI (+0.00475,+0.00540), 1.23× narrower than the corrected interval); most other effects in the 31-effect table actually get *tighter* under the fix. Full old-vs-new table: `reports/phase1_9/p0_5_prompt_level_recheck.md`.
+
+**Family-wise correction across all 31 effects (P0-4).** A per-effect 95% CI is not a valid significance test across a 31-effect family — at 95% CIs, ~1.5 spurious exclusions are expected under pure noise even before considering the corrected, tighter intervals above. Holm-Bonferroni at family-wise α=0.05, on the corrected bootstrap: **3 of 31 effects survive** — `lm_head_precision` (p < 0.0002), `batch_invariant` (p < 0.0002), and `max_num_seqs`/batch-size cap (p < 0.0002, effect +0.00028, only 0.29% of variance but statistically real). No other factor or interaction survives correction. Raw intervals and corrected thresholds are reported side by side in the linked table so a reader can see both.
+
+**The boundary, reported honestly, not resolved into a word.** A pre-registered materiality bound of ±0.005 was set before this run, chosen as approximately the size of the position-growth effect (§9) — the idea being that an LM-head effect smaller than the thing it might explain wouldn't be a satisfying resolution either way. The observed CI straddles that bound: the lower bound (0.00470) sits inside it, the upper bound (0.00549) sits just outside it. The pre-registered gate accordingly recorded this as Outcome C (inconclusive relative to the bound) and no further runs were made, per a one-session cap set in advance; the correction above does not change this outcome. **On the comparison to the position-growth effect specifically: that comparison no longer holds, because the position-growth effect itself is now contested pending its own clustering audit — see §9.** Whether the LM-head effect is "material" in isolation is left to the reader with the actual interval in front of them, not settled by a pass/fail word in this report.
 
 **The residual.** Taking the actual divergence-minimizing cell of the 32 (all five knobs at their best tested setting: `TRITON_ATTN`, `max_num_seqs=1`, CUDA graphs on, `batch_invariant` off, fp32 head) against the divergence-maximizing cell:
 
@@ -121,31 +125,41 @@ This factor alone accounts for **97.6%** of the factorial's total explained vari
 
 Ratio (min/max, paired bootstrap): **0.6615, 95% CI (0.6100, 0.7176)**.
 
-**With all five tested knobs at their divergence-minimizing settings, trainer↔engine divergence remains 0.01245 (CI 0.01177, 0.01316) — 66.2% of the worst tested configuration. Engineering configuration accounts for the remaining 33.8%.** Two-thirds of the divergence, even at every tested knob's best setting, is not explained by anything tested in this factorial. §11 names the specific untested candidates this residual is most plausibly attributable to.
+**Total swing across all 32 tested cells is 0.00637 in mean |log r|, of which the LM-head axis accounts for 0.00508. At the divergence-minimizing settings, divergence remains 0.01245 (CI 0.01177, 0.01316), unexplained by anything tested in this factorial.** The min/max ratio (0.6615) measures the swing across tested settings, not configuration's causal share — there is no knobs-off baseline, so this is not phrased as a percentage "attributable to configuration." §11 names the specific untested candidates this residual is most plausibly attributable to.
 
 ---
 
 ## 9. Position and rarity structure
 
-**The pre-registration reversal, stated explicitly.** Before running the teacher-forced factorial, this project pre-registered an expectation that per-position divergence curves on the isolated numerical metric would come back **flat** at 0.5B scale — "BF16 accumulation does not manifest measurably at 0.5B over short sequences" was written down as the expected, legitimate null, in `configs/gates.yaml`, before the run. **The data contradicted this.** Pooled across all 16 bf16-dtype factorial cells (~150K tokens), divergence grows from 0.0221 (CI 0.0216, 0.0227) at early positions to ~0.0270 by position ~36 — non-overlapping confidence intervals. This was checked for survivorship bias (later-position buckets have fewer contributing sequences, since not all reach `max_tokens=64`) by restricting to only the sequences that reached position ≥60: the growth pattern persisted identically (0.0222 → 0.0264, still non-overlapping). Predicting a null, testing it, and reporting the contradiction plainly is the strongest credibility signal available in this project — a pre-registration that only ever confirms itself is not doing any work.
+**Position accumulation: contested, not a reversal — found in review, corrected here.** Before running the teacher-forced factorial, this project pre-registered an expectation that per-position divergence curves on the isolated numerical metric would come back **flat** at 0.5B scale — "BF16 accumulation does not manifest measurably at 0.5B over short sequences" was written down as the expected, legitimate null, in `configs/gates.yaml`, before the run. This report originally claimed the data contradicted that null, pooling across all 16 bf16-dtype factorial cells (~150K tokens) and reporting growth from 0.0221 to ~0.0270 with non-overlapping CIs, robustness-checked against survivorship bias. **That analysis clustered its bootstrap on `(engine_config, prompt)` rather than the true prompt — 16 correlated re-scores of the same prompt treated as independent clusters (true n=200, not the pseudo-count the original clustering implied).** Audited at the true prompt level (`reports/phase1_9/p0_6_phase1_position_audit.md`):
 
-**Does position-growth survive fp32 head?** Recomputed separately for the 16 bf16-head and 16 fp32-head cells, same survivorship control:
+| clustering | n | first bucket | last bucket | growth CI | excludes zero |
+|---|---|---|---|---|---|
+| as originally published: `(config, prompt)` pooled | 3200 pseudo-clusters (true n=200) | 0.0219 | 0.0248 | — | non-overlapping CIs (reproduces the original claim) |
+| true prompt, unfiltered | 200 | 0.0219 | 0.0248 | (−0.0003, 0.0062) | **no** |
+| true prompt, survivorship-controlled (all 16 configs reach position ≥60) | 114 | 0.0201 | 0.0246 | (0.0010, 0.0080) | **yes, narrowly** |
 
-| head dtype | first bucket | last bucket | non-overlapping growth |
+**This is neither the reversal standing nor the pre-registered null standing.** At the true, unfiltered sample the growth claim does not hold. Restricted to the subset of prompts where every one of the 16 engine configs happened to generate to near-full length, a smaller, real effect remains — but that restriction is exactly the kind of survivorship filter the original (also mis-clustered) robustness check was meant to rule out, and doing it correctly does not resolve whether the restricted-subset effect is real position accumulation or a residual survivorship artifact. **Status: contested, pending further targeted analysis. Not claimed as a pre-registration reversal in this report.**
+
+**Does position-growth survive fp32 head? Not established at the available sample size.** Recomputed separately for the 16 bf16-head and 16 fp32-head cells of the Phase 1.5 factorial, same survivorship control, corrected to the true prompt-level resampling unit (true n=121 prompts, not the pseudo-count of 1936 the original `(cell, prompt)` clustering implied — same bug as above, P0-5):
+
+| head dtype | first bucket (point) | last bucket (point) | growth (point) |
 |---|---|---|---|
-| bf16 | 0.0164, CI (0.0160, 0.0168) | 0.0185, CI (0.0180, 0.0189) | yes |
-| fp32 | 0.0118, CI (0.0115, 0.0121) | 0.0127, CI (0.0125, 0.0130) | yes |
+| bf16 | 0.0164 | 0.0185 | +0.0021 |
+| fp32 | 0.0118 | 0.0127 | +0.0009 |
 
-**Growth persists in both conditions.** Per the interpretation rule fixed before computing this: position-growth is *not* the LM-head projection — something else in the model (plausibly attention/KV-cache accumulation, untested directly, §11) drives the structural trend, while LM-head precision separately moves the overall *level* (§8). This strengthens the accumulation claim materially rather than resolving it — it rules out one specific mechanism (LM head) as the explanation for the *shape*, while leaving the *level* effect (§8) attributable to the LM head specifically.
+The point estimates are suggestive of the LM head disproportionately shrinking the position-growth mechanism (growth ratio 0.46 vs. level ratio 0.72). **But at the true n=121 prompts, this is not statistically defensible:** the paired-bootstrap CI on the ratio-of-ratios is (−0.2371, 1.0461) — spanning both zero-effect and fully-proportional territory — and fp32-head growth alone is no longer confidently nonzero (CI −0.0001, 0.0020). **Both "the LM head contributes disproportionately to position growth" and "fp32-head position growth is real" are undetermined at this sample size.** The design lacks the power to resolve either; report the point estimates as directional only, not as findings. Full recheck: `reports/phase1_9/p0_5_prompt_level_recheck.md`.
 
-**Does rarity-concentration survive fp32 head?** Phase 0.5 (temp=0.3/top_p=0.95, free-running) found divergence rising sharply as trainer-side confidence falls: slope −0.520, CI (−0.542, −0.502). This teacher-forced factorial (temp=0.7/top_p=0.9 — a different config and scoring method, so the comparison below is qualitative, not a claim the slopes should numerically match) finds the same qualitative structure in both head-precision conditions:
+**Does rarity-concentration survive fp32 head? Yes — this result stands on its own, verified at the true sample size.** Phase 0.5 (temp=0.3/top_p=0.95, free-running) found divergence rising sharply as trainer-side confidence falls: slope −0.520, CI (−0.542, −0.502). This teacher-forced factorial (temp=0.7/top_p=0.9 — a different config and scoring method, so the comparison below is qualitative, not a claim the slopes should numerically match) finds the same qualitative structure in both head-precision conditions:
 
 | head dtype | trend slope | 95% CI |
 |---|---|---|
 | bf16 | −0.01926 | (−0.01984, −0.01864) |
 | fp32 | −0.01411 | (−0.01451, −0.01369) |
 
-Both decisively structured (CI excludes zero by a wide margin). fp32 head reduces the *magnitude* of the rarity effect (consistent with §8's level finding) but does not eliminate the *structure* — rare tokens remain where divergence concentrates, in both conditions.
+Both decisively structured (CI excludes zero by a wide margin). fp32 head reduces the *magnitude* of the rarity effect (consistent with §8's level finding) but does not eliminate the *structure* — rare tokens remain where divergence concentrates, in both conditions. **Level-normalizing each condition against its own mean |log r|** (not a proxy borrowed from the position table — P0-2 correction), at the true n=200-prompt clustering: ratio of normalized slopes (fp32/bf16) = **1.0156, CI (1.0014, 1.0308)**. Excludes exact equality by a small margin — level-invariant to within ~3%.
+
+**Not claimed: a dissociation between rarity and position behavior.** An earlier draft of this report characterized "rarity is level-invariant, position growth is not" as the sharpest mechanistic result available. That contrast required position to be an established, non-proportional effect, which — per the audit above — it is not at the available sample size. Rarity's level-invariance is reported here as a standalone, verified result; no comparison to position is drawn from it.
 
 ---
 
@@ -155,7 +169,9 @@ Its own section, because these are two different quantities the ecosystem routin
 
 `VLLM_BATCH_INVARIANT` eliminates engine self-inconsistency completely: the E0c cliff (§5) goes from 23.5% aggregate mismatch to exactly 0.0% (0/9670, bitwise, two independent processes). Its effect on trainer↔engine divergence, measured with the same tight teacher-forced instrument used throughout §8–9:
 
-**+0.00063, 95% CI (+0.00031, +0.00096)** — real (CI excludes zero), but tiny: 1.5% of the factorial's explained variance against `lm_head_precision`'s 97.6%. And **in the wrong direction**: turning on the flag that fully fixes self-consistency very slightly *increases* divergence from the trainer, not decreases it.
+**+0.00063, 95% CI (+0.00045, +0.00079)** (corrected prompt-level bootstrap, P0-5 — was (+0.00031,+0.00096), 0.53× wider before correction; this is one of the effects that got *tighter*, not wider, under the fix) — real (CI excludes zero), but tiny: 1.5% of the factorial's explained variance against `lm_head_precision`'s 97.6%. And **in the wrong direction**: turning on the flag that fully fixes self-consistency very slightly *increases* divergence from the trainer, not decreases it.
+
+**This is not a family-wise artifact.** Across the full 31-effect family, Holm-Bonferroni at α=0.05 leaves only 3 effects standing — `lm_head_precision`, `max_num_seqs`, and `batch_invariant` (§8). This effect survives the correction; it is not one of the ~1.5 spurious exclusions expected from a naive per-effect bar at 95% across 31 tests.
 
 This is not the clean zero a naive reading of "determinism should help alignment" would predict, and it is not the clean zero this project's own working framing anticipated before the tight CI was available. It is sharper than either: **a flag can completely fix an engine's agreement with itself while doing essentially nothing — or the wrong thing — for its agreement with the trainer.** Determinism is not a proxy for alignment, even a noisy one; here it points in the opposite direction, at a scale two orders of magnitude smaller than its effect on self-consistency. The two quantities are not even the same kind of measurement (a token-identity mismatch rate vs. a continuous log-ratio), which is itself part of the point — nothing licenses treating one as predictive of the other.
 
@@ -171,7 +187,7 @@ This is not the clean zero a naive reading of "determinism should help alignment
 - **QK-norm** — pre-attention normalization, if the model architecture uses it (Qwen2.5-0.5B's specific normalization placement was not audited for this).
 - **RMSNorm** — the standard normalization layers throughout the transformer body, at every layer, not just the head.
 - **Router softmax** — not applicable to this dense 0.5B model, but named because it is squarely in scope for any MoE follow-up (already excluded by §1's scope statement).
-- **Residual-stream additions** — the accumulation path through every transformer block, the most direct candidate mechanism for the position-growth structure (§9) that survived the LM-head test.
+- **Residual-stream additions** — the accumulation path through every transformer block. Was named as the most direct candidate mechanism for the position-growth structure "surviving the LM-head test" (§9); that framing no longer applies, since whether position growth survives anything is itself contested pending the clustering audit (§9). Still untested and still plausible on general grounds — just not motivated by a finding that no longer stands as stated.
 
 Also untested, named plainly rather than silently excluded:
 
@@ -181,7 +197,7 @@ Also untested, named plainly rather than silently excluded:
 - Engine-version regression across vLLM releases.
 - Sequence lengths beyond this corpus's `max_tokens=64`.
 
-**The residual in §8 could be fundamental, unattributable bf16 accumulation distributed across all of the above — or it could be concentrated in one of them, most plausibly the residual-stream/RMSNorm path given §9's finding that the position-growth structure survives the LM-head test specifically.** This project's instrument (teacher-forced, zero self-noise, fp64-oracle-referenced) is positioned to test any of these directly in a future session; none was tested this session, per this session's own explicit prohibition on new experiment axes.
+**The residual in §8 could be fundamental, unattributable bf16 accumulation distributed across all of the above, or concentrated in one of them.** §9's position-growth structure is no longer available as evidence pointing at the residual-stream/RMSNorm path specifically — that finding is contested, not established (§9). This project's instrument (teacher-forced, zero self-noise, fp64-oracle-referenced) is positioned to test any of these candidates directly in a future session; none was tested this session, per this session's own explicit prohibition on new experiment axes.
 
 ---
 
@@ -208,10 +224,12 @@ Every command below regenerates the corresponding number from committed data wit
 | E0c sweep + hazard (§5) | `python scripts/phase1_e0c_topp_sweep.py` then `python scripts/phase1_e0c_analyze.py` |
 | Cross-engine reference (§6) | `python scripts/phase0_5_importance_ratios.py` |
 | Oracle blame assignment (§7) | `python scripts/phase1_e1_hf_reference.py --dtype fp64 --device cpu --n-prompts 20` |
-| 2⁵ factorial + central result (§8) | `bash scripts/phase1_5_e2_run_matrix.sh` then `python scripts/phase1_5_e2_analyze.py` |
-| Residual (§8) | `python scripts/phase1_5_residual.py` |
-| Position by head dtype (§9) | `python scripts/phase1_5_position_by_head.py` |
-| Rarity by head dtype (§9) | `python scripts/phase1_5_rarity_by_head.py` |
+| 2⁵ factorial raw cells (§8) | `bash scripts/phase1_5_e2_run_matrix.sh` (capture only; superseded analysis script `phase1_5_e2_analyze.py` used an invalid per-cell-independent bootstrap — do not use for the reported CIs, P0-5) |
+| 2⁵ factorial corrected CIs (§8) | `python scripts/phase1_9_p0_5_prompt_level_recheck.py` |
+| Holm-Bonferroni family-wise correction (§8, §10) | `python scripts/phase1_9_p0_4_holm_bonferroni.py` |
+| Residual (§8) | `python scripts/phase1_5_residual.py` (already prompt-clustered correctly, no correction needed) |
+| Position and rarity by head dtype, corrected (§9) | `python scripts/phase1_9_p0_5_prompt_level_recheck.py` (superseded: `phase1_5_position_by_head.py` / `phase1_5_rarity_by_head.py` used an invalid `(cell, prompt)`-pooled bootstrap, P0-5) |
+| Phase 1 free-running position-curve audit (§9) | `python scripts/phase1_9_p0_6_phase1_position_audit.py` |
 | Determinism-not-alignment (§10) | Numbers drawn directly from `reports/phase1/e0c_topp_sweep.json` and `reports/phase1_5/e2_variance_decomposition.json`; no separate script |
 
 **Dataset:** see §14 / the published HF dataset for the raw per-token logprob dumps underlying every table above — the intent is that a reader can redo every statistic in this report without a GPU.

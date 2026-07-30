@@ -1,0 +1,110 @@
+{
+  "result": {
+    "reconstruction": {
+      "n_tokens": 150597,
+      "n_real_prompts_total": 200,
+      "n_cell_prompt_pairs": 3200,
+      "note": "no original script survives; bucketing (n=10) follows 03_analyze.py's own default, not a confirmed match to whatever produced 0.0221/0.0270"
+    },
+    "a_naive_cell_prompt_pooled": {
+      "first": 0.02193415729416262,
+      "last": 0.02484921909625777,
+      "first_ci": [
+        0.021321509060168737,
+        0.02258776116550179
+      ],
+      "last_ci": [
+        0.023916406114535767,
+        0.025766399588785505
+      ],
+      "non_overlapping_growth": true
+    },
+    "b_true_prompt_unfiltered": {
+      "n_prompts": 200,
+      "first": 0.02193415729416262,
+      "last": 0.02484921909625777,
+      "first_ci": [
+        0.019820056421126605,
+        0.024078237390268136
+      ],
+      "last_ci": [
+        0.022325398401022253,
+        0.027583724453606916
+      ],
+      "non_overlapping_growth": false,
+      "growth_ci": [
+        -0.00031937381556782965,
+        0.006243712291109657
+      ],
+      "growth_excludes_zero": false
+    },
+    "c_true_prompt_survivorship_all_cells_ge60": {
+      "n_prompts": 114,
+      "first": 0.020095283397546508,
+      "last": 0.024648426506564073,
+      "first_ci": [
+        0.017616695974831332,
+        0.02264869209293414
+      ],
+      "last_ci": [
+        0.022057073074070385,
+        0.027302160356838707
+      ],
+      "non_overlapping_growth": false,
+      "growth_ci": [
+        0.0009788449548698203,
+        0.008049622330987721
+      ],
+      "growth_excludes_zero": true
+    }
+  },
+  "meta": {
+    "stage": "phase1_9_p0_6_phase1_position_audit",
+    "config": {
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "seed": 12345,
+      "prompt_dataset": "tatsu-lab/alpaca",
+      "prompt_dataset_split": "train",
+      "num_prompts": 200,
+      "max_new_tokens": 64,
+      "max_model_len": 512,
+      "gpu_memory_utilization": 0.7,
+      "dtype": "bfloat16",
+      "sampling_configs": [
+        {
+          "name": "temp1.0_topp1.0",
+          "temperature": 1.0,
+          "top_p": 1.0
+        },
+        {
+          "name": "temp0.7_topp0.9",
+          "temperature": 0.7,
+          "top_p": 0.9
+        },
+        {
+          "name": "temp0.3_topp0.95",
+          "temperature": 0.3,
+          "top_p": 0.95
+        }
+      ],
+      "noise_floor_config": "temp0.7_topp0.9",
+      "noise_floor_repeats": 3
+    },
+    "config_hash": "fda8e004765e",
+    "git_commit": "abf80c12d18b6a696a587dc74cc93456c77674be-dirty",
+    "python_version": "3.14.4 (main, Jun 18 2026, 14:25:02) [GCC 15.2.0]",
+    "platform": "Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "gpu": {
+      "available": true,
+      "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "capability": "8.6",
+      "total_memory_mb": 6143.5
+    },
+    "package_versions": {
+      "torch": "2.11.0+cu130",
+      "vllm": "0.26.0",
+      "transformers": "5.14.1",
+      "numpy": "2.4.6"
+    }
+  }
+}

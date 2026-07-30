@@ -58,6 +58,8 @@ Growth drops *more than proportionally* to level → the LM head contributes **d
 
 **Cost:** analysis on existing data. Output: `reports/phase1_9/position_attenuation.{json,md}`.
 
+**CLOSED, outcome differs from the fix as specified above.** P0-5's clustering audit found the growth ratio (0.43 above) was itself computed from rounded table values (correct full-precision value: 0.46) AND the entire ratio-of-ratios computation used an invalid `(cell, prompt)` clustering unit. At the true n=121 prompts, the disproportionate-contribution claim **does not survive**: ratio-of-ratios CI (−0.2371, 1.0461), fp32-head growth CI (−0.0001, 0.0020) includes zero. Rewritten in `reports/parallax_report.md` §9 as **undetermined at this sample size**, not as a refined "roughly half" finding. See `reports/phase1_9/p0_5_prompt_level_recheck.md`.
+
 ### P0-2. The rarity/position dissociation is unclaimed — and it's the sharpest result
 **Problem.** Normalizing the rarity slopes by divergence level:
 - bf16: 0.01926 / 0.0164 ≈ 1.17
@@ -72,6 +74,8 @@ Essentially identical. So **rarity concentration is level-invariant and untouche
 
 **Cost:** analysis on existing data. Output: `reports/phase1_9/structure_dissociation.{json,md}`.
 
+**CLOSED, dissociation dropped, rarity result stands.** The dissociation required position to be an established non-proportional effect (P0-1); it is not, at the true sample size. Rarity's own level-invariance is real and reported standalone: ratio of normalized slopes 1.0156, CI (1.0014, 1.0308) at true n=200 (essentially unchanged from the flawed-clustering CI of (1.0093, 1.0218) — rarity's true independent-prompt count was already close to its claimed count, unlike position's). "Level-invariant to within ~3%" (not ~2% — corrected). No contrast claim made. See `reports/phase1_9/p0_5_prompt_level_recheck.md`.
+
 ### P0-3. "Engineering configuration accounts for the remaining 33.8%" is a category error
 **Problem.** min/max = 0.6615 measures the **swing across tested settings**, not configuration's causal share. The min cell doesn't have knobs "off" — there is no knobs-off baseline. Setting the head to fp32 changes a setting; it doesn't remove a cause.
 
@@ -81,6 +85,8 @@ Essentially identical. So **rarity concentration is level-invariant and untouche
 Delete every percentage-attributable phrasing. Add to the not-to-do list (already in blueprint v3 §9.7).
 
 **Cost:** editing. No computation.
+
+**CLOSED.** Applied as specified in `reports/parallax_report.md` §8.
 
 ### P0-4. `batch_invariant` is used as a headline after being used to prove such effects are noise
 **Problem.** The argument that killed the "CI excludes zero" gate criterion was precisely that `batch_invariant` (+0.00063, CI 0.00031–0.00096) clears that bar while being 1.5% of variance and pointing the wrong way, with ~1.5 spurious exclusions expected across 31 effects at 95%. That argument was accepted. §10 then builds a full section on that same effect.
@@ -93,6 +99,17 @@ Recommended: **(b)**, plus a one-line note that (a) was considered. It is honest
 > Batch invariance buys complete self-consistency and no detectable alignment benefit; the point estimate is slightly adverse but within family-wise noise expectation for a 31-effect family.
 
 **Cost:** editing, or ~20 min if doing the correction.
+
+**CLOSED, did (a) not (b).** After P0-5's correction, more effects clear the naive per-effect bar with tighter intervals, not fewer — the case for a real family-wise problem got stronger. Ran Holm-Bonferroni across all 31 effects on the corrected bootstrap (`scripts/phase1_9_p0_4_holm_bonferroni.py`): **3 of 31 survive at family-wise α=0.05** — `lm_head_precision`, `batch_invariant`, `max_num_seqs` (p < 0.0002 each). `batch_invariant` is not a family-wise artifact; §10 rewritten to say so, replacing the "at the family-wise noise expectation" hedge.
+
+### P0-6. Phase 1's published position-curve reversal used the same invalid clustering as P0-5 (urgent, found in review, ahead of Stage B)
+**Problem.** §9's pre-registration-reversal claim (0.0221→0.0270, "non-overlapping CIs", ~150K tokens across 16 bf16 free-running E2 cells) — called the report's strongest credibility signal — had no surviving script and was never verified against the true clustering unit.
+
+**Fix.** Reconstructed from `reports/phase1/e2/*.parquet` (`scripts/phase1_9_p0_6_phase1_position_audit.py`). Confirmed: same `(engine_config, prompt)`-pooled clustering bug as P0-5. At true prompt-level clustering: unfiltered (n=200) growth CI (−0.0003, 0.0062) includes zero, does not survive; survivorship-controlled to prompts where all 16 configs reach position ≥60 (n=114) growth CI (0.0010, 0.0080) excludes zero, survives narrowly at a much smaller magnitude. **Neither the reversal nor the pre-registered null is established — CONTESTED.**
+
+**CLOSED as an audit; the underlying scientific question is NOT closed.** `architecture.md` §2/§12 and `reports/parallax_report.md` §9/§11 updated to state contested status. Whether the survivorship-controlled subset result is real or a residual survivorship artifact is unresolved and needs its own targeted analysis — not decided here under time pressure.
+
+**Cost:** one committed script, analysis on existing data, no new capture.
 
 ---
 
@@ -228,9 +245,9 @@ Items deferred for authorization reasons (not skipped, not forgotten) are listed
 
 ## Execution order
 
-0. **P0-5** — found in review, resampling-unit correction. Done (script + table committed); reread before touching P0-1/P0-4 wording.
-1. **P0-1, P0-2** — same data, same session. They change conclusions and they're free.
-2. **P0-3, P0-4** — editing and one optional correction.
+0. **P0-5, P0-6** — found in review, resampling-unit correction (factorial + position/rarity) and the Phase 1 position-curve audit it made urgent. **CLOSED.**
+1. **P0-1, P0-2** — rewritten against P0-5/P0-6's corrected intervals, not the original fix-list wording. **CLOSED.**
+2. **P0-3, P0-4** — editing, and the family-wise correction (done, not the rephrasing). **CLOSED.**
 3. **P1-2, P1-5, P1-3, P1-4** — analysis batch on committed data.
 4. **P1-1** — the one authorized run. Criteria committed to `gates.yaml` first.
 5. **P1-6, P1-7, P2-1** — provenance and phrasing audit across the whole report.

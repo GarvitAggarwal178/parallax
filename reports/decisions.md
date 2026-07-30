@@ -78,3 +78,24 @@ Recomputed every pooled quantity with prompt as the true resampling unit (`scrip
 - Rarity level-normalized-slope ratio (P0-2): CI (1.0093,1.0218) → (1.0014,1.0308) at true n=200 — essentially unchanged.
 
 Audited and confirmed clean (genuine prompt-level clustering already, no fix needed): E0a/E0b/E0c/E1 floors, rig check, Phase 0.5 importance-ratio/rarity analyses, Phase 0's `03_analyze.py`, Phase 1.5's residual script. Noted but explicitly not corrected: Phase 1's original 4-factor factorial (`phase1_e2_analyze.py`) shares bug 2's pattern — out of P0-5's scope since it's a historical, already-gated result; flagged for a future session rather than reopening a closed gate outcome unprompted.
+
+---
+
+**2026-07-30 — P0-6 (urgent, requested ahead of Stage B): the Phase 1 published position-curve reversal used the same invalid clustering as P0-5, and does not survive intact.**
+
+The report's §9 headline claim ("pooled across all 16 bf16-dtype factorial cells, divergence grows from 0.0221 to ~0.0270, non-overlapping CIs") — the evidentiary basis for the pre-registration-reversal claim the report called its strongest credibility signal — was reconstructed from `reports/phase1/e2/*.parquet` (no surviving script; none was ever committed for this number, itself a reproducibility gap). Reconstruction matches the published claim closely under the same `(engine_config, prompt)`-pooled clustering P0-5 found invalid (`scripts/phase1_9_p0_6_phase1_position_audit.py`).
+
+At the true prompt level: **unfiltered (n=200), the growth CI includes zero (−0.0003, 0.0062) — does not survive.** Restricted to prompts where all 16 engine configs independently generated to near-full length (n=114, a stricter survivorship criterion than the original per-(cell,prompt) 1955/3200 subset, which had the same clustering bug as the claim it was checking), **growth CI (0.0010, 0.0080) excludes zero — survives, narrowly, at a much smaller magnitude than published.**
+
+**Verdict, stated as computed, not forced to either clean outcome:** this is neither "the reversal stands" nor "the pre-registered null stands." Position accumulation at 0.5B is **CONTESTED**. `architecture.md` §2 updated: position accumulation moved from "Verified by own runs" to a new "Contested — pending resampling-unit audit" section; §12 risk register row "Position structure absent at 0.5B" reverted from **Falsified** to **Open**. `reports/parallax_report.md` §9 and §11 rewritten to state the contested status plainly, drop the now-unsupported "dissociation" framing (P0-2), and stop citing the position-growth mechanism as evidence for where the §8 residual most plausibly lives.
+
+---
+
+**2026-07-30 — Stage B: P0-1 through P0-4 closed, rewritten against the corrected (P0-5/P0-6) intervals, not the original fix-list wording.**
+
+- **P0-1 (position-growth vs. LM head): downgraded, not refined.** The disproportionate-contribution claim does not survive at the true n=121 prompts — ratio-of-ratios CI (−0.2371, 1.0461), fp32-head growth CI (−0.0001, 0.0020) includes zero. Report now states both "LM head contributes disproportionately" and "fp32-head growth is real" as **undetermined**, point estimates given as directional only. This supersedes the original fix-list wording, which assumed the disproportionate-contribution finding would merely need refined ratios — it does not survive at all.
+- **P0-2 (rarity/position dissociation): rarity stands alone, dissociation dropped.** Rarity's level-invariance (ratio 1.0156, CI 1.0014–1.0308 at true n=200) is verified and reported as a standalone result. The "sharpest mechanistic result available" dissociation framing is retracted — it required position to be an established non-proportional effect, which per P0-6 it is not.
+- **P0-3 (min/max category error): applied as originally specified.** "Engineering configuration accounts for the remaining 33.8%" replaced with the swing/residual phrasing the fix list specified; note that `architecture.md`'s ledger already carried the corrected phrasing pre-session, only `reports/parallax_report.md` needed the edit.
+- **P0-4 (batch_invariant family-wise correction): did the correction, not the rephrasing.** Holm-Bonferroni across all 31 effects on the corrected bootstrap (`scripts/phase1_9_p0_4_holm_bonferroni.py`): **3 of 31 survive** — `lm_head_precision`, `batch_invariant`, `max_num_seqs` (p < 0.0002 each). `batch_invariant`'s effect (+0.00063, CI 0.00045–0.00079 corrected) is not a family-wise artifact; report and ledger both updated to say so plainly instead of hedging with "at the family-wise noise expectation."
+
+Commit: scripts `phase1_9_p0_4_holm_bonferroni.py`, `phase1_9_p0_6_phase1_position_audit.py`; reports `phase1_9/p0_4_holm_bonferroni.{json,md}`, `phase1_9/p0_6_phase1_position_audit.{json,md}`; edits to `architecture.md`, `reports/parallax_report.md`, `fix_list.md`.
