@@ -6,9 +6,11 @@
 
 ## 1. Claim and scope
 
-> A harness that tells you whether your training–inference mismatch actually *matters*: it measures trainer↔rollout logprob divergence against a within-engine noise floor, with defensible statistics, localizes sources by controlled ablation, and places the result on a measured dose-response curve from divergence magnitude to gradient corruption — reproducible on a single consumer GPU.
+**P2-4 correction, found in review: this section previously opened with the full original project claim, including a dose-response promise, then retracted half of it in the next sentence — a claim you retract reads as scope you failed rather than scope you declined. Leads with the delivered claim now.**
 
-The dose-response half of that claim is **not delivered here** — it is explicitly out of scope for this report (§11) and remains future work. What this report does deliver: trainer↔rollout divergence measured against a within-engine floor, with a fp64 ground-truth oracle, on real hardware, with a falsification test run against the leading literature explanation for the divergence.
+> A harness that measures trainer↔rollout logprob divergence against a within-engine noise floor, arbitrates blame against an fp64 ground-truth oracle, and localizes sources by controlled ablation — reproducible on a single consumer GPU. It finds that most of the divergence at 0.5B is not attributable to any tested engineering knob, that the LM-head projection accounts for the largest attributable share among those tested, that fp16 measurably reduces divergence relative to bf16 at this scale (validating the instrument against a published external effect, §8.5), and that engine determinism does not deliver trainer alignment.
+
+**Not delivered, stated as future work, not retracted mid-paragraph:** a dose-response curve from divergence magnitude to gradient corruption. This was part of the original project claim; it does not exist in this report and is not implied by anything above. See §11 for what would be required to build it.
 
 **Hardware and scale, stated up front:** RTX 3050, 6GB VRAM, single GPU, Qwen2.5-0.5B-Instruct, vLLM 0.26.0 vs HF Transformers, zero cloud spend.
 
@@ -56,7 +58,7 @@ This project builds the ruler, not the cure. Measurement is winnable on a 3050 b
 
 **Sealed black-box ablation, no hooks.** Engines are never instrumented with per-layer hooks. Instrumenting a model runner for internal tensors typically forces eager mode, which changes kernel selection, which changes the numerics being measured — the observer perturbs the observed. Attribution here is entirely by controlled config diffs (§8) and fp64-oracle arbitration (§7), which is engine-agnostic by construction in a way hooks never are.
 
-**Frozen corpus with rare tokens.** 200 prompts from `tatsu-lab/alpaca`, deterministic slice (not random sample) so the corpus is exactly reproducible from the dataset name and split alone. Rare tokens matter: divergence concentrates at low-probability tokens (§9), so a corpus without them would systematically under-measure.
+**Frozen corpus, deviation from spec stated, not silently fixed (P2-3).** 200 prompts from `tatsu-lab/alpaca`, deterministic slice (not random sample) so the corpus is exactly reproducible from the dataset name and split alone. The governing blueprint originally specified 500–1000 pairs with deliberately-seeded low-probability continuations; neither was done. The spec was amended to match what was actually built, not the corpus re-based to match the spec — every measurement in this report is on this 200-prompt corpus, and re-basing now would break comparability across all four phases. **n = 200 bootstrap clusters, stated beside every interval in this report.** Rare tokens matter — divergence concentrates at low-probability tokens (§9) — but they arrived incidentally from natural alpaca text, not by deliberate seeding. The rarity effect (§9) is therefore plausibly **understated** relative to a rare-token-enriched corpus — the conservative direction, and worth saying rather than leaving implicit.
 
 **Full environment pinning.** Every result file in this repo carries torch/transformers/vllm versions, CUDA driver, GPU model, seed, config hash. A number without this is unreproducible and therefore discarded, not reported — this rule was applied to this project's own data, not just stated as an aspiration.
 

@@ -214,6 +214,8 @@ Superseded by `parallax_blueprint_v3.md`, which already: resolves the 0.0297 ano
 
 **Cost:** minutes.
 
+**CLOSED, in Stage 0.5.** `architecture.md` is v3, committed. No separate v2 file ever existed on disk to archive (only the pre-v2 original, archived as `docs/archive/blueprint_v1_superseded.md`). Every "v2" mention remaining in `architecture.md` is explicitly framed as historical/superseded ("Original claim (v2), retained for the record", "v2's version is unsendable"). Confirmed: zero "v2" references in `reports/parallax_report.md`.
+
 ---
 
 ## P2 — Accuracy and completeness.
@@ -227,14 +229,22 @@ Blueprint Phase 2 item 3(a) requires the real latency cost against the reported 
 ### P2-3. Corpus deviation must be stated, not fixed
 Blueprint specified 500–1000 pairs with deliberately-seeded rare tokens; actual is 200 alpaca prompts, deterministic slice, no seeding. **Amend the spec, not the corpus** — re-basing would break comparability across all four phases. State in the report: n=200 bootstrap clusters beside every interval; rare tokens arrived incidentally, so the rarity effect is plausibly *understated* relative to an enriched corpus (the conservative direction).
 
+**CLOSED.** `reports/parallax_report.md` §4 rewritten with the spec-deviation statement and the incidental-rare-tokens/conservative-direction caveat, both previously absent from the report body (only present in `architecture.md`'s ledger).
+
 ### P2-4. §1 leads with a claim it retracts
 The report opens with the full v2 claim including dose-response, then withdraws half in the next sentence. Lead with the delivered claim (blueprint v3 §1) and put dose-response in future work. A claim you retract reads as scope you failed rather than scope you declined.
+
+**CLOSED.** `reports/parallax_report.md` §1 rewritten to lead with the delivered claim, updated to also reflect this session's own new findings (fp16 PASS, §8.5). Dose-response stated as future work in its own sentence, not retracted mid-paragraph.
 
 ### P2-5. Drop or verify arXiv 2605.14220
 v2 listed it as the framing citation; it appears nowhere in the report and was never verified. Drop it unless a direct read confirms it. Do not conflate it with sail-sg's arXiv:2510.26788 — different artifacts.
 
+**CLOSED, already satisfied.** Confirmed via search: this citation appears nowhere in `reports/parallax_report.md`. Nothing to drop.
+
 ### P2-6. Cold-email hook rewrite
 v2's hook promises dose-response, version-regression tracking, and determinism verification. One of three exists. Use blueprint v3 §11's replacement, which is built only from delivered findings.
+
+**CLOSED, and the "already-fixed" v3 replacement was itself found stale in this pass.** `architecture.md`'s existing replacement hook claimed batch-invariant mode delivers "no detectable trainer-alignment benefit" — overturned by P0-4's family-wise correction (the effect is real, small, and adverse). Also used the pre-P0-3 "two-thirds survives" percentage-attributable framing. Rewritten to reflect the corrected findings plus the FP16 PASS result.
 
 ### P2-7. Blueprint §8's repo layout does not describe the repo
 *Discovered during Phase 1.9 Stage 0 inventory.* As-built uses `common/` (4 files: `repro.py`, `stats.py`, `sampling_transform.py`, `__init__.py`) where §8 describes a `harness/` package (`backends/{hf,vllm}_backend.py`, `prompts.py`, `runner.py`, `metrics.py`, `stats.py`), and `data/` + `reports/` where §8 says `results/`. Missing entirely: `pyproject.toml`, `configs/corpus.lock`, `experiments/*.yaml`, `figures/`.
@@ -246,6 +256,8 @@ v2's hook promises dose-response, version-regression tracking, and determinism v
 - **`configs/corpus.lock`.** A corpus hash is already computed and sitting in `dataset_release/manifest.json` (`corpus_hash`). Writing it out to a dedicated `configs/corpus.lock` is copying one existing value, not a new computation.
 
 Both are additive files, not renames or moves — no refactor risk. Recommend doing both in Stage E as part of the release-mechanics pass, pending confirmation.
+
+**CLOSED, both created in Stage E, generated programmatically.** `scripts/generate_pinned_manifest.py` produces `requirements.txt` from `importlib.metadata` + each package's own runtime `__version__`, diffing the two — **found one real mismatch this way**: `torch`'s pip-metadata version (`2.11.0`) drops the CUDA build tag that `torch.__version__` preserves (`2.11.0+cu130`); pinned using the runtime value since that's what actually identifies the installed build. This is exactly the class of error a hand-typed manifest would silently produce (the earlier assessment's hand-typed list happened to get all 8 right, but this session's own P0-5/P0-6 pattern — cheap-to-make, invisible-once-written errors — is precisely why "generate, never hand-type" is now the rule, not just a preference). `configs/corpus.lock` copies the existing `corpus_hash` from `dataset_release/manifest.json` — one value, reused, not recomputed.
 
 ### P2-8. Environment invocation was undocumented
 *Discovered during Phase 1.9 Stage 0.* This session's default shell (Windows git-bash) has no access to the project's venv/CUDA — every real command must run inside WSL2 Ubuntu, and `wsl.exe`'s Windows↔Linux interop mangles argv-forwarding wrappers and multi-statement `-lc` strings (confirmed by direct test: a wrapper script silently dropped arguments containing spaces/flags). **Fix.** Documented in `CLAUDE.md` ("Shell requirement") and must be stated beside every command in the report's reproduction table (P2-1). No further action here — closure entry only, so it appears in the log.

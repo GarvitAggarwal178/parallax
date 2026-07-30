@@ -1,0 +1,11 @@
+# P2-7: corpus hash, copied from the value already computed in
+# dataset_release/manifest.json (not recomputed here -- one existing
+# value, reused, not a new computation). Locks the 200-prompt
+# tatsu-lab/alpaca deterministic slice used throughout every phase of
+# this project.
+model: Qwen/Qwen2.5-0.5B-Instruct
+prompt_dataset: tatsu-lab/alpaca
+prompt_dataset_split: train
+num_prompts: 200
+seed: 12345
+corpus_hash: ebf1100806ffefdb4537070e5c9c8de0a3b83d12fc991af78cf04a1447475595

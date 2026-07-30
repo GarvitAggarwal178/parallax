@@ -161,3 +161,16 @@ Pre-flight, before trusting any of it: dtype confirmed honored via the engine's 
 **This is the first time this project's instrument has reproduced a published external effect.** Written up `reports/parallax_report.md` §8.5.
 
 Commit: script `phase1_9_p1_1_vllm_dtype_capture.py`, `phase1_9_p1_1_analyze.py`; predicate `configs/gates.yaml` (separate commit `29946f1`); reports `phase1_9/p1_1/*`, `phase1_9/p1_1_fp16_instrument_check.json`; new HF references `reports/phase1/e1/e1_{fp16,bf16}_cuda_temp0.7_topp0.9.parquet`; edits to `reports/parallax_report.md` §8.5/§13, `fix_list.md`.
+
+---
+
+**2026-07-30 — Stage E, first batch: P1-9, P2-3 through P2-7 closed. P1-8 marked blocked-on-credentials (user declined to supply HF_TOKEN/namespace this session, asked explicitly, not guessed).**
+
+- **P1-9:** confirmed already satisfied — `architecture.md` is v3, committed; no separate v2 file ever existed to archive (only the pre-v2 original, archived in Stage 0.5); zero "v2" references in `reports/parallax_report.md`.
+- **P2-3:** `reports/parallax_report.md` §4 rewritten with the corpus spec-deviation statement and the incidental-rare-tokens/conservative-direction caveat — previously only in `architecture.md`'s ledger, not the report body.
+- **P2-4:** §1 rewritten to lead with the delivered claim (dose-response as a separate future-work sentence, not a mid-paragraph retraction), updated to reflect this session's fp16 PASS finding.
+- **P2-5:** confirmed already satisfied — arXiv 2605.14220 appears nowhere in the report.
+- **P2-6:** cold-email hook in `architecture.md` rewritten — **the existing "v3 replacement" was itself found stale**: it claimed batch-invariant delivers "no detectable trainer-alignment benefit" (overturned by P0-4) and used the pre-P0-3 percentage-attributable framing. Corrected, plus the FP16 result added.
+- **P2-7:** `requirements.txt` and `configs/corpus.lock` created, both additive, no repo refactor. `scripts/generate_pinned_manifest.py` generates the former programmatically (`importlib.metadata` diffed against each package's runtime `__version__`) — **found one real mismatch this way**: `torch`'s pip-metadata version (`2.11.0`) silently drops the CUDA build tag (`torch.__version__` = `2.11.0+cu130`); pinned using the runtime value. `configs/corpus.lock` copies the existing hash from `dataset_release/manifest.json`.
+
+Commit: scripts `generate_pinned_manifest.py`; new files `requirements.txt`, `configs/corpus.lock`; edits to `reports/parallax_report.md` (§1, §4), `architecture.md` (§11), `fix_list.md`.
