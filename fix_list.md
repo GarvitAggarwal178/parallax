@@ -315,14 +315,14 @@ Items deferred for authorization reasons (not skipped, not forgotten) are listed
 
 ## Definition of done for Phase 1.9
 
-- [ ] All P0 items closed; no stated conclusion contradicts a table
-- [ ] P1-1 run complete with its outcome recorded against pre-registered predicates
-- [ ] Criterion (c) evaluated where evaluable, declared undefined where not
-- [ ] ESS, exceedance fractions, K3 KL, sequence-level sums present
-- [ ] Oracle ratio bootstrapped, cluster count stated
-- [ ] Every number labelled with experiment ID, scoring method, corpus
-- [ ] No "exactly zero" floor claims; repeat counts stated
-- [ ] Every §13 command verified to produce the number as printed
-- [ ] Dataset pushed; GPU-free snippet verified against the published copy
-- [ ] Blueprint v3 committed, v2 archived
-- [ ] Repo committed
+- [x] All P0 items closed; no stated conclusion contradicts a table (P0-1 through P0-6; P0-1/P0-2 downgraded, not just refined, where the data required it)
+- [x] P1-1 run complete with its outcome recorded against pre-registered predicates — **PASS**
+- [x] Criterion (c) evaluated where evaluable, declared undefined where not (temp=0.3 only, 8.03× CI 6.45–10.12)
+- [x] ESS, exceedance fractions, K3 KL, sequence-level sums present (ESS reclassified in Stage C.1 — headline collapse was calibration, apples-to-apples decline is the real, smaller finding)
+- [x] Oracle ratio bootstrapped, cluster count stated (11.80×, CI 10.62–13.16, n=20)
+- [x] Every number labelled with experiment ID, scoring method, corpus (standing requirement added after P0-5/P0-6, applied throughout Stage C/D/E)
+- [x] No "exactly zero" floor claims; repeat counts stated (P1-7)
+- [x] Every §13 command verified to produce the number as printed (P2-1; two aggregation gaps found and closed, one number's provenance fixed)
+- [ ] Dataset pushed; GPU-free snippet verified against the published copy — **blocked on credentials** (P1-8; user declined to supply HF_TOKEN/namespace this session, asked explicitly)
+- [x] Blueprint v3 committed, v2 archived (confirmed already satisfied, Stage 0.5 / P1-9)
+- [x] Repo committed (every stage committed incrementally, working tree clean)
