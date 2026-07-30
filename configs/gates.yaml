@@ -365,3 +365,72 @@ next_after_this_gate: >
   not Phase 2 completion. Only then: version-regression (teacher-forced,
   now a precise instrument) and LoRA class-5, both cheap. Dose-response
   stays unauthorized until the writeup gets external traction.
+
+# =============================================================================
+# PHASE 1.9, P1-1 -- the FP16 instrument check, the one authorized new run
+# this session. Committed BEFORE the effect is computed from the already-
+# captured data (captures for both dtypes, both attention backends, plus
+# matched HF-fp16/HF-bf16 references, are done as of this commit -- but
+# the bf16-vs-fp16 bootstrap has not been run yet. Pre-registration means
+# the predicate is fixed before the number exists, not before the data
+# exists).
+#
+# fix_list.md's original predicate for this item was itself defective:
+# "INFORMATIVE NULL -- CI excludes zero and is narrower than +/-0.002" is
+# self-contradictory (a null requires the interval to INCLUDE zero), and
+# it had no adverse-direction outcome at all. Corrected here, before the
+# run's result is computed, per the same discipline this project applies
+# to its own committed artifacts (Guardrails Pattern 1/5).
+# =============================================================================
+
+phase: "1.9"
+gate_name: "P1-1 FP16 instrument check"
+source: "fix_list.md P1-1, corrected predicate (original was self-contradictory, see fix_list.md note)"
+committed_before_result_computed: true
+design: >
+  Whole-model dtype (bf16 vs fp16), teacher-forced, on both attention
+  backends (FLASH_ATTN, TRITON_ATTN), on the same frozen corpus as the
+  existing 2^5 factorial (Phase 0's temp0.7_topp0.9 realized sequences,
+  200 prompts). 4 vLLM cells (dtype x backend) via
+  scripts/phase1_9_p1_1_vllm_dtype_capture.py, each scored against a
+  dtype-matched HF reference (whole-model fp16 or bf16, full 200-prompt
+  corpus) via the existing scripts/phase1_e1_hf_reference.py. This is a
+  whole-model comparison, distinct from Phase 1.5's lm_head_precision
+  axis (output-projection-only) -- the matched comparison Stage C's
+  P1-6 audit established had never been run.
+pre_flight_checks_passed:
+  - "dtype honored by the engine (checked via llm.llm_engine.model_config.dtype, not the passed argument): confirmed for all 4 cells"
+  - "inf/NaN in logits/logprobs: zero across all 4 vLLM cells and both HF references"
+  - "HF side cast points: log_softmax computed in fp32 (fp16 activations upcast before log_softmax), matching this project's existing cast-point convention"
+
+predicate:
+  effect_definition: "d = mean|log r|(bf16) - mean|log r|(fp16), prompt-clustered bootstrap, true n stated, apples-to-apples pairing (vLLM processed vs HF, matched dtype)"
+  outcomes:
+    PASS:
+      condition: "ci_lo > 0"
+      meaning: "fp16 confidently reduces divergence. Instrument validated externally against the published sail-sg/Relax effect."
+    ADVERSE:
+      condition: "ci_hi < 0"
+      meaning: >
+        fp16 confidently INCREASES divergence -- contradicts the published
+        direction at this scale. An upstream-question candidate, not
+        hypothetical: batch_invariant already came back adverse-and-robust
+        once this session (P0-4/P1-6).
+    INFORMATIVE_NULL:
+      condition: "ci_lo < 0 < ci_hi AND max(abs(ci_lo), abs(ci_hi)) < 0.002"
+      meaning: >
+        No effect larger than 0.002 exists. The published effect
+        (sail-sg's ~7.7x reduction at 4B, applied to this project's
+        ~0.025 apples-to-apples baseline) would be ~0.022 -- roughly 10x
+        the null bound. A substantive scale-dependence finding ("the
+        FP16 mitigation's benefit does not manifest at 0.5B"), not an
+        underpowered non-result.
+    INCONCLUSIVE:
+      condition: "ci_lo < 0 < ci_hi AND max(abs(ci_lo), abs(ci_hi)) >= 0.002"
+      meaning: "The design cannot answer this. Record 'instrument validation unresolved.' No second attempt."
+  multiple_comparison_correction: "not applicable -- single axis, single test"
+
+caps:
+  session: "one"
+  axes: "one (dtype). No additional factors beyond the backend replication already in the design."
+  reruns_on_inconclusive: "none"
