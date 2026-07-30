@@ -57,3 +57,9 @@ Full reports: reports/phase1_5_gate_report.md, reports/phase1_5_determinism_not_
 ---
 
 2026-07-29 — Phase 1.5 recorded as Outcome C per gates.yaml (ci_lo > 0.005), committed pre-run at 3e19283. A post-hoc proposal to relabel this PASS-informative under a looser "CI excludes zero" reading was raised and **rejected**: that reading is unsound across 31 effects (~1.5 expected spurious exclusions at 95%), and the pre-run encoding takes precedence over post-hoc reinterpretation per Guardrails Pattern 1. Result unaffected: lm_head_precision +0.00508, CI (+0.00475, +0.00540). Consequence unchanged: stop, no extension, no retry, proceed to writeup.
+
+---
+
+**2026-07-30 — Phase 1.9 Stage 0: fix-list item P2-2 (batch-invariant latency) deferred, not skipped.**
+
+P2-2 requires a new capture (wall-clock timing at matched configs, `VLLM_BATCH_INVARIANT` on/off, with repeats for variance). Phase 1.9 authorizes exactly one new experimental run this session (P1-1, the FP16 bf16-vs-fp16 instrument check); P2-2 would be a second. Deferred to the post-1.9 continuation, where it can share environment setup with Phase 2 item 2 (version-regression) if that gets authorized. Logged per fix_list.md "Deferred items" register (P2-9).

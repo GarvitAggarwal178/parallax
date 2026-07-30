@@ -164,6 +164,31 @@ v2 listed it as the framing citation; it appears nowhere in the report and was n
 ### P2-6. Cold-email hook rewrite
 v2's hook promises dose-response, version-regression tracking, and determinism verification. One of three exists. Use blueprint v3 §11's replacement, which is built only from delivered findings.
 
+### P2-7. Blueprint §8's repo layout does not describe the repo
+*Discovered during Phase 1.9 Stage 0 inventory.* As-built uses `common/` (4 files: `repro.py`, `stats.py`, `sampling_transform.py`, `__init__.py`) where §8 describes a `harness/` package (`backends/{hf,vllm}_backend.py`, `prompts.py`, `runner.py`, `metrics.py`, `stats.py`), and `data/` + `reports/` where §8 says `results/`. Missing entirely: `pyproject.toml`, `configs/corpus.lock`, `experiments/*.yaml`, `figures/`.
+
+**Fix.** Correct the blueprint's §8 to describe as-built. Do not refactor the repo to match the document — that's the surface-not-evidence failure the guardrails name, spent on a document, not a number.
+
+**Two exceptions assessed as genuinely cheap** (reported here, not created — assess-before-create per instruction):
+- **Pinned dependency manifest.** The reproducibility rule (§6 "every number carries versions... in the output") is currently satisfied only in per-run metadata JSON, not as a single published, installable pin. A full `pip freeze` in the venv is 198 packages (the vLLM transitive closure) — too noisy to hand-maintain. A minimal pinned manifest of the 8 direct deps actually imported by `common/`/`scripts/` (`torch==2.11.0`, `transformers==5.14.1`, `vllm==0.26.0`, `numpy==2.4.6`, `pandas==3.0.5`, `pyarrow==25.0.0`, `PyYAML==6.0.3`, `datasets==5.0.0`) as either `pyproject.toml` deps or a `requirements.txt` is a few minutes of work.
+- **`configs/corpus.lock`.** A corpus hash is already computed and sitting in `dataset_release/manifest.json` (`corpus_hash`). Writing it out to a dedicated `configs/corpus.lock` is copying one existing value, not a new computation.
+
+Both are additive files, not renames or moves — no refactor risk. Recommend doing both in Stage E as part of the release-mechanics pass, pending confirmation.
+
+### P2-8. Environment invocation was undocumented
+*Discovered during Phase 1.9 Stage 0.* This session's default shell (Windows git-bash) has no access to the project's venv/CUDA — every real command must run inside WSL2 Ubuntu, and `wsl.exe`'s Windows↔Linux interop mangles argv-forwarding wrappers and multi-statement `-lc` strings (confirmed by direct test: a wrapper script silently dropped arguments containing spaces/flags). **Fix.** Documented in `CLAUDE.md` ("Shell requirement") and must be stated beside every command in the report's reproduction table (P2-1). No further action here — closure entry only, so it appears in the log.
+
+### P2-9. Deferred items register
+Items deferred for authorization reasons (not skipped, not forgotten) are listed in **Deferred items** below, with the reason and the phase each moves to. A deferral that isn't written down reads as an omission later.
+
+---
+
+## Deferred items
+
+| Item | Reason deferred | Moves to |
+|---|---|---|
+| P2-2 (batch-invariant latency, wall-clock) | Requires a new capture (timing runs at matched configs, flag on/off). Phase 1.9 authorizes exactly one new run (P1-1, the FP16 instrument check); this would be a second. | Post-1.9 continuation — can share environment setup with Phase 2 item 2 (version-regression) if that gets authorized. |
+
 ---
 
 ## P3 — Decisions, deferred by rule until P0/P1 close.
